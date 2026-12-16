@@ -1,0 +1,122 @@
+- id: sec-registers-never-approves
+  title: The SEC registers offerings; it never approves them
+  exam_section: 1
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    Registration makes an issuer disclose the facts. The SEC does not judge whether the
+    investment is good, and saying that it approved an offering is itself illegal.
+  misconception: A registered security has been checked and endorsed by the government.
+  mechanic: Stamp desk in the Issuance Yard. The only stamp available reads "effective", never "approved".
+  sources:
+    - {cite: /us/usc/t15/s77w, label: "Securities Act of 1933, section 23"}
+  items:
+    - stem: A representative tells a customer that a new stock issue "has been approved by the SEC". This statement is
+      correct: Prohibited, because the SEC never approves securities
+      wrong:
+        - {text: Accurate once the registration is effective, why: "Effective means the disclosure cleared review. It is not approval."}
+        - {text: Allowed if the prospectus is delivered, why: "Delivering a prospectus does not make a false statement true."}
+        - {text: Required disclosure for every new issue, why: "The required legend says the opposite: the SEC has not approved the securities."}
+      explain: The Securities Act makes it unlawful to represent that the SEC has passed on the merits of a security.
+
+- id: registration-before-sale
+  title: No registration, no sale
+  exam_section: 1
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    A security cannot be sold to the public until a registration statement is effective, unless an
+    exemption applies. Filing starts a waiting period of at least 20 days in which offers may be
+    made by preliminary prospectus but nothing can be sold.
+  misconception: Orders can be accepted once the registration statement is filed.
+  mechanic: A three-gate dock. Crates may be shown at gate two and sold only past gate three.
+  sources:
+    - {cite: /us/usc/t15/s77e, label: "Securities Act of 1933, section 5"}
+    - {cite: /us/usc/t15/s77h, label: "Securities Act of 1933, section 8"}
+  items:
+    - stem: During the cooling-off period, an underwriter may
+      correct: Send a preliminary prospectus
+      wrong:
+        - {text: Accept payment for shares, why: "No money may change hands before the effective date."}
+        - {text: Confirm sales to customers, why: "A confirmation is evidence of a sale, and sales are not yet allowed."}
+        - {text: Take binding orders, why: "Only non-binding indications of interest are allowed."}
+      explain: Between filing and the effective date, offers by preliminary prospectus are allowed and sales are not.
+    - stem: The minimum cooling-off period after a registration statement is filed is
+      correct: 20 days
+      wrong:
+        - {text: 10 days, why: "Too short. The statute sets twenty days."}
+        - {text: 30 days, why: "Thirty days is the deadline for several FINRA filings, not this one."}
+        - {text: 90 days, why: "Ninety days is the freeze on a freeriding account."}
+      explain: A registration statement becomes effective on the twentieth day after filing unless the SEC acts.
+
+- id: exempt-security-vs-exempt-transaction
+  title: Exempt securities and exempt transactions both skip registration, never the fraud rules
+  exam_section: 1
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    Some securities are exempt because of who issues them, such as governments and banks. Some sales
+    are exempt because of how they are made, such as private placements. Antifraud rules apply to all.
+  misconception: An exempt security is exempt from every securities law.
+  sources:
+    - {cite: /us/usc/t15/s77c, label: "Securities Act of 1933, section 3 (exempted securities)"}
+    - {cite: /us/usc/t15/s77d, label: "Securities Act of 1933, section 4 (exempted transactions)"}
+    - {cite: /us/cfr/t17/s240.10b-5, label: "SEC Rule 10b-5"}
+  items:
+    - stem: Which of these is an exempt security under the Securities Act of 1933?
+      correct: A municipal bond
+      wrong:
+        - {text: A corporate debenture, why: "Corporate debt must be registered unless a transaction exemption applies."}
+        - {text: A closed-end fund share, why: "Investment company shares are registered."}
+        - {text: Common stock sold in an IPO, why: "An IPO is the standard case of a registered offering."}
+      explain: Government and municipal securities are exempt by issuer.
+
+- id: accredited-investor
+  title: Who counts as an accredited investor
+  exam_section: 1
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    An individual is accredited with income above $200,000 ($300,000 with a spouse) in each of the last
+    two years, or net worth above $1 million not counting the primary home.
+  misconception: The home counts toward the $1 million net worth test.
+  sources:
+    - {cite: /us/cfr/t17/s230.501, label: "Regulation D, Rule 501"}
+    - {cite: /us/cfr/t17/s230.506, label: "Regulation D, Rule 506"}
+  items:
+    - stem: Which individual is an accredited investor under Regulation D?
+      correct: "Income above $200,000 in each of the last two years"
+      wrong:
+        - {text: "Net worth of $1 million including a primary residence", why: "The primary residence is excluded from the test."}
+        - {text: "At least $100,000 invested in securities", why: "There is no portfolio-size test for individuals at this level."}
+        - {text: Ten years of investing experience, why: "Experience alone does not qualify."}
+      explain: The income test is $200,000 alone or $300,000 jointly; the net worth test excludes the home.
+
+- id: fed-open-market-operations
+  title: The Fed buys, money grows, rates fall
+  exam_section: 1
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    When the Federal Reserve buys securities it pays with new money, so the money supply grows and
+    interest rates tend to fall. Selling does the reverse.
+  misconception: The Fed buying securities takes money out of the economy.
+  mechanic: Two valves in Federal Square. Buying fills the fountain and lowers the rate tower.
+  sources:
+    - {cite: /us/usc/t12/s263, label: "Federal Reserve Act, Federal Open Market Committee"}
+    - {cite: /us/usc/t12/s225a, label: "Federal Reserve Act, monetary policy objectives"}
+  items:
+    - stem: The Federal Reserve wants to slow inflation. It is most likely to
+      correct: Sell Treasury securities in the open market
+      wrong:
+        - {text: Buy Treasury securities in the open market, why: "Buying adds money, which pushes the other way."}
+        - {text: Lower the discount rate, why: "A lower rate makes borrowing cheaper and expands credit."}
+        - {text: Lower reserve requirements, why: "Lower reserves let banks lend more."}
+      explain: Selling securities pulls money out of the banking system and pushes rates up.
+    - stem: Which of these is fiscal policy rather than monetary policy?
+      correct: Cutting federal income tax rates
+      wrong:
+        - {text: Open market operations, why: "This is the Fed's most-used monetary tool."}
+        - {text: Changing the discount rate, why: "The Fed sets the discount rate."}
+        - {text: Changing reserve requirements, why: "Reserve requirements are a Fed tool."}
+      explain: Taxes and spending belong to Congress and the President.

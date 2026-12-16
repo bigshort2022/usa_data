@@ -1,0 +1,150 @@
+- id: bond-current-yield
+  title: Current yield divides by price, not par
+  exam_section: 2
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    Current yield is a bond's annual interest divided by what it costs today. The coupon never changes,
+    so the yield moves only because the price does.
+  misconception: Current yield is the same as the coupon rate.
+  mechanic: Seesaw pier in Bond Harbor. The coupon is bolted down; the price end moves.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: "A {coupon}% bond trades at ${price}. Its current yield is closest to"
+      params: {coupon: [4, 5, 6, 8], price: [800, 900, 1100, 1250]}
+      correct: "{coupon * 10 / price * 100:.2f}%"
+      wrong:
+        - {text: "{coupon:.2f}%", why: "That is the nominal yield, which divides by the $1,000 par value."}
+        - {text: "{coupon * price / 1000:.2f}%", why: "That multiplies by the price ratio instead of dividing by price."}
+        - {text: "{abs(1000 - price) / 10:.2f}%", why: "That is the discount or premium as a percent of par, not a yield."}
+      explain: "Annual interest is ${coupon * 10}. Divide it by the ${price} price."
+
+- id: muni-taxable-equivalent-yield
+  title: Compare a muni by dividing by what you keep
+  exam_section: 2
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    Municipal bond interest is generally free of federal income tax. To compare it with a taxable bond,
+    divide the muni yield by one minus the investor's tax bracket.
+  misconception: Multiply the muni yield by the tax bracket.
+  sources:
+    - {cite: /us/usc/t26/s103, label: "Internal Revenue Code, section 103"}
+  items:
+    - stem: "A municipal bond yields {muni}%. For an investor in a {bracket}% tax bracket, the taxable equivalent yield is closest to"
+      params: {muni: [3, 3.5, 4.2], bracket: [24, 30, 35]}
+      correct: "{muni / (1 - bracket / 100):.2f}%"
+      wrong:
+        - {text: "{muni * (1 - bracket / 100):.2f}%", why: "That is the after-tax yield of a taxable bond paying {muni}%, the reverse calculation."}
+        - {text: "{muni * (1 + bracket / 100):.2f}%", why: "Adding the bracket understates the benefit. Divide by what you keep."}
+        - {text: "{muni / (bracket / 100):.2f}%", why: "That divides by the tax rate, not by the share you keep."}
+      explain: "Divide {muni}% by {1 - bracket / 100:.2f}."
+
+- id: mutual-fund-forward-pricing
+  title: Fund orders fill at the next price, not the last one
+  exam_section: 2
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    A mutual fund order is filled at the next net asset value calculated after the order arrives,
+    normally at the market close. The fund must pay a redemption within seven days.
+  misconception: A fund order placed during the day gets the price shown at that moment.
+  mechanic: A blank price tag in Fund Row that fills in only when the closing bell rings.
+  sources:
+    - {cite: /us/cfr/t17/s270.22c-1, label: "Investment Company Act Rule 22c-1"}
+    - {cite: /us/usc/t15/s80a-22, label: "Investment Company Act of 1940, section 22"}
+  items:
+    - stem: A customer enters an order to redeem mutual fund shares at 2:00 p.m. Eastern. The customer receives
+      correct: The NAV computed at that day's close
+      wrong:
+        - {text: The previous day's NAV, why: "Backward pricing is not allowed."}
+        - {text: The NAV at 2:00 p.m., why: "Funds are priced once a day, not continuously."}
+        - {text: The current bid on the exchange, why: "Open-end fund shares do not trade on an exchange."}
+      explain: Forward pricing uses the next NAV calculated after the order is received.
+
+- id: investment-company-types
+  title: Three kinds of investment company, two kinds of management company
+  exam_section: 2
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    The Investment Company Act names face-amount certificate companies, unit investment trusts and
+    management companies. Management companies are open-end (mutual funds) or closed-end.
+  misconception: Every fund is a mutual fund.
+  sources:
+    - {cite: /us/usc/t15/s80a-4, label: "Investment Company Act of 1940, section 4"}
+    - {cite: /us/usc/t15/s80a-5, label: "Investment Company Act of 1940, section 5"}
+  items:
+    - stem: Which investment has a fixed number of shares and trades on an exchange at a premium or discount to NAV?
+      correct: Closed-end fund
+      wrong:
+        - {text: Open-end fund, why: "Open-end funds issue and redeem shares continuously at NAV."}
+        - {text: Unit investment trust, why: "Units are redeemable with the trust."}
+        - {text: Face-amount certificate, why: "This pays a fixed sum at a set date and does not trade at NAV."}
+      explain: Fixed capitalization and exchange trading define a closed-end fund.
+
+- id: option-breakeven-call
+  title: A call breaks even at strike plus premium
+  exam_section: 2
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    A call buyer profits only after the stock rises past the strike by more than the premium paid.
+    The buyer and the writer share the same breakeven.
+  misconception: A call is profitable as soon as the stock passes the strike.
+  mechanic: A painted line on the Options Range. Shots score only past strike plus premium.
+  sources:
+    - {cite: /us/cfr/t17/s240.9b-1, label: "SEC Rule 9b-1, options disclosure document"}
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: "An investor buys 1 XYZ {strike} call at {prem}. The breakeven price is"
+      params: {strike: [40, 50, 60], prem: [2, 3, 5]}
+      correct: "{strike + prem}"
+      wrong:
+        - {text: "{strike - prem}", why: "Strike minus premium is the breakeven for a put."}
+        - {text: "{strike}", why: "At the strike the option has no intrinsic value and the premium is still lost."}
+        - {text: "{strike + 2 * prem}", why: "The premium is counted once, not twice."}
+      explain: "Strike of {strike} plus premium of {prem}."
+
+- id: roth-versus-traditional-ira
+  title: Traditional IRA taxes the way out; Roth taxes the way in
+  exam_section: 2
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    Traditional IRA contributions may be deductible and withdrawals are taxed. Roth contributions are
+    after-tax and qualified withdrawals are tax-free. Early withdrawals generally carry a 10% penalty.
+  misconception: Roth contributions are deductible.
+  sources:
+    - {cite: /us/usc/t26/s408, label: "Internal Revenue Code, section 408"}
+    - {cite: /us/usc/t26/s408A, label: "Internal Revenue Code, section 408A"}
+    - {cite: /us/usc/t26/s72, label: "Internal Revenue Code, section 72"}
+  items:
+    - stem: Which statement about a Roth IRA is true?
+      correct: Qualified withdrawals are tax-free
+      wrong:
+        - {text: Contributions are tax-deductible, why: "That describes a traditional IRA."}
+        - {text: The owner must begin distributions at 73, why: "The original owner of a Roth has no required distributions."}
+        - {text: Anyone may contribute regardless of income, why: "Roth contributions phase out at higher incomes."}
+      explain: Roth money is taxed before it goes in, so qualified withdrawals come out untaxed.
+
+- id: wash-sale
+  title: Sell at a loss and rebuy within 30 days, and the loss is disallowed
+  exam_section: 2
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    If you sell a security at a loss and buy the same or a substantially identical one within 30 days
+    before or after, the tax loss is disallowed for now and added to the cost of the new shares.
+  misconception: The window is only the 30 days after the sale.
+  sources:
+    - {cite: /us/usc/t26/s1091, label: "Internal Revenue Code, section 1091"}
+  items:
+    - stem: An investor sells stock at a loss on June 10 and buys the same stock on June 25. The loss is
+      correct: Disallowed under the wash sale rule
+      wrong:
+        - {text: Deductible in full this year, why: "The repurchase fell inside the 30-day window."}
+        - {text: Deductible only as a long-term loss, why: "Holding period does not rescue a wash sale."}
+        - {text: Lost permanently, why: "It is deferred: the disallowed loss is added to the new shares' cost basis."}
+      explain: A repurchase within 30 days before or after the sale triggers the rule.

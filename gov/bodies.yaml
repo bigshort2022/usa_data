@@ -1,0 +1,47 @@
+# Who makes and enforces the rules the SIE tests. "kind" separates federal bodies from
+# self-regulatory organizations (SROs), which are private and are not federal agencies.
+- id: congress
+  name: United States Congress
+  kind: legislature
+  role: Writes the securities acts, published in the United States Code.
+- id: sec
+  name: Securities and Exchange Commission
+  kind: federal-agency
+  created_by: /us/usc/t15/s78d
+  rules_in: 17 CFR chapter II
+  role: Enforces the federal securities laws and oversees every SRO.
+- id: frb
+  name: Board of Governors of the Federal Reserve System
+  kind: federal-agency
+  rules_in: 12 CFR chapter II
+  role: Sets monetary policy and credit rules such as Regulation T (12 CFR part 220).
+- id: fincen
+  name: Financial Crimes Enforcement Network (Treasury)
+  kind: federal-agency
+  rules_in: 31 CFR chapter X
+  role: Administers the Bank Secrecy Act; receives currency and suspicious activity reports.
+- id: fdic
+  name: Federal Deposit Insurance Corporation
+  kind: federal-agency
+  role: Insures bank deposits. Does not cover securities.
+- id: sipc
+  name: Securities Investor Protection Corporation
+  kind: nonprofit-corporation
+  created_by: /us/usc/t15/s78ccc
+  role: Protects customers of failed broker-dealers. Not a government agency.
+- id: finra
+  name: Financial Industry Regulatory Authority
+  kind: sro
+  overseen_by: sec
+  rulebook: https://www.finra.org/rules-guidance/rulebooks/finra-rules
+  role: Writes and enforces rules for broker-dealers and their staff. Its rules are its own text, not federal law.
+- id: msrb
+  name: Municipal Securities Rulemaking Board
+  kind: sro
+  overseen_by: sec
+  created_by: /us/usc/t15/s78o-4
+  role: Writes rules for municipal securities firms. Has no enforcement power of its own.
+- id: states
+  name: State securities administrators
+  kind: state
+  role: Enforce state blue-sky laws; coordinate through NASAA.

@@ -1,0 +1,166 @@
+- id: settlement-t-plus-1
+  title: Most trades settle one business day after the trade
+  exam_section: 3
+  status: seed
+  checked: 2026-12-15
+  changed: Settlement moved from two business days to one on May 28, 2024. Older materials say T+2.
+  plain: >-
+    A regular-way trade in stocks, bonds, municipal securities or ETFs settles on the next business day.
+    Settlement is when the buyer must pay and the seller must deliver.
+  misconception: Stocks still settle in two days.
+  mechanic: Courier job on a visible clock in The Floor.
+  sources:
+    - {cite: /us/cfr/t17/s240.15c6-1, label: "SEC Rule 15c6-1, settlement cycle"}
+  items:
+    - stem: A customer buys listed stock on Monday in a regular-way trade. With no holidays, the trade settles on
+      correct: Tuesday
+      wrong:
+        - {text: Monday, why: "Same-day is cash settlement, which must be arranged specially."}
+        - {text: Wednesday, why: "That was the rule before May 28, 2024."}
+        - {text: Thursday, why: "That is the Regulation T payment deadline, not settlement."}
+      explain: Trade date plus one business day.
+
+- id: regulation-t-initial-margin
+  title: Regulation T asks for half up front
+  exam_section: 3
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    Under the Federal Reserve's Regulation T, a customer buying stock on margin must deposit 50% of the
+    purchase. FINRA and the exchanges, not the Fed, set the lower maintenance level that applies afterward.
+  misconception: FINRA or the SEC sets the initial margin percentage.
+  sources:
+    - {cite: /us/cfr/t12/s220.12, label: "Regulation T, supplement: margin requirements"}
+    - {cite: /us/usc/t15/s78g, label: "Securities Exchange Act of 1934, section 7"}
+  items:
+    - stem: "A customer opens a margin account and buys ${amount} of listed stock. The Regulation T deposit is"
+      params: {amount: [12000, 20000, 30000]}
+      correct: "${amount / 2:,.0f}"
+      wrong:
+        - {text: "${amount / 4:,.0f}", why: "25% is FINRA's minimum maintenance level, not the initial requirement."}
+        - {text: "${amount:,.0f}", why: "Paying in full describes a cash account."}
+        - {text: "$2,000", why: "That is the minimum equity needed to borrow at all, not the deposit on this purchase."}
+      explain: "50% of ${amount}."
+
+- id: limit-versus-stop
+  title: A limit guards price; a stop is only a trigger
+  exam_section: 3
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    A limit order fills only at the stated price or better, so it may never fill. A stop order becomes a
+    market order once the stop price trades, so it will fill but the price is not guaranteed.
+  misconception: A stop order guarantees the stop price.
+  mechanic: Gates above and below the price elevator on The Floor.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 3"}
+  items:
+    - stem: A customer bought stock at 50 and it now trades at 60. To protect the gain, the customer should enter a
+      correct: Sell stop at 58
+      wrong:
+        - {text: Sell limit at 58, why: "A sell limit below the market would fill immediately at about 60."}
+        - {text: Buy stop at 62, why: "Buy stops protect short positions."}
+        - {text: Buy limit at 58, why: "That would buy more shares if the price fell."}
+      explain: A sell stop sits below the market and triggers a sale if the price drops to it.
+    - stem: A sell stop at 30 is triggered and the next trade is at 29.40. The order
+      correct: Fills near 29.40, because it became a market order
+      wrong:
+        - {text: Fills at exactly 30, why: "The stop price is a trigger, not a guaranteed price."}
+        - {text: Is cancelled, why: "Only a stop-limit could go unfilled; a plain stop becomes a market order."}
+        - {text: Waits until the price returns to 30, why: "That is how a limit order behaves."}
+      explain: Once triggered, a stop order is a market order and takes the next available price.
+
+- id: insider-trading-liability
+  title: The tipper and the trader are both liable
+  exam_section: 3
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    Trading on material information that is not public is illegal, and so is passing it on.
+    The civil penalty can reach three times the profit made or loss avoided.
+  misconception: Only the person who trades is liable.
+  sources:
+    - {cite: /us/usc/t15/s78u-1, label: "Securities Exchange Act of 1934, section 21A"}
+    - {cite: /us/usc/t15/s78ff, label: "Securities Exchange Act of 1934, section 32"}
+    - {cite: /us/cfr/t17/s240.10b-5, label: "SEC Rule 10b-5"}
+  items:
+    - stem: The maximum civil penalty for insider trading is
+      correct: Three times the profit made or loss avoided
+      wrong:
+        - {text: The profit made, why: "Giving back the profit is disgorgement; the penalty comes on top."}
+        - {text: "$100,000", why: "The civil penalty scales with the gain; it is not a flat amount."}
+        - {text: Twice the amount invested, why: "The measure is profit or loss avoided, not the amount invested."}
+      explain: The Exchange Act allows a civil penalty of up to three times the profit gained or loss avoided.
+
+- id: currency-report-versus-suspicious-report
+  title: One report is about cash size, the other about suspicion
+  exam_section: 3
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    A Currency Transaction Report is filed for cash of more than $10,000 in one day, whatever the reason.
+    A Suspicious Activity Report is filed for suspicious activity of $5,000 or more, within 30 days,
+    and the customer is never told.
+  misconception: Cash deposits under $10,000 never need reporting.
+  mechanic: Two forms on the desk in the Compliance Precinct; a phone call that tests the no-tip-off rule.
+  sources:
+    - {cite: /us/cfr/t31/s1010.311, label: "Bank Secrecy Act rules, reports of transactions in currency"}
+    - {cite: /us/cfr/t31/s1023.320, label: "Bank Secrecy Act rules, broker-dealer suspicious activity reports"}
+    - {cite: /us/usc/t31/s5324, label: "Bank Secrecy Act, structuring"}
+  items:
+    - stem: A customer deposits $9,500 in cash on each of three days in a row. The firm should
+      correct: File a Suspicious Activity Report
+      wrong:
+        - {text: File a Currency Transaction Report, why: "No single day exceeds $10,000, so the currency report is not triggered."}
+        - {text: Do nothing, why: "Deposits kept just under the threshold are the classic sign of structuring."}
+        - {text: Warn the customer about the reporting rules, why: "Tipping off the customer is prohibited."}
+      explain: Splitting deposits to dodge the currency report is structuring, which is itself illegal.
+    - stem: A customer deposits $12,000 in cash in one day. The firm must file a
+      correct: Currency Transaction Report
+      wrong:
+        - {text: Suspicious Activity Report, why: "Size alone triggers the currency report; suspicion is a separate question."}
+        - {text: Form U4 amendment, why: "Form U4 registers people, not transactions."}
+        - {text: Form CRS, why: "Form CRS is a relationship summary for retail customers."}
+      explain: Cash above $10,000 in one day triggers a Currency Transaction Report.
+
+- id: regulation-best-interest
+  title: A recommendation to a retail customer must put the customer first
+  exam_section: 3
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    When a broker-dealer recommends a security or strategy to a retail customer, it must act in that
+    customer's best interest. The rule has four parts: disclosure, care, conflict of interest and compliance.
+  misconception: Suitability is the standard for retail recommendations.
+  sources:
+    - {cite: /us/cfr/t17/s240.15l-1, label: "Regulation Best Interest"}
+  items:
+    - stem: Which is NOT one of the four obligations under Regulation Best Interest?
+      correct: Guarantee
+      wrong:
+        - {text: Disclosure, why: "Disclosure is one of the four."}
+        - {text: Care, why: "Care is one of the four."}
+        - {text: Conflict of interest, why: "Conflict of interest is one of the four."}
+      explain: The four are disclosure, care, conflict of interest and compliance. Guarantees are prohibited.
+
+- id: gift-limit
+  title: Gifts to another firm's people are capped at $300 a year
+  exam_section: 3
+  status: seed
+  checked: 2026-12-15
+  changed: FINRA raised the limit from $100 to $300 on March 30, 2026. Questions written earlier may use $100.
+  plain: >-
+    A firm or its staff may not give more than $300 a year to an employee of another firm in connection
+    with that firm's business. Reasonable business entertainment that the giver attends is not a gift.
+  misconception: The limit is still $100.
+  sources:
+    - {url: "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3220", label: "FINRA Rule 3220 (text not copied)"}
+    - {url: "https://www.finra.org/rules-guidance/notices/26-05", label: "FINRA Regulatory Notice 26-05"}
+  items:
+    - stem: Under the FINRA rule in effect since March 30, 2026, the most a representative may give an employee of another firm in one year is
+      correct: "$300"
+      wrong:
+        - {text: "$100", why: "That was the limit from 1992 until March 30, 2026."}
+        - {text: "$250", why: "FINRA first proposed $250 and then adopted $300."}
+        - {text: "$500", why: "No FINRA gift limit is set at $500."}
+      explain: Rule 3220 now caps gifts at $300 per person per year.

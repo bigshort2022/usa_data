@@ -1,0 +1,103 @@
+- id: exchange-act-created-the-sec
+  title: The 1933 Act covers new issues; the 1934 Act created the SEC
+  exam_section: 4
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    The Securities Act of 1933 governs the sale of new securities. The Securities Exchange Act of 1934
+    governs trading afterward and set up the Securities and Exchange Commission.
+  misconception: The Securities Act of 1933 created the SEC.
+  sources:
+    - {cite: /us/usc/t15/s78d, label: "Securities Exchange Act of 1934, section 4"}
+    - {cite: /us/usc/t15/s77e, label: "Securities Act of 1933, section 5"}
+  items:
+    - stem: Which act created the SEC?
+      correct: Securities Exchange Act of 1934
+      wrong:
+        - {text: Securities Act of 1933, why: "The 1933 Act is about registering new issues."}
+        - {text: Investment Company Act of 1940, why: "That act regulates funds."}
+        - {text: Securities Investor Protection Act of 1970, why: "That act created SIPC."}
+      explain: Section 4 of the Exchange Act established the Commission.
+
+- id: msrb-writes-does-not-enforce
+  title: The MSRB writes municipal rules and enforces none
+  exam_section: 4
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    The Municipal Securities Rulemaking Board makes rules for firms that deal in municipal securities.
+    FINRA, the SEC and bank regulators enforce them, and the MSRB has no authority over issuers.
+  misconception: The MSRB polices municipal dealers itself.
+  mechanic: Dispatch desk on Regulator Row. A case sent to the MSRB for enforcement bounces back.
+  sources:
+    - {cite: /us/usc/t15/s78o-4, label: "Securities Exchange Act of 1934, section 15B"}
+  items:
+    - stem: MSRB rules are enforced against broker-dealers by
+      correct: FINRA
+      wrong:
+        - {text: The MSRB, why: "The MSRB has no enforcement staff."}
+        - {text: The Federal Reserve, why: "The Fed may enforce against bank dealers, not broker-dealers."}
+        - {text: State treasurers, why: "Treasurers are issuers' officials, not securities regulators."}
+      explain: The MSRB is a rule-writer only.
+
+- id: sipc-coverage
+  title: SIPC covers a failed firm, up to $500,000 with a $250,000 cash limit
+  exam_section: 4
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    If a broker-dealer fails, SIPC protects each customer up to $500,000, of which no more than $250,000
+    can be cash. It does not cover a fall in the value of investments.
+  misconception: SIPC insures against investment losses, like deposit insurance for stocks.
+  sources:
+    - {cite: /us/usc/t15/s78fff-3, label: "Securities Investor Protection Act, SIPC advances"}
+    - {cite: /us/usc/t12/s1821, label: "Federal Deposit Insurance Act, deposit insurance"}
+  items:
+    - stem: "A customer has ${sec},000 of securities and ${cash},000 of cash at a broker-dealer that fails. SIPC covers"
+      params: {sec: [100, 200], cash: [300, 400]}
+      correct: "${min(500, sec + min(cash, 250))},000"
+      wrong:
+        - {text: "${sec + cash},000", why: "Cash is covered only up to $250,000."}
+        - {text: "$250,000", why: "That is the cash limit, not the total."}
+        - {text: "${sec},000", why: "Cash is covered too, up to its limit."}
+      explain: "All ${sec},000 of securities plus $250,000 of the cash."
+
+- id: statutory-disqualification
+  title: A felony in the last ten years bars registration
+  exam_section: 4
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    A person convicted within the last ten years of any felony, or of a misdemeanor involving securities
+    or money, is statutorily disqualified from associating with a member firm without special approval.
+  misconception: Any misdemeanor disqualifies, or only securities felonies do.
+  sources:
+    - {cite: /us/usc/t15/s78c, label: "Securities Exchange Act of 1934, section 3(a)(39)"}
+  items:
+    - stem: Which person is subject to statutory disqualification?
+      correct: Convicted of a felony 6 years ago
+      wrong:
+        - {text: Convicted of misdemeanor theft 12 years ago, why: "It involves money, but it is older than ten years."}
+        - {text: Filed for personal bankruptcy 3 years ago, why: "Bankruptcy is disclosed on Form U4 and is not a disqualification."}
+        - {text: Settled a customer complaint last year, why: "A settlement is a disclosure item, not a disqualification."}
+      explain: Any felony within ten years disqualifies.
+
+- id: broker-dealer-record-retention
+  title: Six years for the firm's core books, three for the paperwork
+  exam_section: 4
+  status: seed
+  checked: 2026-12-15
+  plain: >-
+    Broker-dealers keep blotters, ledgers and customer account records for six years, and most other
+    records, such as confirmations and communications, for three. The first two years must be easy to reach.
+  misconception: Every record is kept for the same period.
+  sources:
+    - {cite: /us/cfr/t17/s240.17a-4, label: "SEC Rule 17a-4, records to be preserved"}
+  items:
+    - stem: Customer account records must be kept for
+      correct: 6 years
+      wrong:
+        - {text: 2 years, why: "Two years is how long records must be easily accessible."}
+        - {text: 3 years, why: "Three years applies to confirmations and communications."}
+        - {text: 4 years, why: "Four years applies to written customer complaints."}
+      explain: Customer account records are six-year records.
