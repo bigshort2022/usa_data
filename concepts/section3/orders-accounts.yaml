@@ -1,0 +1,183 @@
+- id: bid-and-ask
+  title: Customers buy at the ask and sell at the bid
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    The bid is the highest price a dealer will pay and the ask is the lowest price a dealer will accept.
+    A customer always trades on the worse side, and the dealer keeps the difference, called the spread.
+  misconception: A customer buys at the bid.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 3"}
+  items:
+    - stem: "A stock is quoted {bid:.2f} bid, {bid + spread:.2f} ask. A customer's market order to buy fills at"
+      params: {bid: [20, 35.5, 48], spread: [0.1, 0.25]}
+      correct: "{bid + spread:.2f}"
+      wrong:
+        - {text: "{bid:.2f}", why: "The bid is where a customer sells."}
+        - {text: "{bid + spread / 2:.3f}", why: "Customers do not trade at the midpoint."}
+        - {text: "{bid + 2 * spread:.2f}", why: "Nothing in the quote is above the ask."}
+      explain: Customers buy at the ask.
+
+- id: order-qualifiers
+  title: Fill-or-kill, immediate-or-cancel, all-or-none
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Fill-or-kill must be filled completely at once or cancelled. Immediate-or-cancel fills what it can at once and
+    cancels the rest. All-or-none must be filled completely but can wait.
+  misconception: All-or-none and fill-or-kill mean the same thing.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 3"}
+  items:
+    - stem: Which order must be filled in full immediately or be cancelled?
+      correct: Fill-or-kill
+      wrong:
+        - {text: All-or-none, why: "It must fill completely but need not be immediate."}
+        - {text: Immediate-or-cancel, why: "It accepts a partial fill."}
+        - {text: Good-til-cancelled, why: "It stays open until filled or cancelled."}
+      explain: Fill-or-kill is both complete and immediate.
+
+- id: regulation-t-payment-and-freeriding
+  title: Pay within two business days of settlement, or the account is frozen
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  changed: With one-day settlement, the payment deadline is trade date plus 3 business days. Older materials say plus 4.
+  plain: >-
+    Regulation T gives a customer two business days after settlement to pay for a purchase. Buying and
+    selling without ever paying is freeriding, and the account is frozen for 90 days.
+  misconception: Payment is due on the settlement date itself.
+  sources:
+    - {cite: /us/cfr/t12/s220.8, label: "Regulation T, cash account", expect: cash account}
+    - {cite: /us/cfr/t12/s220.2, label: "Regulation T, definitions", expect: payment period}
+  items:
+    - stem: A customer buys stock on Monday. With no holidays, Regulation T payment is due no later than
+      correct: Thursday
+      wrong:
+        - {text: Tuesday, why: "Tuesday is settlement."}
+        - {text: Wednesday, why: "One day short: the deadline is two business days after settlement."}
+        - {text: Friday, why: "That was the deadline under two-day settlement."}
+      explain: Settlement is Tuesday, and payment is due two business days later.
+    - stem: A customer buys stock and sells it without ever paying for the purchase. The account is frozen for
+      correct: 90 days
+      wrong:
+        - {text: 30 days, why: "Thirty days is a filing deadline, not the freeze."}
+        - {text: 60 days, why: "Sixty days is the IRA rollover window."}
+        - {text: 1 year, why: "The freeze is 90 days."}
+      explain: During the freeze the customer must pay in full before any purchase.
+
+- id: joint-account-types
+  title: Survivorship passes to the survivor; tenants in common pass to the estate
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    In joint tenancy with right of survivorship, a dead owner's share goes to the surviving owner.
+    In tenancy in common, it goes to the dead owner's estate, and the shares can be unequal.
+  misconception: All joint accounts pass to the surviving owner.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 3"}
+  items:
+    - stem: Two friends hold an account as tenants in common. One dies. That owner's share passes to
+      correct: The deceased owner's estate
+      wrong:
+        - {text: The surviving friend, why: "That happens only with right of survivorship."}
+        - {text: The broker-dealer until claimed, why: "The firm holds no ownership interest."}
+        - {text: The state, why: "Property goes to the state only when there are no heirs."}
+      explain: Tenants in common have no right of survivorship.
+    - stem: Two sisters hold an account as joint tenants with right of survivorship. One dies. Her interest passes to
+      correct: Her sister
+      wrong:
+        - {text: Her estate, why: "That is the result for tenants in common."}
+        - {text: Her spouse, why: "Survivorship overrides the will and family claims on this account."}
+        - {text: The probate court, why: "Survivorship property passes outside probate."}
+      explain: Right of survivorship sends the whole account to the surviving tenant.
+
+- id: custodial-accounts
+  title: One custodian, one minor, and gifts cannot be taken back
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    An UTMA account holds assets for one minor, managed by one custodian, under the minor's tax number.
+    A gift to it is permanent, and it cannot be a margin account.
+  misconception: A parent can take money back out of a child's custodial account.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 3"}
+  items:
+    - stem: Which statement about an UTMA account is true?
+      correct: A gift to the account cannot be taken back
+      wrong:
+        - {text: It may have two custodians, why: "Only one custodian is allowed per account."}
+        - {text: It is registered under the custodian's Social Security number, why: "It uses the minor's number."}
+        - {text: It may be a margin account, why: "Custodial accounts cannot use margin."}
+      explain: Gifts to a minor are irrevocable.
+
+- id: discretionary-authority
+  title: Choosing the security needs written authority; time and price do not
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    A representative needs the customer's written authorization, accepted by the firm, to decide which security
+    to trade, how much, or whether to buy or sell. Deciding only the time or price of an order is not discretion.
+  misconception: Any judgment a representative uses on an order counts as discretion.
+  sources:
+    - {url: "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3260", label: "FINRA Rule 3260 (text not copied)"}
+  items:
+    - stem: A representative needs written discretionary authority to choose
+      correct: Which security to buy or sell
+      wrong:
+        - {text: The time of execution, why: "Time alone is not discretion."}
+        - {text: The price of execution, why: "Price alone is not discretion."}
+        - {text: None of these, why: "Choosing the security does require written authority."}
+      explain: Asset, action and amount need authority; time and price do not.
+
+- id: margin-account-documents
+  title: The loan consent is the one margin form a customer may skip
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    A margin customer signs a credit agreement and a hypothecation agreement that pledges the securities.
+    The loan consent, which lets the firm lend the shares to short sellers, is optional.
+  misconception: All margin paperwork is mandatory.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 3"}
+  items:
+    - stem: Which margin account document is optional for the customer?
+      correct: Loan consent agreement
+      wrong:
+        - {text: Credit agreement, why: "It sets the terms of the loan and is required."}
+        - {text: Hypothecation agreement, why: "It pledges the securities as collateral and is required."}
+        - {text: Margin risk disclosure, why: "The firm must provide it."}
+      explain: Signing the loan consent is the customer's choice.
+
+- id: short-sale-locate
+  title: A short sale needs borrowed shares and a margin account
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    A short seller sells borrowed shares hoping to buy them back cheaper. The firm must first have reasonable
+    grounds to believe the shares can be borrowed, and the loss has no limit because the price can keep rising.
+  misconception: Short selling has the same limited risk as buying.
+  sources:
+    - {cite: /us/cfr/t17/s242.203, label: "Regulation SHO, Rule 203", expect: borrow}
+  items:
+    - stem: Before executing a short sale, a broker-dealer must
+      correct: Have reasonable grounds to believe the shares can be borrowed
+      wrong:
+        - {text: Receive the shares from the customer, why: "A short seller does not own the shares."}
+        - {text: Get FINRA's approval of the trade, why: "Regulators do not approve individual trades."}
+        - {text: Wait for the price to rise, why: "No such rule applies."}
+      explain: This is the locate requirement of Regulation SHO.
+    - stem: The maximum loss on a short sale of stock is
+      correct: Unlimited
+      wrong:
+        - {text: The sale proceeds, why: "The proceeds are the maximum gain, if the stock goes to zero."}
+        - {text: The margin deposited, why: "Losses can exceed the deposit."}
+        - {text: 50% of the sale price, why: "50% is the Regulation T requirement, not a cap on loss."}
+      explain: A stock's price can rise without limit.

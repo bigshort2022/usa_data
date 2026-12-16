@@ -30,7 +30,7 @@
     divide the muni yield by one minus the investor's tax bracket.
   misconception: Multiply the muni yield by the tax bracket.
   sources:
-    - {cite: /us/usc/t26/s103, label: "Internal Revenue Code, section 103"}
+    - {cite: /us/usc/t26/s103, label: "Internal Revenue Code, section 103", expect: state or local bond}
   items:
     - stem: "A municipal bond yields {muni}%. For an investor in a {bracket}% tax bracket, the taxable equivalent yield is closest to"
       params: {muni: [3, 3.5, 4.2], bracket: [24, 30, 35]}
@@ -52,8 +52,8 @@
   misconception: A fund order placed during the day gets the price shown at that moment.
   mechanic: A blank price tag in Fund Row that fills in only when the closing bell rings.
   sources:
-    - {cite: /us/cfr/t17/s270.22c-1, label: "Investment Company Act Rule 22c-1"}
-    - {cite: /us/usc/t15/s80a-22, label: "Investment Company Act of 1940, section 22"}
+    - {cite: /us/cfr/t17/s270.22c-1, label: "Investment Company Act Rule 22c-1", expect: net asset value}
+    - {cite: /us/usc/t15/s80a-22, label: "Investment Company Act of 1940, section 22", expect: seven days}
   items:
     - stem: A customer enters an order to redeem mutual fund shares at 2:00 p.m. Eastern. The customer receives
       correct: The NAV computed at that day's close
@@ -73,8 +73,8 @@
     management companies. Management companies are open-end (mutual funds) or closed-end.
   misconception: Every fund is a mutual fund.
   sources:
-    - {cite: /us/usc/t15/s80a-4, label: "Investment Company Act of 1940, section 4"}
-    - {cite: /us/usc/t15/s80a-5, label: "Investment Company Act of 1940, section 5"}
+    - {cite: /us/usc/t15/s80a-4, label: "Investment Company Act of 1940, section 4", expect: face-amount certificate}
+    - {cite: /us/usc/t15/s80a-5, label: "Investment Company Act of 1940, section 5", expect: open-end}
   items:
     - stem: Which investment has a fixed number of shares and trades on an exchange at a premium or discount to NAV?
       correct: Closed-end fund
@@ -95,7 +95,7 @@
   misconception: A call is profitable as soon as the stock passes the strike.
   mechanic: A painted line on the Options Range. Shots score only past strike plus premium.
   sources:
-    - {cite: /us/cfr/t17/s240.9b-1, label: "SEC Rule 9b-1, options disclosure document"}
+    - {cite: /us/cfr/t17/s240.9b-1, label: "SEC Rule 9b-1, options disclosure document", expect: options disclosure document}
     - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
   items:
     - stem: "An investor buys 1 XYZ {strike} call at {prem}. The breakeven price is"
@@ -117,9 +117,9 @@
     after-tax and qualified withdrawals are tax-free. Early withdrawals generally carry a 10% penalty.
   misconception: Roth contributions are deductible.
   sources:
-    - {cite: /us/usc/t26/s408, label: "Internal Revenue Code, section 408"}
-    - {cite: /us/usc/t26/s408A, label: "Internal Revenue Code, section 408A"}
-    - {cite: /us/usc/t26/s72, label: "Internal Revenue Code, section 72"}
+    - {cite: /us/usc/t26/s408, label: "Internal Revenue Code, section 408", expect: individual retirement account}
+    - {cite: /us/usc/t26/s408A, label: "Internal Revenue Code, section 408A", expect: roth}
+    - {cite: /us/usc/t26/s72, label: "Internal Revenue Code, section 72", expect: annuit}
   items:
     - stem: Which statement about a Roth IRA is true?
       correct: Qualified withdrawals are tax-free
@@ -139,7 +139,7 @@
     before or after, the tax loss is disallowed for now and added to the cost of the new shares.
   misconception: The window is only the 30 days after the sale.
   sources:
-    - {cite: /us/usc/t26/s1091, label: "Internal Revenue Code, section 1091"}
+    - {cite: /us/usc/t26/s1091, label: "Internal Revenue Code, section 1091", expect: wash sale}
   items:
     - stem: An investor sells stock at a loss on June 10 and buys the same stock on June 25. The loss is
       correct: Disallowed under the wash sale rule

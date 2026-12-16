@@ -59,8 +59,13 @@ def validate(concepts: list, con=None) -> tuple:
                 if not cite.startswith("/us/"):
                     errs.append(f"{cid}: cite '{cite}' must look like /us/usc/t15/s77e")
                 elif con is not None:
-                    if con.execute("SELECT 1 FROM sections WHERE id=?", (cite,)).fetchone() is None:
+                    row = con.execute("SELECT heading, text FROM sections WHERE id=?", (cite,)).fetchone()
+                    if row is None:
                         errs.append(f"{cid}: cite {cite} is not in the database")
+                    elif s.get("expect") and str(s["expect"]).lower() not in (row[0] + " " + row[1]).lower():
+                        errs.append(f"{cid}: cite {cite} does not mention '{s['expect']}'; wrong section?")
+                    elif not s.get("expect"):
+                        warns.append(f"{cid}: cite {cite} has no 'expect' keyword to confirm it is the right section")
             if url and not str(url).startswith("https://"):
                 errs.append(f"{cid}: url must be https")
         for i, it in enumerate(c.get("items") or []):

@@ -1,0 +1,174 @@
+- id: market-manipulation-patterns
+  title: Name the manipulation by what the order was meant to do
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Manipulation creates a false picture of price or volume. Spoofing uses orders that are never meant to fill,
+    front-running trades ahead of a customer's order, and marking the close pushes the final price of the day.
+  misconception: An order that is cancelled before it trades cannot be a violation.
+  mechanic: Holographic order book in the Compliance Precinct. The player tags each pattern by name.
+  sources:
+    - {cite: /us/usc/t15/s78i, label: "Securities Exchange Act of 1934, section 9", expect: manipulation}
+    - {cite: /us/cfr/t17/s240.10b-5, label: "SEC Rule 10b-5", expect: manipulative}
+  items:
+    - stem: A trader enters large buy orders with no intent to execute them, then cancels after the price rises. This is
+      correct: Spoofing
+      wrong:
+        - {text: Front-running, why: "Front-running trades ahead of a customer's order."}
+        - {text: Churning, why: "Churning is excessive trading in a customer's account."}
+        - {text: Backing away, why: "Backing away is a market maker refusing its own quote."}
+      explain: Orders never meant to fill, placed to move the price, are spoofing.
+    - stem: A representative receives a large customer buy order and first buys the same stock personally. This is
+      correct: Front-running
+      wrong:
+        - {text: Marking the close, why: "That is trading at the end of the day to set the closing price."}
+        - {text: A wash trade, why: "A wash trade has no real change of ownership."}
+        - {text: Freeriding, why: "Freeriding is buying and selling without paying."}
+      explain: The representative profits from the price move the customer's order will cause.
+    - stem: A trader buys heavily in the last minute of trading to push up a stock's closing price. This is
+      correct: Marking the close
+      wrong:
+        - {text: Front-running, why: "No customer order is being traded ahead of."}
+        - {text: Churning, why: "Churning is about a customer's account and commissions."}
+        - {text: Selling away, why: "Selling away is doing securities business outside the firm."}
+      explain: The aim is the closing price, not the shares.
+
+- id: churning
+  title: Excessive trading for commissions is churning
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Churning is trading a customer's account more than the customer's goals justify, in order to earn commissions.
+    It is judged by how often and how much is traded against what the customer wanted.
+  misconception: Trading is fine as long as each individual trade is suitable.
+  sources:
+    - {url: "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2111", label: "FINRA Rule 2111 (text not copied)"}
+    - {cite: /us/cfr/t17/s240.15l-1, label: "Regulation Best Interest", expect: best interest}
+  items:
+    - stem: Excessive trading in a customer's account, mainly to generate commissions, is
+      correct: Churning
+      wrong:
+        - {text: Selling away, why: "That is selling securities outside the firm."}
+        - {text: Interpositioning, why: "That is inserting an unnecessary third party into a trade."}
+        - {text: Painting the tape, why: "That is coordinated trading to fake activity."}
+      explain: A series of trades can be excessive even when each one looks reasonable.
+
+- id: outside-activities-and-selling-away
+  title: Tell the firm first, in writing
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    A representative must give the firm written notice before taking any outside paid work. Selling a security
+    outside the firm also needs written notice, and if the representative is paid, the firm's written approval.
+  misconception: Outside work that has nothing to do with securities need not be reported.
+  sources:
+    - {url: "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3270", label: "FINRA Rule 3270 (text not copied)"}
+    - {url: "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3280", label: "FINRA Rule 3280 (text not copied)"}
+  items:
+    - stem: A representative wants a paid weekend job keeping the books for a restaurant. The representative must
+      correct: Give the firm prior written notice
+      wrong:
+        - {text: "Do nothing, since no securities are involved", why: "The notice rule covers any outside business activity."}
+        - {text: Get FINRA's approval, why: "Notice goes to the firm, not FINRA."}
+        - {text: Register the restaurant as a customer, why: "No such requirement exists."}
+      explain: Outside business activities need prior written notice to the firm.
+    - stem: A representative will be paid a commission to sell interests in a private partnership the firm does not offer. The representative must
+      correct: Give written notice and receive the firm's written approval
+      wrong:
+        - {text: Give the firm written notice only, why: "Notice alone is enough only when no pay is involved."}
+        - {text: Tell the firm after the first sale, why: "Notice must come first."}
+        - {text: "Do nothing, since the firm does not sell the product", why: "That is exactly the case the rule covers."}
+      explain: A paid private securities transaction needs approval, and the firm must supervise it.
+
+- id: communications-by-audience
+  title: Count the audience to classify a communication
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    A message sent to more than 25 retail investors within 30 days is a retail communication and needs a
+    principal's approval before use. Sent to 25 or fewer, it is correspondence and can be reviewed afterward.
+  misconception: Any email to customers counts as correspondence.
+  sources:
+    - {url: "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210", label: "FINRA Rule 2210 (text not copied)"}
+  items:
+    - stem: "A representative sends the same email about a mutual fund to {n} retail customers in one week. This is"
+      params: {n: [30, 40, 100]}
+      correct: A retail communication
+      wrong:
+        - {text: Correspondence, why: "Correspondence is 25 or fewer retail investors within 30 days."}
+        - {text: An institutional communication, why: "The recipients are retail customers."}
+        - {text: A research report, why: "A research report analyzes a security in depth; this is a sales email."}
+      explain: More than 25 retail investors within 30 days.
+    - stem: "A representative mails the same letter to {n} retail customers during one month. This is"
+      params: {n: [5, 10, 25]}
+      correct: Correspondence
+      wrong:
+        - {text: A retail communication, why: "That starts at more than 25 retail investors."}
+        - {text: An institutional communication, why: "The recipients are retail customers."}
+        - {text: Advertising that must be filed with FINRA, why: "Correspondence is not filed."}
+      explain: 25 or fewer retail investors within 30 days.
+
+- id: customer-identification
+  title: Verify who the customer is before opening the account
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Under the USA PATRIOT Act a firm must collect and verify each new customer's name, date of birth,
+    address and identification number, and check the customer against the government's sanctions list.
+  misconception: Identity checks are a firm's choice, not a legal requirement.
+  sources:
+    - {cite: /us/cfr/t31/s1023.220, label: "Customer identification programs for broker-dealers", expect: identification}
+  items:
+    - stem: Which item is NOT required by a broker-dealer's customer identification program?
+      correct: Annual income
+      wrong:
+        - {text: Date of birth, why: "It is one of the four required items for an individual."}
+        - {text: Address, why: "It is one of the four required items."}
+        - {text: Identification number, why: "A taxpayer or similar number is required."}
+      explain: The four items are name, date of birth, address and identification number.
+
+- id: senior-investor-holds
+  title: A firm may pause a payout it suspects is exploitation
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    If a firm reasonably believes a customer aged 65 or older, or an adult with an impairment, is being
+    financially exploited, it may place a temporary hold of up to 15 business days and contact the trusted contact.
+  misconception: A firm must always follow a customer's withdrawal instruction at once.
+  sources:
+    - {url: "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2165", label: "FINRA Rule 2165 (text not copied)"}
+  items:
+    - stem: A firm suspects a 78-year-old customer is being pressured into wiring money to a stranger. The firm may
+      correct: Place a temporary hold on the disbursement
+      wrong:
+        - {text: Close the account immediately, why: "Closing the account does not protect the customer."}
+        - {text: Do nothing unless the customer complains, why: "The rule lets the firm act on reasonable belief."}
+        - {text: Move the money to a firm account, why: "The firm may hold the payout, not take the assets."}
+      explain: The initial hold lasts up to 15 business days and can be extended.
+
+- id: options-account-approval
+  title: Disclosure first, signed agreement within 15 days
+  exam_section: 3
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Before an options account is approved the customer must receive the options disclosure document. The signed
+    options agreement must come back within 15 days of approval, or only closing trades are allowed.
+  misconception: The 15 days run from the first trade.
+  sources:
+    - {url: "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360", label: "FINRA Rule 2360 (text not copied)"}
+    - {cite: /us/cfr/t17/s240.9b-1, label: "SEC Rule 9b-1, options disclosure document", expect: options disclosure document}
+  items:
+    - stem: A new options customer must return the signed options agreement within
+      correct: 15 days of account approval
+      wrong:
+        - {text: 5 days of the first trade, why: "The clock runs from approval and is 15 days."}
+        - {text: 30 days of account approval, why: "The limit is 15 days."}
+        - {text: 15 days of the first trade, why: "The clock starts at approval, not the first trade."}
+      explain: After 15 days without the agreement, only closing trades are allowed.

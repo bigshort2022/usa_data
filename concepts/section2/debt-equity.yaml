@@ -1,0 +1,248 @@
+- id: rates-up-bond-prices-down
+  title: When rates rise, existing bonds get cheaper
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    A bond's coupon is fixed. When new bonds pay more, an old bond must drop in price to compete.
+    The swing is largest for long maturities and low coupons, and largest of all for zero-coupon bonds.
+  misconception: Higher interest rates are good news for someone already holding bonds.
+  mechanic: Seesaw piers in Bond Harbor. Long, low-coupon piers swing furthest.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: Interest rates rise. Prices of existing fixed-rate bonds
+      correct: Fall
+      wrong:
+        - {text: Rise, why: "Prices and rates move in opposite directions."}
+        - {text: Stay the same, why: "Only the coupon stays the same; the market price adjusts."}
+        - {text: Reset to par, why: "Bonds return to par at maturity, not when rates move."}
+      explain: Old bonds with lower coupons must get cheaper to match new yields.
+    - stem: If interest rates rise, the price of which bond falls the most?
+      correct: 20-year zero-coupon
+      wrong:
+        - {text: "2-year, 6% coupon", why: "Short maturities move least."}
+        - {text: "10-year, 6% coupon", why: "It moves more than the 2-year but less than a 20-year zero."}
+        - {text: "20-year, 6% coupon", why: "Same maturity, but coupon payments cushion the move."}
+      explain: Longest maturity and lowest coupon give the most price sensitivity.
+
+- id: yield-ladder
+  title: The yield order flips between discount and premium bonds
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    For a bond bought below par, yields rank from low to high as nominal, current, yield to maturity,
+    yield to call. For a bond bought above par the order reverses. At par all four are equal.
+  misconception: Yield to maturity is always the highest yield.
+  mechanic: A four-rung ladder in Bond Harbor whose rungs reorder when the price crosses par.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: For a callable bond trading at a discount, the lowest of these yields is the
+      correct: Nominal yield
+      wrong:
+        - {text: Current yield, why: "Current yield is above nominal because the price is below par."}
+        - {text: Yield to maturity, why: "It adds the gain back to par, so it is higher still."}
+        - {text: Yield to call, why: "It earns that gain sooner, so it is the highest."}
+      explain: "Discount ladder, low to high: nominal, current, yield to maturity, yield to call."
+    - stem: For a callable bond trading at a premium, the lowest of these yields is the
+      correct: Yield to call
+      wrong:
+        - {text: Nominal yield, why: "On a premium bond the coupon rate is the highest of the four."}
+        - {text: Current yield, why: "It is below nominal but above the two yields that count the loss to par."}
+        - {text: Yield to maturity, why: "It spreads the loss over more years than yield to call does."}
+      explain: "Premium ladder, high to low: nominal, current, yield to maturity, yield to call."
+
+- id: liquidation-priority
+  title: Creditors are paid before owners
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    When a company is liquidated, secured creditors are paid first, then unsecured creditors such as
+    debenture holders, then subordinated debt, then preferred stock, and common stock last.
+  misconception: Preferred stockholders rank with bondholders.
+  sources:
+    - {cite: /us/usc/t11/s726, label: "Bankruptcy Code, distribution of property of the estate", expect: distribution}
+    - {cite: /us/usc/t11/s507, label: "Bankruptcy Code, priorities", expect: priorit}
+  items:
+    - stem: In a corporate liquidation, which of these is paid last?
+      correct: Common stockholders
+      wrong:
+        - {text: Preferred stockholders, why: "Preferred ranks ahead of common."}
+        - {text: Subordinated debenture holders, why: "They are creditors and rank ahead of all stock."}
+        - {text: Secured bondholders, why: "They are paid first from the pledged assets."}
+      explain: Every creditor is paid before any owner, and common owners come last.
+
+- id: cumulative-preferred
+  title: Cumulative preferred is owed every skipped dividend
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    If a company skips dividends on cumulative preferred stock, the missed amounts pile up. All of them,
+    plus the current year's dividend, must be paid before common stockholders get anything.
+  misconception: A skipped preferred dividend is simply lost.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: "A {rate}%, $100 par cumulative preferred paid nothing for the last {years} years. Before common holders can be paid this year, each preferred share must receive"
+      params: {rate: [5, 6, 8], years: [2, 3]}
+      correct: "${rate * (years + 1)}"
+      wrong:
+        - {text: "${rate * years}", why: "That covers the missed years and forgets this year's dividend."}
+        - {text: "${rate}", why: "That is one year's dividend; the missed years are still owed."}
+        - {text: "${rate * (years + 2)}", why: "That counts one year too many."}
+      explain: "{years} missed years plus the current year, at ${rate} a year."
+
+- id: ex-dividend-date
+  title: Buy before the ex-date to get the dividend
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  changed: With one-day settlement since May 28, 2024, the ex-dividend date is the record date itself. Older materials say one business day before.
+  plain: >-
+    Only owners on the record date receive a dividend. Because a regular-way trade settles the next
+    business day, a buyer must purchase before the ex-dividend date, which is now the record date.
+  misconception: Buying on the record date earns the dividend.
+  mechanic: The dividend train in Equity Heights leaves on the ex-date.
+  sources:
+    - {cite: /us/cfr/t17/s240.15c6-1, label: "SEC Rule 15c6-1, settlement cycle", expect: settlement cycle}
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: A stock's record date is Thursday. To receive the dividend, the latest day to buy in a regular-way trade is
+      correct: Wednesday
+      wrong:
+        - {text: Tuesday, why: "That was correct under two-day settlement."}
+        - {text: Thursday, why: "A Thursday trade settles Friday, after the record date."}
+        - {text: Friday, why: "That is after the record date altogether."}
+      explain: The trade must settle by Thursday, so it must be made by Wednesday.
+    - stem: Which dividend date is NOT set by the company's board of directors?
+      correct: Ex-dividend date
+      wrong:
+        - {text: Declaration date, why: "The board announces the dividend on this date."}
+        - {text: Record date, why: "The board chooses the record date."}
+        - {text: Payable date, why: "The board chooses when the dividend is paid."}
+      explain: FINRA or the exchange sets the ex-date from the record date and the settlement cycle.
+
+- id: rights-versus-warrants
+  title: Rights are short and cheap; warrants are long and start out of the money
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Rights go to existing shareholders, last about a month and let them buy below the market price.
+    Warrants are attached to new issues as a sweetener, last for years and start with an exercise price above the market.
+  misconception: Rights and warrants are two names for the same thing.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: Compared with rights, warrants generally have
+      correct: Longer lives and an exercise price above market when issued
+      wrong:
+        - {text: Shorter lives, why: "Rights are the short-lived ones, about 30 to 45 days."}
+        - {text: An exercise price below market when issued, why: "That describes rights."}
+        - {text: Voting rights, why: "Neither carries a vote until exercised into stock."}
+      explain: Warrants are long-term and start out of the money.
+
+- id: treasury-securities
+  title: Bills, notes, bonds and TIPS
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Treasury bills mature within a year and are sold at a discount with no coupon. Notes run 2 to 10 years and
+    bonds 20 to 30, both paying interest twice a year. TIPS adjust their principal for inflation.
+  misconception: Treasury bills pay a coupon.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: Which Treasury security adjusts its principal for inflation?
+      correct: TIPS
+      wrong:
+        - {text: Treasury bill, why: "Bills are short-term discount securities with no adjustment."}
+        - {text: Treasury STRIPS, why: "STRIPS are zero-coupon pieces of notes and bonds."}
+        - {text: Treasury note, why: "A note pays a fixed coupon on fixed principal."}
+      explain: TIPS principal moves with the Consumer Price Index.
+    - stem: Interest on a Treasury note is
+      correct: Taxed by the federal government and exempt from state and local tax
+      wrong:
+        - {text: Exempt from federal tax and taxed by states, why: "That is the reverse; it resembles municipal bonds."}
+        - {text: Exempt at every level, why: "Federal tax applies."}
+        - {text: Taxed at every level, why: "States cannot tax interest on federal debt."}
+      explain: Federal debt is taxed federally and exempt at state and local levels.
+
+- id: ginnie-mae-backing
+  title: Only Ginnie Mae carries the government's direct backing
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    GNMA securities are backed by the full faith and credit of the US government. FNMA and FHLMC are
+    government-sponsored enterprises backed by themselves. All three still carry prepayment risk.
+  misconception: Every agency security is government-guaranteed and risk-free.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: Which agency security is backed by the full faith and credit of the US government?
+      correct: GNMA
+      wrong:
+        - {text: FNMA, why: "Fannie Mae is a government-sponsored enterprise, not the government."}
+        - {text: FHLMC, why: "Freddie Mac is also a government-sponsored enterprise."}
+        - {text: None of them, why: "Ginnie Mae is the exception."}
+      explain: Ginnie Mae is the only one with a direct government guarantee.
+    - stem: Rates drop and homeowners refinance. A mortgage-backed security holder faces
+      correct: Prepayment risk
+      wrong:
+        - {text: Extension risk, why: "Extension is the opposite: repayment slows when rates rise."}
+        - {text: Credit risk, why: "Being repaid early is not a default."}
+        - {text: Currency risk, why: "These are dollar securities."}
+      explain: Principal comes back early and must be reinvested at lower rates.
+
+- id: general-obligation-versus-revenue
+  title: GO bonds are paid from taxes; revenue bonds from the project
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    A general obligation bond is backed by the issuer's taxing power and usually needs voter approval.
+    A revenue bond is paid only from the fees a project earns, so it is riskier and yields more.
+  misconception: Every municipal bond is backed by taxes.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: A municipal revenue bond is backed by
+      correct: Fees paid by users of the project
+      wrong:
+        - {text: Property taxes, why: "Property taxes back general obligation bonds."}
+        - {text: The full faith and credit of the issuer, why: "That is the general obligation pledge."}
+        - {text: State sales taxes, why: "Revenue bonds rely on the project, not general taxes."}
+      explain: Tolls, water bills and airport charges repay revenue bonds.
+    - stem: Which municipal bond usually needs voter approval before it is issued?
+      correct: General obligation bond
+      wrong:
+        - {text: Revenue bond, why: "No taxes are pledged, so no vote is needed."}
+        - {text: Industrial development bond, why: "It is a kind of revenue bond backed by a company's payments."}
+        - {text: Revenue anticipation note, why: "It is short-term borrowing against expected revenue."}
+      explain: Voters approve because their taxes repay it.
+
+- id: commercial-paper
+  title: Commercial paper stays exempt by maturing within 270 days
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Commercial paper is short-term unsecured corporate debt sold at a discount. It avoids registration
+    because it matures in nine months or less, which the exam states as 270 days.
+  misconception: All corporate debt must be registered.
+  sources:
+    - {cite: /us/usc/t15/s77c, label: "Securities Act of 1933, section 3(a)(3)", expect: nine months}
+  items:
+    - stem: To be exempt from registration, commercial paper must mature within
+      correct: 270 days
+      wrong:
+        - {text: 90 days, why: "Too short; the limit is nine months."}
+        - {text: 180 days, why: "Too short; the limit is nine months."}
+        - {text: 1 year, why: "One year is the general boundary for money market instruments, not this exemption."}
+      explain: The exemption covers notes maturing in nine months or less.

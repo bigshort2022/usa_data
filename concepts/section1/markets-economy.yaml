@@ -1,0 +1,114 @@
+- id: primary-versus-secondary-market
+  title: In the primary market the issuer gets the money
+  exam_section: 1
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    A primary market sale is a new issue, and the proceeds go to the issuer. Every later trade is in the
+    secondary market, between investors, and the issuer receives nothing.
+  misconception: A company earns money every time its stock trades.
+  mechanic: Follow-the-crate job in the Issuance Yard. Cash returns to the issuer only on the first sale.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 1"}
+  items:
+    - stem: A corporation sells newly issued shares to the public for the first time. The proceeds go to
+      correct: The issuer
+      wrong:
+        - {text: The selling shareholders, why: "That describes a secondary offering by existing holders, not a new issue."}
+        - {text: The exchange where the shares will list, why: "An exchange collects listing fees, not offering proceeds."}
+        - {text: The transfer agent, why: "The transfer agent keeps ownership records and is paid a fee."}
+      explain: An IPO is a primary market sale, so the issuer raises the capital.
+
+- id: firm-commitment-versus-best-efforts
+  title: Who is stuck with the unsold shares
+  exam_section: 1
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    In a firm commitment the underwriter buys the whole issue and carries the risk of unsold shares.
+    In a best-efforts deal the underwriter only acts as agent, and unsold shares go back to the issuer.
+  misconception: Underwriters always guarantee the issuer its money.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 1"}
+  items:
+    - stem: In a best-efforts underwriting, the underwriter acts as
+      correct: Agent for the issuer
+      wrong:
+        - {text: Principal, why: "Acting as principal and buying the issue describes a firm commitment."}
+        - {text: Market maker, why: "Market making happens in the secondary market after the offering."}
+        - {text: Trustee, why: "A trustee protects bondholders under an indenture."}
+      explain: Best efforts is an agency arrangement, so the issuer keeps the risk.
+    - stem: In a firm-commitment underwriting, the risk of unsold shares falls on
+      correct: The underwriters
+      wrong:
+        - {text: The issuer, why: "The issuer has already been paid by the syndicate."}
+        - {text: The selling group, why: "Selling group members help distribute and take no liability."}
+        - {text: The SEC, why: "The SEC reviews disclosure and takes no financial part."}
+      explain: The syndicate buys the issue as principal and owns whatever it cannot resell.
+
+- id: third-and-fourth-markets
+  title: Listed stock traded off the exchange is the third market
+  exam_section: 1
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Exchange-listed securities traded over-the-counter through dealers make up the third market. Institutions
+    trading directly with each other through electronic networks make up the fourth.
+  misconception: Listed stocks can trade only on the exchange that lists them.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 1"}
+  items:
+    - stem: A trade in an NYSE-listed stock executed over-the-counter through a dealer takes place in the
+      correct: Third market
+      wrong:
+        - {text: Primary market, why: "The primary market is for new issues."}
+        - {text: Second market, why: "The second market is OTC trading of unlisted securities."}
+        - {text: Fourth market, why: "The fourth market is institutions trading directly, with no dealer."}
+      explain: Listed securities traded OTC define the third market.
+
+- id: leading-indicators
+  title: Leading indicators move before the economy does
+  exam_section: 1
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Leading indicators such as building permits, stock prices and new orders turn before the economy.
+    Coincident indicators move with it, and lagging indicators confirm it afterward.
+  misconception: Unemployment figures predict where the economy is going.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 1"}
+  items:
+    - stem: Which of these is a leading economic indicator?
+      correct: Building permits
+      wrong:
+        - {text: Average duration of unemployment, why: "It changes after the economy has turned, so it lags."}
+        - {text: Industrial production, why: "It moves with the economy, so it is coincident."}
+        - {text: The prime rate, why: "Banks adjust prime after conditions change, so it lags."}
+      explain: Permits signal construction that has not happened yet.
+    - stem: A recession is commonly defined as GDP falling for
+      correct: Two consecutive quarters
+      wrong:
+        - {text: One quarter, why: "A single weak quarter is not enough."}
+        - {text: Six consecutive quarters, why: "Six quarters is the usual definition of a depression."}
+        - {text: One full year, why: "The standard measure is two quarters, which is six months."}
+      explain: Two straight quarters of decline is the standard exam definition.
+
+- id: fed-rates-who-sets-what
+  title: The Fed sets the discount rate and only targets fed funds
+  exam_section: 1
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    The discount rate is what the Fed charges banks, and the Fed sets it directly. The fed funds rate is what
+    banks charge each other overnight; the Fed sets a target for it. Banks set the prime rate themselves.
+  misconception: The Fed sets every interest rate.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 1"}
+  items:
+    - stem: Which rate does the Federal Reserve set directly?
+      correct: Discount rate
+      wrong:
+        - {text: Prime rate, why: "Commercial banks set prime for their best corporate borrowers."}
+        - {text: Fed funds market rate, why: "Banks negotiate it with each other; the Fed only sets a target."}
+        - {text: Broker call loan rate, why: "Banks set it for loans to broker-dealers."}
+      explain: The discount rate is the Fed's own lending rate.

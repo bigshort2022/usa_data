@@ -117,9 +117,12 @@ def test_validate_catches_bad_concepts(built):
     missing = dict(good, id="x-missing", sources=[{"cite": "/us/usc/t15/s9999"}])
     collide = dict(good, id="x-collide", items=[{"stem": "s", "correct": "a",
                    "wrong": [{"text": "a", "why": "w"}, {"text": "b", "why": "w"}, {"text": "c", "why": "w"}]}])
-    errs, _ = cb.validate([missing, collide, dict(good)], con)
+    wrong_place = dict(good, id="x-wrong-place", sources=[{"cite": "/us/usc/t15/s77e", "expect": "margin"}])
+    right_place = dict(good, id="x-right-place", sources=[{"cite": "/us/usc/t15/s77e", "expect": "Registration Statement"}])
+    errs, _ = cb.validate([missing, collide, wrong_place, right_place], con)
     joined = "\n".join(errs)
     assert "not in the database" in joined and "collide" in joined
+    assert "x-wrong-place" in joined and "x-right-place" not in joined
 
 
 def test_draft_stub_and_command(built, tmp_path):

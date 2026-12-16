@@ -1,0 +1,273 @@
+- id: fund-share-classes-and-breakpoints
+  title: Class A shares get breakpoints
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Class A shares charge a front-end load that shrinks at set purchase sizes called breakpoints.
+    Selling a customer just under a breakpoint to earn a bigger commission is prohibited.
+  misconception: Every share class offers the same discounts for large purchases.
+  sources:
+    - {url: "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2341", label: "FINRA Rule 2341 (text not copied)"}
+  items:
+    - stem: Breakpoints reduce the sales charge on which mutual fund share class?
+      correct: Class A
+      wrong:
+        - {text: Class B, why: "Class B has a back-end charge that declines with time, not with size."}
+        - {text: Class C, why: "Class C charges a level annual fee."}
+        - {text: All classes equally, why: "Breakpoints apply to front-end loads."}
+      explain: Breakpoints are volume discounts on front-end loads.
+    - stem: A letter of intent lets an investor reach a breakpoint by investing over a period of up to
+      correct: 13 months
+      wrong:
+        - {text: 90 days, why: "Ninety days is how far back the letter may be dated."}
+        - {text: 6 months, why: "The period is longer."}
+        - {text: 24 months, why: "The period is shorter."}
+      explain: A letter of intent covers 13 months and may be backdated 90 days.
+
+- id: sales-charge-percent
+  title: The sales charge is a percent of the offering price
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    A fund's public offering price is its net asset value plus the sales charge. The sales charge percent
+    is the charge divided by the offering price, not by the net asset value.
+  misconception: Divide the sales charge by the net asset value.
+  sources:
+    - {url: "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2341", label: "FINRA Rule 2341 (text not copied)"}
+  items:
+    - stem: "A mutual fund has a NAV of ${pop * (1 - pct / 100):.2f} and a public offering price of ${pop:.2f}. The sales charge is"
+      params: {pop: [20, 25, 40], pct: [4, 5, 8]}
+      correct: "{pct}%"
+      wrong:
+        - {text: "{pct / (1 - pct / 100):.2f}%", why: "That divides the charge by NAV instead of the offering price."}
+        - {text: "8.5%", why: "That is the maximum allowed, not this fund's charge."}
+        - {text: "{pop * pct / 100:.2f}%", why: "That is the charge in dollars, not as a percent."}
+      explain: "The charge is ${pop * pct / 100:.2f}. Divide it by the ${pop:.2f} offering price."
+
+- id: etf-versus-mutual-fund
+  title: ETFs trade all day; mutual funds price once
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    An exchange-traded fund trades on an exchange at market prices all day and can be bought on margin
+    or sold short. A mutual fund is bought from and redeemed with the fund at the day's closing NAV.
+  misconception: ETFs and mutual funds are priced the same way.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: Unlike a mutual fund, an exchange-traded fund
+      correct: Trades all day at market prices
+      wrong:
+        - {text: Is priced once a day at NAV, why: "That describes a mutual fund."}
+        - {text: Cannot be sold short, why: "ETFs can be sold short; mutual funds cannot."}
+        - {text: Is redeemed by the investor directly with the fund, why: "Retail investors sell ETF shares on the exchange."}
+      explain: ETFs trade like stock.
+
+- id: reit-pass-through
+  title: REITs pass through income, not losses
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    A real estate investment trust avoids tax at the trust level by paying out at least 90% of its taxable
+    income. It passes income to investors but cannot pass through losses, unlike a limited partnership.
+  misconception: REIT investors can deduct the trust's losses.
+  sources:
+    - {cite: /us/usc/t26/s857, label: "Internal Revenue Code, section 857", expect: real estate investment trust}
+  items:
+    - stem: To avoid tax at the entity level, a REIT must distribute at least what share of its taxable income?
+      correct: 90%
+      wrong:
+        - {text: 75%, why: "75% is the share of assets and income that must come from real estate."}
+        - {text: 50%, why: "Too low."}
+        - {text: 100%, why: "The requirement is 90%, not all of it."}
+      explain: Paying out 90% lets the trust act as a conduit.
+
+- id: limited-partner-liability
+  title: A limited partner who manages loses limited liability
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    In a direct participation program the general partner manages and has unlimited liability. Limited partners
+    risk only what they invested, as long as they stay out of management.
+  misconception: Limited partners can help run the partnership without consequence.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: A limited partner who takes part in managing the partnership risks
+      correct: Losing limited liability
+      wrong:
+        - {text: Losing the pass-through of losses, why: "Tax treatment does not depend on who manages."}
+        - {text: Double taxation, why: "Partnerships are not taxed at the entity level."}
+        - {text: "Nothing; it is allowed", why: "Taking part in management can make a limited partner liable like a general partner."}
+      explain: Limited partners must stay passive to keep their protection.
+
+- id: variable-annuity-risk
+  title: In a variable annuity the customer carries the investment risk
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    A fixed annuity pays a guaranteed rate, so the insurer bears the risk and it is not a security.
+    A variable annuity's value follows its subaccounts, so the customer bears the risk and it is a security.
+  misconception: All annuities are insurance products with guaranteed returns.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: In a variable annuity, investment risk is carried by the
+      correct: Annuitant
+      wrong:
+        - {text: Insurance company, why: "The insurer carries the risk in a fixed annuity."}
+        - {text: State guaranty fund, why: "Guaranty funds respond to insurer failure, not market losses."}
+        - {text: Separate account custodian, why: "The custodian holds assets and takes no market risk."}
+      explain: The customer chooses the subaccounts and bears their results.
+
+- id: section-529-plan
+  title: 529 plans grow tax-free for education
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Contributions to a 529 plan are made with after-tax money, and withdrawals are tax-free when used for
+    qualified education costs. The account owner, not the student, keeps control.
+  misconception: 529 contributions are deductible on a federal return.
+  sources:
+    - {cite: /us/usc/t26/s529, label: "Internal Revenue Code, section 529", expect: qualified tuition}
+  items:
+    - stem: Which statement about a 529 plan is true?
+      correct: Qualified withdrawals are free of federal tax
+      wrong:
+        - {text: Contributions are deductible on a federal return, why: "Contributions are after-tax at the federal level."}
+        - {text: The beneficiary controls the account, why: "The account owner keeps control."}
+        - {text: "Contributions are capped at $2,000 a year", why: "That limit belongs to the Coverdell account."}
+      explain: Growth and qualified withdrawals are tax-free.
+
+- id: option-breakeven-put
+  title: A put breaks even at strike minus premium
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    A put buyer profits only after the stock falls below the strike by more than the premium paid.
+    The most a put can gain is the strike minus the premium, because a stock cannot fall below zero.
+  misconception: A long put has unlimited profit like a long call.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: "An investor buys 1 ABC {strike} put at {prem}. The breakeven price is"
+      params: {strike: [30, 45, 60], prem: [2, 4]}
+      correct: "{strike - prem}"
+      wrong:
+        - {text: "{strike + prem}", why: "Strike plus premium is the breakeven for a call."}
+        - {text: "{strike}", why: "At the strike the put has no intrinsic value and the premium is lost."}
+        - {text: "{strike - 2 * prem}", why: "The premium is counted once, not twice."}
+      explain: "Strike of {strike} minus premium of {prem}."
+    - stem: "An investor buys 1 ABC {strike} put at {prem}. The maximum gain is"
+      params: {strike: [30, 45, 60], prem: [2, 4]}
+      correct: "${(strike - prem) * 100}"
+      wrong:
+        - {text: Unlimited, why: "A stock cannot fall below zero, so the gain is capped."}
+        - {text: "${prem * 100}", why: "The premium is the maximum loss, not the gain."}
+        - {text: "${strike * 100}", why: "That forgets the premium paid."}
+      explain: "If the stock goes to zero the put is worth {strike}; subtract the {prem} premium and multiply by 100 shares."
+
+- id: option-rights-and-obligations
+  title: Buyers have rights; writers have obligations
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    An option buyer pays a premium for a right and can lose only that premium. A writer collects the premium
+    and takes on an obligation, and an uncovered call writer's loss has no limit.
+  misconception: Selling options is a safe way to collect income.
+  mechanic: Options as gadgets. Writing grants charge now and attaches a tether that can drag the player.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: The maximum loss for the writer of an uncovered call is
+      correct: Unlimited
+      wrong:
+        - {text: The premium received, why: "The premium is the writer's maximum gain."}
+        - {text: Strike minus premium, why: "That is the maximum loss for a put writer."}
+        - {text: Strike plus premium, why: "That is the breakeven, not the loss."}
+      explain: The stock can rise without limit and the writer must deliver it at the strike.
+    - stem: The writer of a put, if assigned, must
+      correct: Buy the stock at the strike price
+      wrong:
+        - {text: Sell the stock at the strike price, why: "That is the call writer's obligation."}
+        - {text: Pay the premium, why: "The buyer pays the premium; the writer receives it."}
+        - {text: Deliver cash equal to the premium, why: "Equity options settle in stock, not the premium."}
+      explain: A put gives its buyer the right to sell, so the writer must buy.
+
+- id: intrinsic-and-time-value
+  title: Premium is intrinsic value plus time value
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Intrinsic value is how far an option is in the money and is never negative. Whatever remains of the
+    premium is time value, which shrinks to zero at expiration.
+  misconception: The whole premium is what the option is worth if exercised today.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: "With the stock at {strike + itm}, a {strike} call trades at {itm + tv}. Its time value is"
+      params: {strike: [40, 50], itm: [3, 6], tv: [2, 4]}
+      correct: "{tv}"
+      wrong:
+        - {text: "{itm}", why: "That is the intrinsic value: stock price minus strike."}
+        - {text: "{itm + tv}", why: "That is the whole premium."}
+        - {text: "0", why: "Time value is zero only at expiration."}
+      explain: "Intrinsic value is {itm}. The other {tv} of the premium is time value."
+
+- id: protective-put-and-covered-call
+  title: A put insures stock; a covered call rents it out
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Buying a put on stock you own sets a floor under the sale price and keeps all the upside.
+    Writing a call on stock you own adds income and gives up gains above the strike, with no protection below.
+  misconception: A covered call protects against a fall in the stock.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: A customer owns 100 shares and wants protection against a drop while keeping all the upside. The customer should
+      correct: Buy a put
+      wrong:
+        - {text: Write a call, why: "That caps the upside and protects only by the premium."}
+        - {text: Buy a call, why: "A call profits from a rise; it does not protect stock already owned."}
+        - {text: Write a put, why: "That adds downside exposure."}
+      explain: A protective put sets a floor and leaves gains uncapped.
+
+- id: systematic-versus-unsystematic-risk
+  title: Diversification cannot remove market risk
+  exam_section: 2
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Systematic risk, such as market, interest rate and inflation risk, hits everything at once.
+    Unsystematic risk belongs to one company or sector, so owning many different securities reduces it.
+  misconception: A well-diversified portfolio is safe from a market decline.
+  mechanic: City weather. A rate storm or inflation heatwave hits every block; a fire hits one building.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 2"}
+  items:
+    - stem: A portfolio of 100 different stocks across many industries is still exposed to
+      correct: Market risk
+      wrong:
+        - {text: Business risk, why: "Spreading across companies reduces it."}
+        - {text: Credit risk, why: "Credit risk concerns debt issuers and is reduced by diversifying."}
+        - {text: Liquidity risk, why: "It belongs to particular thinly traded securities."}
+      explain: Market risk is systematic.
+    - stem: A retiree living on interest from long-term fixed-rate bonds is hurt most by a steady rise in consumer prices. This is
+      correct: Purchasing power risk
+      wrong:
+        - {text: Call risk, why: "Call risk is early redemption when rates fall."}
+        - {text: Currency risk, why: "No foreign currency is involved."}
+        - {text: Business risk, why: "The issuer is not the problem; inflation is."}
+      explain: Fixed payments buy less as prices rise.

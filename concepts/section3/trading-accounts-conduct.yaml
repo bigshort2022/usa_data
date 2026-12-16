@@ -10,7 +10,7 @@
   misconception: Stocks still settle in two days.
   mechanic: Courier job on a visible clock in The Floor.
   sources:
-    - {cite: /us/cfr/t17/s240.15c6-1, label: "SEC Rule 15c6-1, settlement cycle"}
+    - {cite: /us/cfr/t17/s240.15c6-1, label: "SEC Rule 15c6-1, settlement cycle", expect: settlement cycle}
   items:
     - stem: A customer buys listed stock on Monday in a regular-way trade. With no holidays, the trade settles on
       correct: Tuesday
@@ -30,8 +30,8 @@
     purchase. FINRA and the exchanges, not the Fed, set the lower maintenance level that applies afterward.
   misconception: FINRA or the SEC sets the initial margin percentage.
   sources:
-    - {cite: /us/cfr/t12/s220.12, label: "Regulation T, supplement: margin requirements"}
-    - {cite: /us/usc/t15/s78g, label: "Securities Exchange Act of 1934, section 7"}
+    - {cite: /us/cfr/t12/s220.12, label: "Regulation T, supplement: margin requirements", expect: margin}
+    - {cite: /us/usc/t15/s78g, label: "Securities Exchange Act of 1934, section 7", expect: margin}
   items:
     - stem: "A customer opens a margin account and buys ${amount} of listed stock. The Regulation T deposit is"
       params: {amount: [12000, 20000, 30000]}
@@ -80,9 +80,9 @@
     The civil penalty can reach three times the profit made or loss avoided.
   misconception: Only the person who trades is liable.
   sources:
-    - {cite: /us/usc/t15/s78u-1, label: "Securities Exchange Act of 1934, section 21A"}
-    - {cite: /us/usc/t15/s78ff, label: "Securities Exchange Act of 1934, section 32"}
-    - {cite: /us/cfr/t17/s240.10b-5, label: "SEC Rule 10b-5"}
+    - {cite: /us/usc/t15/s78u-1, label: "Securities Exchange Act of 1934, section 21A", expect: three times}
+    - {cite: /us/usc/t15/s78ff, label: "Securities Exchange Act of 1934, section 32", expect: penalt}
+    - {cite: /us/cfr/t17/s240.10b-5, label: "SEC Rule 10b-5", expect: manipulative}
   items:
     - stem: The maximum civil penalty for insider trading is
       correct: Three times the profit made or loss avoided
@@ -104,9 +104,9 @@
   misconception: Cash deposits under $10,000 never need reporting.
   mechanic: Two forms on the desk in the Compliance Precinct; a phone call that tests the no-tip-off rule.
   sources:
-    - {cite: /us/cfr/t31/s1010.311, label: "Bank Secrecy Act rules, reports of transactions in currency"}
-    - {cite: /us/cfr/t31/s1023.320, label: "Bank Secrecy Act rules, broker-dealer suspicious activity reports"}
-    - {cite: /us/usc/t31/s5324, label: "Bank Secrecy Act, structuring"}
+    - {cite: /us/cfr/t31/s1010.311, label: "Bank Secrecy Act rules, reports of transactions in currency", expect: currency}
+    - {cite: /us/cfr/t31/s1023.320, label: "Bank Secrecy Act rules, broker-dealer suspicious activity reports", expect: suspicious}
+    - {cite: /us/usc/t31/s5324, label: "Bank Secrecy Act, structuring", expect: structur}
   items:
     - stem: A customer deposits $9,500 in cash on each of three days in a row. The firm should
       correct: File a Suspicious Activity Report
@@ -133,7 +133,7 @@
     customer's best interest. The rule has four parts: disclosure, care, conflict of interest and compliance.
   misconception: Suitability is the standard for retail recommendations.
   sources:
-    - {cite: /us/cfr/t17/s240.15l-1, label: "Regulation Best Interest"}
+    - {cite: /us/cfr/t17/s240.15l-1, label: "Regulation Best Interest", expect: best interest}
   items:
     - stem: Which is NOT one of the four obligations under Regulation Best Interest?
       correct: Guarantee

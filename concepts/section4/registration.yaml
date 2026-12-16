@@ -1,0 +1,67 @@
+- id: forms-u4-and-u5
+  title: U4 in, U5 out, 30 days for each
+  exam_section: 4
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    A firm files Form U4 to register a person and must amend it within 30 days of a change. When the person
+    leaves, the firm files Form U5 within 30 days and gives the person a copy.
+  misconception: The representative files the U5 on resigning.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 4"}
+  items:
+    - stem: A representative resigns. The firm must file Form U5 within
+      correct: 30 days
+      wrong:
+        - {text: 10 days, why: "The deadline is longer."}
+        - {text: 15 days, why: "Fifteen days is the options agreement window."}
+        - {text: 60 days, why: "Sixty days is the IRA rollover window."}
+      explain: 30 days, with a copy to the former representative.
+    - stem: A representative leaves the industry and takes part in no continuing education program. The registration lapses after
+      correct: 2 years
+      wrong:
+        - {text: 1 year, why: "The period is longer."}
+        - {text: 4 years, why: "Four years is how long an SIE result stays valid."}
+        - {text: 5 years, why: "Five years applies only inside FINRA's qualification maintenance program."}
+      explain: Representative registrations lapse after two years; the SIE lasts four.
+
+- id: continuing-education
+  title: Regulatory Element every year, Firm Element every year
+  exam_section: 4
+  status: seed
+  checked: 2026-12-16
+  changed: The Regulatory Element became annual in 2023. Older materials say every three years.
+  plain: >-
+    FINRA's Regulatory Element must be completed every year by December 31. The Firm Element is training
+    each firm plans for its own registered staff every year.
+  misconception: The Regulatory Element is due every three years.
+  sources:
+    - {url: "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1240", label: "FINRA Rule 1240 (text not copied)"}
+  items:
+    - stem: The Regulatory Element of continuing education must be completed
+      correct: Every year
+      wrong:
+        - {text: Every 2 years, why: "Two years is when a registration lapses."}
+        - {text: Every 3 years, why: "That was the rule before 2023."}
+        - {text: "Once, within 120 days of registration", why: "That was the old first-cycle timing and no longer applies."}
+      explain: It has been annual since 2023.
+
+- id: arbitration-is-final
+  title: FINRA arbitration awards are binding
+  exam_section: 4
+  status: seed
+  checked: 2026-12-16
+  plain: >-
+    Disputes between member firms and their staff must go to FINRA arbitration, and the award is binding with
+    no appeal on the merits. A customer is bound only by signing an arbitration agreement. Mediation is voluntary.
+  misconception: A party that loses in arbitration can appeal to the SEC.
+  sources:
+    - {url: "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf", label: "FINRA SIE content outline, section 4"}
+  items:
+    - stem: An award in FINRA arbitration is
+      correct: Binding and final
+      wrong:
+        - {text: Advisory only, why: "That describes nothing in FINRA's process; mediation is the non-binding route."}
+        - {text: Appealable to the SEC, why: "Disciplinary decisions can be appealed, not arbitration awards."}
+        - {text: Binding on the firm but not the customer, why: "It binds both sides."}
+      explain: Arbitration awards cannot be appealed on the merits.

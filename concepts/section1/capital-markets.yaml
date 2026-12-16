@@ -9,7 +9,7 @@
   misconception: A registered security has been checked and endorsed by the government.
   mechanic: Stamp desk in the Issuance Yard. The only stamp available reads "effective", never "approved".
   sources:
-    - {cite: /us/usc/t15/s77w, label: "Securities Act of 1933, section 23"}
+    - {cite: /us/usc/t15/s77w, label: "Securities Act of 1933, section 23", expect: passed upon}
   items:
     - stem: A representative tells a customer that a new stock issue "has been approved by the SEC". This statement is
       correct: Prohibited, because the SEC never approves securities
@@ -31,8 +31,8 @@
   misconception: Orders can be accepted once the registration statement is filed.
   mechanic: A three-gate dock. Crates may be shown at gate two and sold only past gate three.
   sources:
-    - {cite: /us/usc/t15/s77e, label: "Securities Act of 1933, section 5"}
-    - {cite: /us/usc/t15/s77h, label: "Securities Act of 1933, section 8"}
+    - {cite: /us/usc/t15/s77e, label: "Securities Act of 1933, section 5", expect: registration statement}
+    - {cite: /us/usc/t15/s77h, label: "Securities Act of 1933, section 8", expect: twentieth day}
   items:
     - stem: During the cooling-off period, an underwriter may
       correct: Send a preliminary prospectus
@@ -59,9 +59,9 @@
     are exempt because of how they are made, such as private placements. Antifraud rules apply to all.
   misconception: An exempt security is exempt from every securities law.
   sources:
-    - {cite: /us/usc/t15/s77c, label: "Securities Act of 1933, section 3 (exempted securities)"}
-    - {cite: /us/usc/t15/s77d, label: "Securities Act of 1933, section 4 (exempted transactions)"}
-    - {cite: /us/cfr/t17/s240.10b-5, label: "SEC Rule 10b-5"}
+    - {cite: /us/usc/t15/s77c, label: "Securities Act of 1933, section 3 (exempted securities)", expect: exempted securities}
+    - {cite: /us/usc/t15/s77d, label: "Securities Act of 1933, section 4 (exempted transactions)", expect: exempted transactions}
+    - {cite: /us/cfr/t17/s240.10b-5, label: "SEC Rule 10b-5", expect: manipulative}
   items:
     - stem: Which of these is an exempt security under the Securities Act of 1933?
       correct: A municipal bond
@@ -81,8 +81,8 @@
     two years, or net worth above $1 million not counting the primary home.
   misconception: The home counts toward the $1 million net worth test.
   sources:
-    - {cite: /us/cfr/t17/s230.501, label: "Regulation D, Rule 501"}
-    - {cite: /us/cfr/t17/s230.506, label: "Regulation D, Rule 506"}
+    - {cite: /us/cfr/t17/s230.501, label: "Regulation D, Rule 501", expect: accredited investor}
+    - {cite: /us/cfr/t17/s230.506, label: "Regulation D, Rule 506", expect: exemption}
   items:
     - stem: Which individual is an accredited investor under Regulation D?
       correct: "Income above $200,000 in each of the last two years"
@@ -103,8 +103,8 @@
   misconception: The Fed buying securities takes money out of the economy.
   mechanic: Two valves in Federal Square. Buying fills the fountain and lowers the rate tower.
   sources:
-    - {cite: /us/usc/t12/s263, label: "Federal Reserve Act, Federal Open Market Committee"}
-    - {cite: /us/usc/t12/s225a, label: "Federal Reserve Act, monetary policy objectives"}
+    - {cite: /us/usc/t12/s263, label: "Federal Reserve Act, Federal Open Market Committee", expect: federal open market committee}
+    - {cite: /us/usc/t12/s225a, label: "Federal Reserve Act, monetary policy objectives", expect: maximum employment}
   items:
     - stem: The Federal Reserve wants to slow inflation. It is most likely to
       correct: Sell Treasury securities in the open market

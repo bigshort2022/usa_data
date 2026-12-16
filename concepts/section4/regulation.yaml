@@ -8,8 +8,8 @@
     governs trading afterward and set up the Securities and Exchange Commission.
   misconception: The Securities Act of 1933 created the SEC.
   sources:
-    - {cite: /us/usc/t15/s78d, label: "Securities Exchange Act of 1934, section 4"}
-    - {cite: /us/usc/t15/s77e, label: "Securities Act of 1933, section 5"}
+    - {cite: /us/usc/t15/s78d, label: "Securities Exchange Act of 1934, section 4", expect: securities and exchange commission}
+    - {cite: /us/usc/t15/s77e, label: "Securities Act of 1933, section 5", expect: registration statement}
   items:
     - stem: Which act created the SEC?
       correct: Securities Exchange Act of 1934
@@ -30,7 +30,7 @@
   misconception: The MSRB polices municipal dealers itself.
   mechanic: Dispatch desk on Regulator Row. A case sent to the MSRB for enforcement bounces back.
   sources:
-    - {cite: /us/usc/t15/s78o-4, label: "Securities Exchange Act of 1934, section 15B"}
+    - {cite: /us/usc/t15/s78o-4, label: "Securities Exchange Act of 1934, section 15B", expect: municipal securities}
   items:
     - stem: MSRB rules are enforced against broker-dealers by
       correct: FINRA
@@ -50,8 +50,8 @@
     can be cash. It does not cover a fall in the value of investments.
   misconception: SIPC insures against investment losses, like deposit insurance for stocks.
   sources:
-    - {cite: /us/usc/t15/s78fff-3, label: "Securities Investor Protection Act, SIPC advances"}
-    - {cite: /us/usc/t12/s1821, label: "Federal Deposit Insurance Act, deposit insurance"}
+    - {cite: /us/usc/t15/s78fff-3, label: "Securities Investor Protection Act, SIPC advances", expect: advances}
+    - {cite: /us/usc/t12/s1821, label: "Federal Deposit Insurance Act, deposit insurance", expect: insurance}
   items:
     - stem: "A customer has ${sec},000 of securities and ${cash},000 of cash at a broker-dealer that fails. SIPC covers"
       params: {sec: [100, 200], cash: [300, 400]}
@@ -72,7 +72,7 @@
     or money, is statutorily disqualified from associating with a member firm without special approval.
   misconception: Any misdemeanor disqualifies, or only securities felonies do.
   sources:
-    - {cite: /us/usc/t15/s78c, label: "Securities Exchange Act of 1934, section 3(a)(39)"}
+    - {cite: /us/usc/t15/s78c, label: "Securities Exchange Act of 1934, section 3(a)(39)", expect: statutory disqualification}
   items:
     - stem: Which person is subject to statutory disqualification?
       correct: Convicted of a felony 6 years ago
@@ -92,7 +92,7 @@
     records, such as confirmations and communications, for three. The first two years must be easy to reach.
   misconception: Every record is kept for the same period.
   sources:
-    - {cite: /us/cfr/t17/s240.17a-4, label: "SEC Rule 17a-4, records to be preserved"}
+    - {cite: /us/cfr/t17/s240.17a-4, label: "SEC Rule 17a-4, records to be preserved", expect: preserved}
   items:
     - stem: Customer account records must be kept for
       correct: 6 years
