@@ -22,6 +22,13 @@ SIE Capital Run game and the study guide can read.
   Their law citations are unverified until `lawbank concepts validate` runs against a built
   database: it checks that each cited section exists and contains an expected keyword.
 
+- **Known risk on the first download:** in December 2026 the US Code site said it was
+  running in a temporary format with some features unavailable. `lawbank fetch usc` finds
+  its files by reading the download page. If it reports no links, pass a release-point page
+  directly, for example
+  `--usc-page "https://uscode.house.gov/download/releasepoints/us/pl/119/102not101/usc-rp@119-102not101.htm"`
+  (use the newest release point listed on the site).
+
 ## Quick start
 
 ```bash
