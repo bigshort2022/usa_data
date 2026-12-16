@@ -164,3 +164,11 @@ def test_cli_end_to_end(built, tmp_path, capsys):
     assert json.loads(out.read_text())["count"] >= 20
     # with the tiny fixture database, most seed citations cannot resolve: validate must say so
     assert main(base + ["concepts", "validate"]) == 1
+
+
+def test_web_bank_matches_concepts():
+    """web/bank.json is generated; fail if someone edits concepts and forgets to re-export."""
+    fresh = cb.export(cb.load(ROOT / "concepts"))
+    saved = json.loads((ROOT / "web" / "bank.json").read_text())
+    fresh.pop("generated"); saved.pop("generated")
+    assert fresh == saved, "run: lawbank concepts export --out web/bank.json"

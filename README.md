@@ -10,21 +10,24 @@ SIE Capital Run game and the study guide can read.
 
 ## Status
 
-- **Tested:** 11 automated tests cover both parsers, the database, search, citation links,
-  question templating, validation, drafting and export. They run against small hand-written
-  sample files.
+- **Tested:** 12 Python tests cover both parsers, the database, search, citation links,
+  question templating, validation, drafting and export, against small hand-written sample
+  files. 8 Node tests cover the learning engine: review scheduling, mastery, mock exams,
+  grading and saved progress. The game and Exam Hall were played through in a headless browser.
 - **Not yet tested:** a real download. The machine this was written on could not reach
   uscode.house.gov, ecfr.gov or govinfo.gov. Expect to fix parser details on the first real
   run; `lawbank doctor` shows section counts per title so gaps are easy to spot.
-- **Seed concepts:** 24 concepts across the four SIE exam sections, written by hand.
-  Their citations are unverified until `lawbank concepts validate` resolves each one
-  against a built database.
+- **Seed concepts:** 69 concepts written by hand, spread close to the exam's weights
+  (14% / 42% / 32% / 12% against 16 / 44 / 31 / 9). None has been reviewed by a licensed person.
+  Their law citations are unverified until `lawbank concepts validate` runs against a built
+  database: it checks that each cited section exists and contains an expected keyword.
 
 ## Quick start
 
 ```bash
 pip install -e ".[dev]"
-pytest                                  # 11 tests, no network needed
+pytest                                  # no network needed
+node --test tests/engine.test.js
 
 export LAWBANK_DATA=/Volumes/YourDrive/lawbank   # downloads are large; keep them off the repo
 
@@ -77,7 +80,7 @@ Concepts live in `concepts/` as YAML, one list per file. Each concept has:
 | `plain` | The idea in two or three plain sentences |
 | `misconception` | The wrong belief the concept is built to break |
 | `mechanic` | How the game lets the player do it |
-| `sources` | `cite` (a section id) or `url`, each with a `label` |
+| `sources` | `cite` (a section id) or `url`, each with a `label`. A `cite` should carry `expect`: a word or phrase that must appear in that section, so a wrong section number is caught |
 | `items` | Questions: `stem`, `correct`, exactly three `wrong` options each with a `why`, and `explain` |
 
 Questions can draw fresh numbers. Give `params` and write expressions in braces:
@@ -90,6 +93,26 @@ Questions can draw fresh numbers. Give `params` and write expressions in braces:
 
 Expressions allow arithmetic and `round`, `min`, `max`, `abs`, and nothing else.
 Validation renders every combination and fails if two options ever come out the same.
+
+## The game and Exam Hall
+
+`web/` holds the study front end. It reads `web/bank.json`, which is generated:
+
+```bash
+lawbank concepts export --out web/bank.json    # a test fails if this is out of date
+python3 -m http.server --directory web         # then open http://localhost:8000
+```
+
+| File | What it is |
+| --- | --- |
+| `engine.js` | The learning engine, with no dependencies. Five review boxes with gaps of 0, 1, 3, 7 and 16 days; a miss returns a concept to the first box. Mastery is three correct answers on three different days, each inside a minute. Builds mock exams by exam weight and grades them. Progress is saved in the browser's local storage |
+| `hall.js` | Exam Hall: review of due concepts, timed mock exams (25 or 80 questions), a progress table and the weakest concepts with the wrong answer picked most often |
+| `index.html` | SIE Capital Run, the first-person game. Each district deals a short shift of due and new concepts from the bank and shows why a wrong answer is wrong |
+| `exam.html` | Exam Hall on its own page, for phones or machines without WebGL |
+| `build.py` | Writes `dist/` with the scripts inlined into one page, for hosts that prefer a single file |
+
+The "ready" signal is two full-length mock exams at 80% or better with no section under 70%.
+It is a signal, not a guarantee, and with 69 concepts a long exam repeats concepts.
 
 ## Drafting concepts from the law
 
@@ -131,7 +154,8 @@ src/lawbank/   fetch.py  uslm.py  ecfr.py  db.py  concepts.py  template.py  draf
 concepts/      section1..4/*.yaml, drafts/
 gov/           bodies.yaml
 prompts/       draft_concept.md
-tests/         fixtures and tests
+web/           engine.js  hall.js  index.html  exam.html  bank.json  build.py
+tests/         fixtures, Python tests, engine.test.js
 ```
 
 ## Sources

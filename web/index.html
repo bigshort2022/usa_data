@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIE Capital Run</title>
+<meta name="claude:search" content="SIE Capital Run is a first-person 3D study game for the FINRA SIE exam. You walk between four districts (the Fed, an exchange floor, a landscape of global asset classes drawn to scale, and a crypto and prediction markets district) and shoot the drone carrying the right answer to each practice question. Dark night-city look with a HUD, minimap and score by exam section. It also has an Exam Hall with the same questions in plain multiple-choice format, timed mock exams and saved progress. Also describable as an educational FPS or quiz shooter.">
+<style>
+:root{--bg:#070b16;--panel:rgba(10,16,32,.86);--line:rgba(140,170,255,.28);--ink:#eef2ff;--dim:#9fb0d8;--gold:#e6c35c;--good:#57e3a0;--bad:#ff6b7a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:#0b1020;background:var(--gold);border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
+a{color:#9cc4ff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;display:none}
+#cross{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px}
+#cross:before,#cross:after{content:"";position:absolute;background:#fff;opacity:.9}
+#cross:before{left:10px;top:0;width:2px;height:22px}#cross:after{top:10px;left:0;height:2px;width:22px}
+#cross.hit:before,#cross.hit:after{background:var(--good)}#cross.miss:before,#cross.miss:after{background:var(--bad)}
+#top{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(760px,calc(100% - 300px));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+#where{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+#q{font-size:18px;font-weight:650;margin:2px 0 6px}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:14px}
+#opts div.x{opacity:.35;text-decoration:line-through}
+#opts b{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:6px;margin-right:6px;color:#0b1020}
+#fb{margin-top:6px;font-size:13.5px;color:var(--dim);min-height:19px}
+#fb.good{color:var(--good)}#fb.bad{color:var(--bad)}
+#stats{position:absolute;left:12px;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;min-width:178px}
+#stats h4{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+#stats .r{display:flex;justify-content:space-between;gap:12px}
+#stats .t{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;font-weight:700}
+#map{position:absolute;right:12px;top:12px;width:132px;height:132px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+#info{position:absolute;left:12px;bottom:12px;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;display:none}
+#info b{color:var(--gold)}
+#keys{position:absolute;right:12px;bottom:12px;font-size:12px;color:var(--dim);text-align:right}
+@media (max-width:820px){#top{width:calc(100% - 24px);top:auto;bottom:86px}#stats{font-size:12px;min-width:0}#keys{display:none}#info{bottom:auto;top:156px}}
+</style>
+<div id="hud">
+  <div id="cross"></div>
+  <div id="stats"><h4>First-try score</h4>
+    <div class="r"><span>1 Capital markets</span><span id="s1">0/0</span></div>
+    <div class="r"><span>2 Products, risks</span><span id="s2">0/0</span></div>
+    <div class="r"><span>3 Trading, accounts</span><span id="s3">0/0</span></div>
+    <div class="r"><span>4 Regulation</span><span id="s4">0/0</span></div>
+    <div class="r t"><span>Total</span><span id="st">0%</span></div>
+    <div class="r"><span>Streak</span><span id="sk">0</span></div>
+  </div>
+  <canvas id="map" width="264" height="264"></canvas>
+  <div id="top"><div id="where">Hub</div><div id="q">Walk to a district to start its questions.</div><div id="opts"></div><div id="fb"></div></div>
+  <div id="info"></div>
+  <div id="keys">WASD move · Shift sprint · Mouse look · Click shoot · 1-4 answer · I sources · Esc pause</div>
+</div>
+
+<style>
+#touch{position:fixed;inset:0;display:none;pointer-events:none}
+#stick{position:absolute;left:18px;bottom:18px;width:110px;height:110px;border-radius:50%;border:1px solid var(--line);background:rgba(10,16,32,.5);pointer-events:auto;touch-action:none}
+#fire{position:absolute;right:22px;bottom:26px;width:84px;height:84px;border-radius:50%;pointer-events:auto;touch-action:none}
+</style>
+<div id="touch"><div id="stick"></div><button id="fire">FIRE</button></div>
+
+<style>
+.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,rgba(28,44,96,.92),rgba(5,8,18,.96));padding:18px;overflow:auto}
+.card{width:min(720px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.card h1{margin:0 0 4px;font-size:30px;letter-spacing:-.01em}
+.card h2{margin:0 0 8px;font-size:20px}
+.card p{margin:8px 0;color:#d5ddf5}
+.card ul{margin:6px 0 10px 18px;padding:0;color:#d5ddf5}
+.card .note{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+table.src{width:100%;border-collapse:collapse;font-size:13px}
+table.src td,table.src th{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+#sources,#done,#pause{display:none}
+</style>
+<div class="ov" id="start"><div class="card">
+  <h1>SIE Capital Run</h1>
+  <p>A first-person study game for the FINRA SIE exam. Walk to a district, read the question at the top of the screen, and shoot the drone that carries the right answer. Each visit deals a short shift of questions: the ones due for review first, then new ones. The Exam Hall has the same questions in plain exam format, with timed mock exams and your progress.</p>
+  <ul>
+    <li><b>The Fed</b> (north): capital markets and the economy, exam Section 1.</li>
+    <li><b>Capital Landscape</b> (south): products and risks, Section 2, among plots of land sized to the world's asset classes.</li>
+    <li><b>Exchange Floor</b> (east): orders, settlement, accounts and prohibited acts, Section 3.</li>
+    <li><b>Crypto and Prediction Markets</b> (west): regulation, Section 4, beside pillars sized to crypto market value.</li>
+  </ul>
+  <p>Controls: WASD or arrow keys to move, Shift to sprint, mouse to look, click to shoot, keys 1 to 4 to answer without aiming. On a phone, use the stick and the FIRE button and drag to look.</p>
+  <div class="row"><button id="go" disabled>Loading questions</button><button class="ghost" id="hallBtn1">Exam Hall</button><button class="ghost" id="srcBtn1">Data sources</button></div>
+  <p class="note" id="status" style="border:0;padding:0;margin-top:10px"></p>
+  <div class="note">Market figures in the world are a snapshot taken on December 15, 2026, not a live feed: this page cannot load outside data. Crypto and prediction markets are not SIE topics; they are here for scale. The questions are original practice questions, not FINRA's.</div>
+  <div class="note" id="err" style="display:none;color:var(--bad)"></div>
+</div></div>
+
+<div class="ov" id="pause"><div class="card">
+  <h2>Paused</h2>
+  <p>Answers are saved in this browser and scheduled for review.</p>
+  <div class="row"><button id="resume">Resume</button><button class="ghost" id="hallBtn2">Exam Hall</button><button class="ghost" id="srcBtn2">Data sources</button></div>
+</div></div>
+
+<div class="ov" id="sources"><div class="card">
+  <h2>What the world is built from</h2>
+  <p>Each plot in the Capital Landscape has an area proportional to its dollar value. Each crypto pillar has a height proportional to its market value. All figures are in US dollars.</p>
+  <table class="src"><thead><tr><th>Item</th><th>Value</th><th>As of</th><th>Source</th></tr></thead><tbody id="srcRows"></tbody></table>
+  <div class="note">These totals overlap and are not additive: real estate is partly financed by debt counted under fixed income, and derivatives notional is a reference amount, not money at stake. The drifting light particles are decoration and carry no data.</div>
+  <div class="row"><button id="srcClose">Back</button></div>
+</div></div>
+
+<div class="ov" id="done"><div class="card">
+  <h2>Shift complete: all four districts cleared</h2>
+  <p id="doneLine"></p>
+  <table class="src"><tbody id="doneRows"></tbody></table>
+  <p class="note">The real exam needs a scaled score of 70. This score counts only answers you got right on the first shot. Review the matching module in the study guide for any section under 70%.</p>
+  <div class="row"><button id="again">Next shift</button><button class="ghost" id="hallBtn3">Exam Hall</button><button class="ghost" id="roam">Keep exploring</button></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="engine.js"></script>
+<script src="hall.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+if(!window.SIE||!window.SIEHALL){$('err').style.display='block';$('err').textContent='Part of the game did not load (the learning engine). Reload the page.';$('go').textContent='Unavailable';return;}
+if(!window.THREE){$('err').style.display='block';$('err').textContent='The 3D library could not load, so the game cannot start. Check your connection and reload.';$('go').disabled=true;return;}
+
+/* ---------- data ---------- */
+var AS_OF='Dec 15, 2026';
+var CAP=[ // $ trillions; area-scaled plots
+ {k:'re',n:'Global real estate',v:393.3,x:2,z:76,c:0x8a6a3d,asof:'End of 2024',src:'Savills',url:'https://impacts.savills.com/market-trends/how-much-is-global-real-estate-worth.html',note:'Homes, commercial property and farmland. The largest store of wealth.'},
+ {k:'fi',n:'Global bonds (fixed income)',v:160.7,x:24,z:70,c:0x3f7fd6,asof:'End of 2025',src:'SIFMA Fact Book',url:'https://www.sifma.org/research/reports/fact-book',note:'Debt securities outstanding. About 38% is US.'},
+ {k:'eq',n:'Global stocks (equities)',v:157.8,x:24,z:86,c:0x2fae7a,asof:'End of 2025',src:'SIFMA Fact Book',url:'https://www.sifma.org/research/reports/fact-book',note:'Market value of listed companies. About 44% is US.'},
+ {k:'gdp',n:'World GDP (one year of output)',v:110.5,x:4,z:96,c:0xbfc7da,ring:true,asof:'2024',src:'Savills, citing IMF',url:'https://impacts.savills.com/market-trends/how-much-is-global-real-estate-worth.html',note:'A yearly flow, not a stock of wealth. Shown as an outline for scale.'},
+ {k:'au',n:'All gold ever mined',v:20.2,x:38,z:70,c:0xe6c35c,asof:'Start of 2025',src:'Savills, citing World Gold Council',url:'https://impacts.savills.com/market-trends/how-much-is-global-real-estate-worth.html',note:'Value moves with the gold price.'},
+ {k:'cr',n:'All crypto',v:1.66,x:38,z:78,c:0xc77dff,asof:AS_OF,src:'CoinCodex daily update',url:'https://coincodex.com/article/96963/daily-market-update-for-december-15-2026/',note:'Smaller than the gold plot by a factor of about 12.'},
+ {k:'pm',n:'Polymarket open interest',v:0.000324,x:38,z:84,c:0xff8ad0,big:8,asof:'Late Nov 2026',src:'The Block',url:'https://www.theblock.co/data/prediction-markets/polymarket-and-kalshi-volume-monthly',note:'About $324 million in open contracts. Drawn 8 times wider than true scale so you can see it.'},
+ {k:'dn',n:'OTC derivatives, notional',v:844.6,x:-28,z:84,c:0xff9b5c,ring:true,asof:'End of 2025',src:'BIS data via ISDA',url:'https://www.isda.org/2026/07/09/key-trends-in-the-size-and-composition-of-otc-derivatives-markets-in-the-second-half-of-2025/',note:'Notional is the reference amount contracts are written on, not money at risk. Outline only.'},
+ {k:'dg',n:'OTC derivatives, gross market value',v:21.8,x:-28,z:84,c:0xff9b5c,asof:'Mid-2025',src:'BIS',url:'https://www.bis.org/publ/otc_hy2512.htm',note:'What the contracts were actually worth: under 3% of notional.'}
+];
+var COIN=[ // $ billions; height-scaled pillars
+ {n:'Bitcoin',v:914,z:-10,c:0xf7931a,p:'about $45,400 per coin'},
+ {n:'All other crypto',v:576,z:0,c:0xc77dff,p:'total crypto $1.66T minus Bitcoin and Ethereum'},
+ {n:'Ethereum',v:170,z:10,c:0x7b8cff,p:'about $1,390 per coin'}
+];
+var DIST=[
+ {id:'fed',name:'The Fed',sec:1,cx:0,cz:-62,col:0xe6c35c,ax:'x',dx:0,dz:-4},
+ {id:'floor',name:'Exchange Floor',sec:3,cx:62,cz:0,col:0x3fb6ff,ax:'z',dx:4,dz:0},
+ {id:'land',name:'Capital Landscape',sec:2,cx:0,cz:62,col:0x4fd1a5,ax:'x',dx:0,dz:-10},
+ {id:'crypto',name:'Crypto and Prediction Markets',sec:4,cx:-62,cz:0,col:0xc77dff,ax:'z',dx:-4,dz:0}
+];
+// q: question, o: options (first is correct; shuffled on screen), e: explanation
+var QS={
+fed:[
+ {q:'The Fed BUYS Treasuries in the open market. What happens?',o:['Money supply up, rates down','Money supply up, rates up','Money supply down, rates up','Money supply down, rates down'],e:'The Fed pays with new money, so supply grows and rates fall.'},
+ {q:'Which of these is FISCAL policy?',o:['Cutting income tax rates','Raising the discount rate','Open market operations','Changing reserve requirements'],e:'Taxes and spending belong to Congress and the President. The rest are Fed tools.'},
+ {q:'In an IPO, the proceeds go to the...',o:['Issuer','Selling shareholders','Exchange','Transfer agent'],e:'An IPO is a primary market sale: the issuer raises the capital.'},
+ {q:'Firm commitment underwriting: who is stuck with unsold shares?',o:['The underwriters','The issuer','The selling group','The SEC'],e:'The syndicate buys the issue as principal and carries the risk.'},
+ {q:'What is allowed during the cooling-off period?',o:['Sending a preliminary prospectus','Accepting payment','Confirming sales','Taking binding orders'],e:'Only the red herring, indications of interest and a tombstone ad. No sales, no money.'},
+ {q:'A listed stock traded over-the-counter through a dealer is the...',o:['Third market','Primary market','Second market','Fourth market'],e:'Exchange-listed securities traded OTC define the third market.'},
+ {q:'Which is a LEADING economic indicator?',o:['Building permits','The prime rate','Industrial production','Duration of unemployment'],e:'Permits point to future construction. Production is coincident; the others lag.'},
+ {q:'Which rate does the Fed set directly?',o:['Discount rate','Prime rate','Fed funds market rate','Broker call rate'],e:'The Fed sets the discount rate. It only targets fed funds; banks set prime.'}
+],
+land:[
+ {q:'Interest rates rise. Prices of existing bonds...',o:['Fall','Rise','Stay the same','Reset to par'],e:'Old bonds with lower coupons must get cheaper to compete with new ones.'},
+ {q:'A 6% bond trades at $1,200. Its current yield is...',o:['5%','6%','7.2%','12%'],e:'$60 of annual interest divided by the $1,200 price.'},
+ {q:'For a bond bought at a DISCOUNT, which yield is lowest?',o:['Nominal (coupon)','Current yield','Yield to maturity','Yield to call'],e:'Discount ladder, low to high: nominal, current, YTM, YTC.'},
+ {q:'Who is paid LAST when a company is liquidated?',o:['Common stockholders','Preferred stockholders','Debenture holders','Secured bondholders'],e:'Every creditor, then preferred, then common.'},
+ {q:'Cumulative preferred stock means...',o:['Missed dividends are still owed','It gets two votes','It converts to common','It can never be called'],e:'All skipped preferred dividends must be paid before common gets anything.'},
+ {q:'Which Treasury security adjusts for inflation?',o:['TIPS','T-bill','STRIPS','T-note'],e:'TIPS principal moves with the Consumer Price Index.'},
+ {q:'A municipal REVENUE bond is backed by...',o:['Fees from the project','Property taxes','Full faith and credit','State sales taxes'],e:'Tolls, water bills, airport fees. General obligation bonds use taxes.'},
+ {q:'A muni yields 3.5%. Investor is in a 30% bracket. Taxable equivalent?',o:['5.0%','2.45%','4.55%','11.67%'],e:'3.5% divided by (1 minus 0.30) is 5%.'},
+ {q:'Mutual fund orders are filled at...',o:['The next computed NAV','Yesterday’s NAV','The current bid','NAV at the time of order'],e:'Forward pricing: the next NAV calculated after the order arrives.'},
+ {q:'Fixed number of shares, trades on an exchange above or below NAV:',o:['Closed-end fund','Open-end fund','Unit investment trust','Variable annuity'],e:'Closed-end shares are not redeemed with the fund; they trade like stock.'},
+ {q:'Which agency is backed directly by the US government?',o:['GNMA','FNMA','FHLMC','None of them'],e:'Only Ginnie Mae carries the full faith and credit of the government.'},
+ {q:'In a variable annuity, who bears the investment risk?',o:['The customer','The insurance company','A state guaranty fund','The custodian'],e:'That is why a variable annuity is a security and a fixed annuity is not.'},
+ {q:'Buy 1 XYZ 50 call at 3. What is the breakeven?',o:['53','47','50','56'],e:'Calls: strike plus premium. Puts: strike minus premium.'},
+ {q:'Maximum loss for an UNCOVERED call writer:',o:['Unlimited','The premium','Strike minus premium','Strike plus premium'],e:'The stock can rise without limit and the writer must deliver it.'},
+ {q:'You own a stock and want protection but all the upside:',o:['Buy a put','Write a call','Buy a call','Write a put'],e:'A protective put sets a floor on your sale price.'},
+ {q:'Which risk can diversification NOT remove?',o:['Market risk','Business risk','Credit risk','Liquidity risk'],e:'Market risk is systematic: it hits everything at once.'}
+],
+floor:[
+ {q:'Stock trades at 32. You want to buy only at 30 or lower:',o:['Buy limit at 30','Buy stop at 30','Market order','Sell stop at 30'],e:'Buy limits sit below the market.'},
+ {q:'Your stock rose from 50 to 60. Protect the gain with a...',o:['Sell stop at 58','Sell limit at 58','Buy stop at 62','Buy limit at 58'],e:'A sell stop below the market triggers a sale if the price drops.'},
+ {q:'Quote is 20.00 bid, 20.25 ask. A customer market order to BUY fills at...',o:['20.25','20.00','20.125','20.50'],e:'Customers buy at the ask and sell at the bid.'},
+ {q:'Which order must fill completely right now or be cancelled?',o:['Fill-or-kill','All-or-none','Immediate-or-cancel','Good-til-cancelled'],e:'All-or-none can wait; immediate-or-cancel allows a partial fill.'},
+ {q:'Stock bought Monday, regular way. It settles on...',o:['Tuesday','Monday','Wednesday','Thursday'],e:'Trade date plus 1 business day since May 2024.'},
+ {q:'Regulation T deposit on $20,000 of stock in a new margin account:',o:['$10,000','$2,000','$5,000','$20,000'],e:'Initial margin is 50%, set by the Federal Reserve.'},
+ {q:'Joint tenants with right of survivorship. One dies. Her share goes to...',o:['The surviving owner','Her estate','Her spouse','The probate court'],e:'With tenants in common it would go to the estate instead.'},
+ {q:'Which is true of an UTMA custodial account?',o:['Gifts cannot be taken back','It may have two custodians','It uses the custodian’s SSN','It may trade on margin'],e:'One custodian, one minor, the minor’s tax number, no margin.'},
+ {q:'Trading for yourself ahead of a customer’s large order is...',o:['Front-running','Churning','Marking the close','Selling away'],e:'It profits from the price move the customer’s order will cause.'},
+ {q:'Cash deposits kept just under $10,000 to avoid a report:',o:['Structuring','Layering','Integration','Commingling'],e:'Illegal even if the cash is clean. The firm files a suspicious activity report.'},
+ {q:'The same email sent to 40 retail customers in a week is...',o:['A retail communication','Correspondence','Institutional communication','A research report'],e:'More than 25 retail investors within 30 days.'},
+ {q:'Selling a private deal outside your firm for pay requires...',o:['Written notice and firm approval','Nothing','Written notice only','FINRA approval'],e:'Selling away for compensation needs the firm’s written approval.'}
+],
+crypto:[
+ {q:'Which act created the SEC?',o:['Exchange Act of 1934','Securities Act of 1933','Investment Company Act of 1940','SIPA of 1970'],e:'1933 covers new issues. 1934 covers trading and created the SEC.'},
+ {q:'The MSRB...',o:['Writes rules but cannot enforce','Enforces muni rules','Regulates muni issuers','Insures muni bonds'],e:'FINRA, the SEC and bank regulators enforce MSRB rules.'},
+ {q:'A firm must file Form U5 within how long after a rep leaves?',o:['30 days','10 days','15 days','60 days'],e:'30 days, with a copy to the former representative.'},
+ {q:'SIPC protects each customer of a failed broker-dealer up to...',o:['$500,000, max $250,000 cash','$250,000 total','$500,000 of cash','$1,000,000'],e:'It covers a failed firm, never a fall in market value.'},
+ {q:'Who is statutorily disqualified from registering?',o:['Convicted of a felony 6 years ago','Bankrupt 3 years ago','Settled a customer complaint','Fined for speeding'],e:'Any felony, or a money-related misdemeanor, within 10 years.'},
+ {q:'An award in FINRA arbitration is...',o:['Binding and final','Advisory only','Appealable to the SEC','Optional for the firm'],e:'Arbitration awards cannot be appealed on the merits.'}
+]};
+
+/* ---------- three setup ---------- */
+var canvas=$('c');
+var renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:window.devicePixelRatio<=1,powerPreference:'high-performance'});}
+catch(e){$('err').style.display='block';$('err').textContent='This browser could not start WebGL, which the game needs.';$('go').disabled=true;return;}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+var scene=new THREE.Scene();
+scene.background=new THREE.Color(0x070b16);
+scene.fog=new THREE.FogExp2(0x070b16,0.0085);
+var cam=new THREE.PerspectiveCamera(72,1,0.1,400);
+cam.rotation.order='YXZ';
+scene.add(new THREE.HemisphereLight(0x9fb8ff,0x1a1420,0.95));
+var sun=new THREE.DirectionalLight(0xfff1cc,0.7);sun.position.set(40,80,20);scene.add(sun);
+function resize(){var w=window.innerWidth,h=window.innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+window.addEventListener('resize',resize);resize();
+
+function hex(c){return '#'+('000000'+c.toString(16)).slice(-6);}
+function mat(c,o){var m=new THREE.MeshLambertMaterial({color:c});if(o){for(var k in o){if(k==='emissive')m.emissive.setHex(o[k]);else m[k]=o[k];}}return m;}
+function box(w,h,d,c,x,y,z,o){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));m.position.set(x,y,z);scene.add(m);return m;}
+function wrap(ctx,text,maxW){var words=String(text).split(' '),lines=[],cur='';for(var i=0;i<words.length;i++){var t=cur?cur+' '+words[i]:words[i];if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=words[i];}else cur=t;}if(cur)lines.push(cur);return lines;}
+function label(text,o){o=o||{};var W=o.w||512,F=o.font||40,pad=18;var cv=document.createElement('canvas');var ctx=cv.getContext('2d');ctx.font='600 '+F+'px system-ui,sans-serif';var lines=[];String(text).split('\n').forEach(function(t){lines=lines.concat(wrap(ctx,t,W-pad*2));});var H=Math.ceil(lines.length*F*1.25+pad*2);cv.width=W;cv.height=H;ctx=cv.getContext('2d');
+ if(o.bg!==null){ctx.fillStyle=o.bg||'#080d1c';ctx.fillRect(0,0,W,H);ctx.strokeStyle=o.edge||'rgba(150,180,255,.55)';ctx.lineWidth=4;ctx.strokeRect(2,2,W-4,H-4);}
+ ctx.font='600 '+F+'px system-ui,sans-serif';ctx.fillStyle=o.color||'#eef2ff';ctx.textAlign='center';ctx.textBaseline='middle';
+ for(var i=0;i<lines.length;i++)ctx.fillText(lines[i],W/2,pad+F*0.62+i*F*1.25);
+ var tx=new THREE.CanvasTexture(cv);tx.minFilter=THREE.LinearFilter;
+ var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));var s=o.scale||8;sp.scale.set(s,s*H/W,1);return sp;}
+function put(sp,x,y,z){sp.position.set(x,y,z);scene.add(sp);return sp;}
+
+/* ground */
+(function(){var cv=document.createElement('canvas');cv.width=cv.height=128;var g=cv.getContext('2d');g.fillStyle='#0c1224';g.fillRect(0,0,128,128);g.strokeStyle='rgba(120,150,255,.22)';g.lineWidth=2;g.strokeRect(0,0,128,128);var t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(65,65);
+ var m=new THREE.Mesh(new THREE.PlaneGeometry(260,260),new THREE.MeshLambertMaterial({map:t}));m.rotation.x=-Math.PI/2;scene.add(m);})();
+/* stars */
+(function(){var n=500,p=new Float32Array(n*3);for(var i=0;i<n;i++){var a=Math.random()*6.283,r=150+Math.random()*120;p[i*3]=Math.cos(a)*r;p[i*3+1]=30+Math.random()*150;p[i*3+2]=Math.sin(a)*r;}var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xbfd0ff,size:1.1,fog:false})));})();
+
+var solids=[]; // AABB colliders {x0,x1,z0,z1}
+function solid(x,z,w,d){solids.push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2});}
+
+/* hub */
+(function(){var m=new THREE.Mesh(new THREE.CylinderGeometry(13,13,0.2,40),mat(0x16203c));m.position.y=0.1;scene.add(m);
+ var ob=new THREE.Mesh(new THREE.CylinderGeometry(0.5,1.2,9,4),mat(0xe6c35c,{emissive:0x4a3a10}));ob.position.y=4.5;scene.add(ob);solid(0,0,2.4,2.4);
+ put(label('SIE CAPITAL RUN',{font:54,scale:11,bg:null,color:'#e6c35c'}),0,11,0);
+ DIST.forEach(function(d){var rx=d.cx/62,rz=d.cz/62;
+  box(Math.abs(rx)?40:3,0.12,Math.abs(rz)?40:3,0x16203c,rx*31,0.06,rz*31);
+  var b=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,26,6),new THREE.MeshBasicMaterial({color:d.col,transparent:true,opacity:0.55}));b.position.set(d.cx-rx*20+rz*9,13,d.cz-rz*20+rx*9);scene.add(b);
+  put(label(d.name+'\nSection '+d.sec,{font:44,scale:9,edge:hex(d.col)}),d.cx-rx*20+rz*9,9,d.cz-rz*20+rx*9);
+  var f=new THREE.Mesh(new THREE.CircleGeometry(30,36),mat(d.col,{transparent:true,opacity:0.07}));f.rotation.x=-Math.PI/2;f.position.set(d.cx,0.03,d.cz);scene.add(f);});
+})();
+
+/* the Fed */
+(function(){var z=-86;box(30,1.2,16,0xcfd3dc,0,0.6,z);box(26,9,12,0xb9bfcc,0,5.7,z-1);solid(0,z-1,26,12);
+ for(var i=0;i<8;i++){var c=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.8,9,10),mat(0xe9ecf3));c.position.set(-12.25+i*3.5,5.7,z+6.2);scene.add(c);}
+ solid(0,z+6.2,27,1.8);
+ var sh=new THREE.Shape();sh.moveTo(-15,0);sh.lineTo(15,0);sh.lineTo(0,5);sh.lineTo(-15,0);
+ var pg=new THREE.ExtrudeGeometry(sh,{depth:14,bevelEnabled:false});var p=new THREE.Mesh(pg,mat(0xd7dbe5));p.position.set(0,10.2,z-7);scene.add(p);
+ put(label('FEDERAL RESERVE',{font:56,scale:16,bg:null,color:'#e6c35c'}),0,17,z+7);
+ put(label('The Fed BUYS securities\nmoney supply UP, rates DOWN',{font:38,scale:11,edge:'#57e3a0'}),-25,4.5,-74);
+ put(label('The Fed SELLS securities\nmoney supply DOWN, rates UP',{font:38,scale:11,edge:'#ff6b7a'}),25,4.5,-74);
+ put(label('Monetary policy: the Fed\nFiscal policy: Congress and the President',{font:34,scale:13}),0,22,-80);
+})();
+
+/* exchange floor */
+var ticker;
+(function(){var x=62;box(46,0.14,52,0x10203a,x+14,0.07,0);
+ [[72,-12],[72,12],[86,-12],[86,12],[79,0]].forEach(function(p){var c=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.6,2.6,14),mat(0x1d3b66));c.position.set(p[0],1.3,p[1]);scene.add(c);
+  var r=new THREE.Mesh(new THREE.TorusGeometry(2.7,0.12,6,24),new THREE.MeshBasicMaterial({color:0x3fb6ff}));r.rotation.x=Math.PI/2;r.position.set(p[0],2.9,p[1]);scene.add(r);solid(p[0],p[1],4.6,4.6);});
+ var cv=document.createElement('canvas');cv.width=2048;cv.height=64;var g=cv.getContext('2d');g.fillStyle='#04101f';g.fillRect(0,0,2048,64);g.font='600 34px ui-monospace,Menlo,monospace';g.textBaseline='middle';
+ var parts=[['BID 20.00  ASK 20.25','#eef2ff'],['customers BUY at the ASK','#57e3a0'],['customers SELL at the BID','#ff6b7a'],['settlement: trade date + 1','#e6c35c'],['broker = agent = commission','#9cc4ff'],['dealer = principal = markup','#9cc4ff']];
+ var px=20;parts.forEach(function(p){g.fillStyle=p[1];g.fillText(p[0],px,34);px+=g.measureText(p[0]).width+60;});
+ ticker=new THREE.CanvasTexture(cv);ticker.wrapS=THREE.RepeatWrapping;ticker.repeat.set(1,1);
+ var w=new THREE.Mesh(new THREE.PlaneGeometry(50,1.8),new THREE.MeshBasicMaterial({map:ticker}));w.rotation.y=-Math.PI/2;w.position.set(99.9,8.5,0);scene.add(w);
+ box(0.6,12,54,0x0c1830,100.4,6,0);solid(100.4,0,0.8,54);
+ put(label('NEW YORK-STYLE TRADING FLOOR',{font:44,scale:16,bg:null,color:'#3fb6ff'}),99,11.5,0);
+ put(label('ABOVE the market:\nSell Limits and Buy Stops',{font:38,scale:11,edge:'#57e3a0'}),97,5.6,-14);
+ put(label('BELOW the market:\nBuy Limits and Sell Stops',{font:38,scale:11,edge:'#ff6b7a'}),97,5.6,14);
+ put(label('Limit: price guaranteed, fill not.\nMarket: fill guaranteed, price not.',{font:34,scale:12}),97,3.0,0);
+})();
+
+/* capital landscape */
+var infoPts=[];
+(function(){
+ CAP.forEach(function(c){var side=Math.sqrt(c.v)*(c.big||1);
+  if(c.ring){var g=new THREE.EdgesGeometry(new THREE.BoxGeometry(side,0.5,side));var l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:c.c}));l.position.set(c.x,0.3,c.z);scene.add(l);}
+  else{box(side,0.5,side,c.c,c.x,0.25,c.z,{emissive:c.c,emissiveIntensity:0.18});}
+  var txt=c.n+'\n$'+(c.v>=1?(c.v+' trillion'):(Math.round(c.v*1e6)+' million'));
+  var ly=c.k==='dn'?7.5:(c.k==='dg'?3.2:(side>8?5:3));
+  var lz=c.k==='dn'?c.z-side/2:c.z;
+  put(label(txt,{font:40,scale:side>8?10:6.5,edge:hex(c.c)}),c.x,ly,lz);
+  infoPts.push({x:c.x,z:c.z,r:Math.max(side/2+3,5),html:'<b>'+c.n+'</b>: $'+(c.v>=1?c.v+' trillion':Math.round(c.v*1e6)+' million')+'<br>'+c.note+'<br><span style="color:#9fb0d8">'+c.src+', '+c.asof+'. Area is to scale.</span>',pri:c.ring?1:0,side:side});
+ });
+ put(label('CAPITAL LANDSCAPE\nEach plot’s area is its dollar value',{font:44,scale:16,bg:null,color:'#4fd1a5'}),0,13,58);
+ for(var i=0;i<26;i++){var a=Math.PI*(0.08+0.84*i/25),r=112+((i*37)%17);var h=10+((i*53)%22);var m=new THREE.Mesh(new THREE.ConeGeometry(12+((i*29)%9),h,5),mat(0x13243a));m.position.set(Math.cos(a)*r,h/2,Math.sin(a)*r);scene.add(m);}
+})();
+
+/* crypto and prediction markets */
+(function(){var x=-84;
+ COIN.forEach(function(c){var h=c.v/50;var m=box(3,h,3,c.c,x,h/2,c.z,{emissive:c.c,emissiveIntensity:0.45});solid(x,c.z,3,3);
+  put(label(c.n+'\n$'+c.v+' billion',{font:40,scale:7,edge:hex(c.c)}),x,h+2.2,c.z);
+  infoPts.push({x:x,z:c.z,r:6,html:'<b>'+c.n+'</b>: $'+c.v+' billion market value ('+c.p+').<br><span style="color:#9fb0d8">Snapshot '+AS_OF+'. Height is to scale: 1 unit per $50 billion.</span>',pri:0,side:3});});
+ put(label('CRYPTO AND PREDICTION MARKETS',{font:46,scale:17,bg:null,color:'#c77dff'}),x-4,23,0);
+ put(label('All crypto: $1.66 trillion\nSnapshot '+AS_OF+', not live',{font:38,scale:11,edge:'#c77dff'}),x-6,6,-22);
+ put(label('Polymarket: $21.9 billion traded in Nov 2026\nabout $324 million in open contracts',{font:34,scale:13,edge:'#ff8ad0'}),x-6,6,22);
+ put(label('A prediction contract pays $1 if the event happens.\nA price of $0.62 implies a 62% market-implied chance.',{font:32,scale:13}),x-6,11,22);
+ put(label('Not on the SIE: crypto and prediction markets.\nThe questions here cover Section 4, regulation.',{font:32,scale:13}),x-6,11,-22);
+ box(0.6,10,60,0x1a1030,x-12,5,0);solid(x-12,0,0.8,60);
+})();
+
+/* decorative capital-flow particles */
+var flow=(function(){var n=280,p=new Float32Array(n*3),t=new Float32Array(n),d=new Uint8Array(n);for(var i=0;i<n;i++){t[i]=Math.random();d[i]=i%4;}
+ var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));var pts=new THREE.Points(g,new THREE.PointsMaterial({color:0xe6c35c,size:0.22,transparent:true,opacity:0.7}));scene.add(pts);
+ return function(dt,time){for(var i=0;i<n;i++){t[i]+=dt*(0.05+(i%7)*0.006);if(t[i]>1)t[i]-=1;var D=DIST[d[i]],u=t[i];p[i*3]=D.cx*u+Math.sin(time+i)*0.8;p[i*3+1]=7+Math.sin(u*3.14)*6+(i%5)*0.4;p[i*3+2]=D.cz*u+Math.cos(time*0.8+i)*0.8;}g.attributes.position.needsUpdate=true;};})();
+
+/* ---------- question drones ---------- */
+var LET=['A','B','C','D'],LCOL=[0x57c7ff,0xffd166,0xc792ea,0x7ee787];
+var targets=[];
+function droneLabel(i,text){var cv=document.createElement('canvas');cv.width=512;cv.height=176;var g=cv.getContext('2d');g.fillStyle='#080d1c';g.fillRect(0,0,512,176);g.strokeStyle=hex(LCOL[i]);g.lineWidth=6;g.strokeRect(3,3,506,170);
+ g.fillStyle=hex(LCOL[i]);g.fillRect(3,3,92,170);g.fillStyle='#0b1020';g.font='800 78px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(LET[i],49,92);
+ g.fillStyle='#eef2ff';var F=36;g.font='600 '+F+'px system-ui,sans-serif';var lines=wrap(g,text,390);if(lines.length>3){F=29;g.font='600 '+F+'px system-ui,sans-serif';lines=wrap(g,text,390);}
+ g.textAlign='left';var y0=88-(lines.length-1)*F*0.6;for(var k=0;k<lines.length;k++)g.fillText(lines[k],110,y0+k*F*1.2);
+ var tx=new THREE.CanvasTexture(cv);tx.minFilter=THREE.LinearFilter;return tx;}
+DIST.forEach(function(d){d.queue=[];d.total=0;d.done=0;d.cleared=true;d.cur=null;d.drones=[];
+ for(var i=0;i<4;i++){var off=(i-1.5)*8;var x=d.cx+d.dx+(d.ax==='x'?off:0),z=d.cz+d.dz+(d.ax==='z'?off:0);
+  var body=new THREE.Mesh(new THREE.OctahedronGeometry(1.25),mat(LCOL[i],{emissive:LCOL[i],emissiveIntensity:0.5}));body.position.set(x,3.4,z);scene.add(body);
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthWrite:false}));sp.scale.set(7.6,2.6,1);sp.position.set(x,6.1,z);scene.add(sp);
+  body.userData={d:d,i:i};body.visible=false;sp.visible=false;d.drones.push({body:body,sp:sp,base:3.4,alive:false});targets.push(body);}
+});
+function loadQ(d){if(!d.queue.length){d.cleared=true;d.cur=null;d.drones.forEach(function(o){o.body.visible=false;o.sp.visible=false;o.alive=false;});return;}
+ var c=d.queue[0],q=SIE.ask(c,RNG);
+ d.cur={c:c,q:q,first:true,firstWrong:'',t0:performance.now(),out:[false,false,false,false]};
+ d.drones.forEach(function(o,i){o.alive=true;o.body.visible=true;o.sp.visible=true;o.body.scale.set(1,1,1);o.body.material.color.setHex(LCOL[i]);o.body.material.emissive.setHex(LCOL[i]);if(o.sp.material.map)o.sp.material.map.dispose();o.sp.material.map=droneLabel(i,q.options[i].text);o.sp.material.needsUpdate=true;});
+ shown=null;}
+
+/* ---------- state, HUD ---------- */
+var BANK=null,P=SIE.blank(),SAVED=true,RNG=SIE.rng((Date.now()^0x9e3779b9)>>>0),counted={},SHIFT=6;
+var score={1:[0,0],2:[0,0],3:[0,0],4:[0,0]},streak=0,active=null,shown=null,playing=false,finishedShown=false;
+var fbEl=$('fb'),fbTimer=0;
+function setFb(t,cls){fbEl.textContent=t;fbEl.className=cls||'';}
+function drawPanel(){var d=active;if(!d){$('where').textContent='Hub';$('q').textContent=allCleared()?'Shift complete. Open the Exam Hall or start the next shift from the pause screen.':'Walk to a district beacon to start its questions.';$('opts').innerHTML='';shown=null;return;}
+ if(d.cleared){$('where').textContent=d.name+' · cleared';$('q').textContent=d.total?'District cleared for this shift. Head to another beacon.':'Nothing due here today. Head to another beacon.';$('opts').innerHTML='';shown=d;return;}
+ if(shown===d.cur)return;shown=d.cur;
+ $('where').textContent=d.name+' · Section '+d.sec+' · question '+(d.done+1)+' of '+d.total;
+ $('q').textContent=d.cur.q.stem;var h='';for(var i=0;i<4;i++)h+='<div id="op'+i+'"'+(d.cur.out[i]?' class="x"':'')+'><b style="background:'+hex(LCOL[i])+'">'+LET[i]+'</b>'+esc(d.cur.q.options[i].text)+'</div>';$('opts').innerHTML=h;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function drawStats(){var c=0,n=0;for(var s=1;s<=4;s++){$('s'+s).textContent=score[s][0]+'/'+score[s][1];c+=score[s][0];n+=score[s][1];}$('st').textContent=(n?Math.round(100*c/n):0)+'%';$('sk').textContent=streak;}
+function allCleared(){return DIST.every(function(d){return d.cleared;});}
+function answer(d,i){if(!d||!d.cur||d.cur.out[i])return;var cur=d.cur,opt=cur.q.options[i],o=d.drones[i];
+ if(opt.ok){var c=cur.c;
+  if(!counted[c.id]){counted[c.id]=true;score[d.sec][1]++;if(cur.first)score[d.sec][0]++;}
+  if(cur.first)streak++;else streak=0;
+  SIE.record(P,c.id,cur.first,DAY(),performance.now()-cur.t0,cur.firstWrong);saveP();
+  setFb((cur.first?'Correct. ':'Correct now. ')+cur.q.explain,'good');fbTimer=10;beep(880,0.09);flash('hit');
+  d.queue.shift();if(!cur.first)d.queue.push(c);else d.done++;
+  loadQ(d);drawStats();drawPanel();
+  if(allCleared()&&!finishedShown){finishedShown=true;setTimeout(showDone,900);}
+ }else{if(cur.first)cur.firstWrong=opt.text;cur.first=false;cur.out[i]=true;o.alive=false;o.body.material.color.setHex(0x552230);o.body.material.emissive.setHex(0x220a10);o.body.scale.set(0.55,0.55,0.55);
+  var el=$('op'+i);if(el)el.className='x';setFb('Not '+LET[i]+'. '+(opt.why||'Rule it out and shoot again.'),'bad');fbTimer=12;beep(170,0.16);flash('miss');streak=0;drawStats();}}
+var crossT=0;function flash(c){$('cross').className=c;crossT=0.25;}
+
+/* ---------- audio ---------- */
+var actx=null;function beep(f,t){try{if(!actx)return;var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='square';g.gain.value=0.04;o.connect(g);g.connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+t);o.stop(actx.currentTime+t);}catch(e){}}
+
+/* ---------- controls ---------- */
+var pos=new THREE.Vector3(0,1.7,9),yaw=0,pitch=0,keys={},locked=false,dragLook=false,dragging=false,dragMoved=0,lastX=0,lastY=0;
+var stickV={x:0,y:0},isTouch=false;try{if(('ontouchstart' in window)&&window.matchMedia('(pointer:coarse)').matches){isTouch=true;document.getElementById('touch').style.display='block';}}catch(e){}
+function look(dx,dy){yaw-=dx*0.0023;pitch-=dy*0.0023;if(pitch>1.45)pitch=1.45;if(pitch<-1.45)pitch=-1.45;}
+document.addEventListener('keydown',function(e){keys[e.code]=true;if(!playing)return;
+ if(e.code==='Digit1'||e.code==='Digit2'||e.code==='Digit3'||e.code==='Digit4'){answer(active,Number(e.code.slice(5))-1);}
+ if(e.code==='KeyI'){openSources();}
+ if(e.code==='Escape'&&!locked){pauseGame();}
+ if(e.code==='Space'||e.code.indexOf('Arrow')===0)e.preventDefault();});
+document.addEventListener('keyup',function(e){keys[e.code]=false;});
+document.addEventListener('pointerlockchange',function(){locked=document.pointerLockElement===canvas;if(!locked&&playing&&!dragLook&&!isTouch)pauseGame();});
+document.addEventListener('pointerlockerror',function(){dragLook=true;});
+document.addEventListener('mousemove',function(e){if(!playing)return;if(locked)look(e.movementX||0,e.movementY||0);else if(dragging){var dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;dragMoved+=Math.abs(dx)+Math.abs(dy);look(-dx*1.4,-dy*1.4);}});
+canvas.addEventListener('mousedown',function(e){if(!playing)return;if(locked){shoot();return;}
+ if(!dragLook){lockPointer();return;}dragging=true;dragMoved=0;lastX=e.clientX;lastY=e.clientY;});
+document.addEventListener('mouseup',function(){if(dragging){dragging=false;if(dragMoved<6&&playing)shoot();}});
+function lockPointer(){try{var p=canvas.requestPointerLock();if(p&&p.catch)p.catch(function(){dragLook=true;});}catch(e){dragLook=true;}}
+// touch
+var lookId=null;
+canvas.addEventListener('touchstart',function(e){isTouch=true;$('touch').style.display='block';if(!playing)return;var t=e.changedTouches[0];lookId=t.identifier;lastX=t.clientX;lastY=t.clientY;e.preventDefault();},{passive:false});
+canvas.addEventListener('touchmove',function(e){for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];if(t.identifier===lookId){look(-(t.clientX-lastX)*2.2,-(t.clientY-lastY)*2.2);lastX=t.clientX;lastY=t.clientY;}}e.preventDefault();},{passive:false});
+canvas.addEventListener('touchend',function(){lookId=null;});
+(function(){var s=$('stick'),id=null,cx=0,cy=0;
+ s.addEventListener('touchstart',function(e){var t=e.changedTouches[0];id=t.identifier;var r=s.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;e.preventDefault();},{passive:false});
+ s.addEventListener('touchmove',function(e){for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];if(t.identifier===id){stickV.x=Math.max(-1,Math.min(1,(t.clientX-cx)/45));stickV.y=Math.max(-1,Math.min(1,(t.clientY-cy)/45));}}e.preventDefault();},{passive:false});
+ s.addEventListener('touchend',function(){id=null;stickV.x=stickV.y=0;});
+ $('fire').addEventListener('touchstart',function(e){if(playing)shoot();e.preventDefault();},{passive:false});})();
+
+var ray=new THREE.Raycaster(),center=new THREE.Vector2(0,0);ray.far=140;
+function shoot(){beep(520,0.04);ray.setFromCamera(center,cam);var live=targets.filter(function(t){return t.visible;});var hit=ray.intersectObjects(live,false);
+ if(hit.length){var u=hit[0].object.userData;if(u.d.drones[u.i].alive||!u.d.cur.out[u.i])answer(u.d,u.i);else flash('miss');}else flash('miss');}
+
+function blocked(x,z){if(x<-118||x>118||z<-118||z>118)return true;for(var i=0;i<solids.length;i++){var s=solids[i];if(x>s.x0-0.6&&x<s.x1+0.6&&z>s.z0-0.6&&z<s.z1+0.6)return true;}return false;}
+
+/* ---------- overlays ---------- */
+function show(id,on){$(id).style.display=on?'flex':'none';}
+function startGame(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+ show('start',false);show('pause',false);show('sources',false);show('done',false);$('hud').style.display='block';playing=true;if(!isTouch&&!dragLook)lockPointer();}
+function pauseGame(){if(!playing)return;playing=false;show('pause',true);}
+var srcFrom='start';
+function openSources(){srcFrom=playing?'game':($('pause').style.display==='flex'?'pause':'start');playing=false;if(document.exitPointerLock&&locked){try{document.exitPointerLock();}catch(e){}}show('pause',false);show('start',false);show('sources',true);}
+function showDone(){playing=false;if(document.exitPointerLock&&locked){try{document.exitPointerLock();}catch(e){}}show('pause',false);
+ var c=0,n=0,h='',names={1:'1 Capital markets',2:'2 Products and risks',3:'3 Trading and accounts',4:'4 Regulation'};
+ for(var s=1;s<=4;s++){c+=score[s][0];n+=score[s][1];var p=score[s][1]?Math.round(100*score[s][0]/score[s][1]):0;h+='<tr><td>'+names[s]+'</td><td>'+score[s][0]+' of '+score[s][1]+'</td><td style="color:'+(p>=70?'var(--good)':'var(--bad)')+'">'+p+'%</td></tr>';}
+ var tp=n?Math.round(100*c/n):0;$('doneRows').innerHTML=h;$('doneLine').textContent='First-try score: '+c+' of '+n+', or '+tp+'%. '+(tp>=70?'That is above the 70 passing line.':'That is below the 70 passing line.');show('done',true);}
+function resetAll(){for(var s=1;s<=4;s++)score[s]=[0,0];streak=0;finishedShown=false;counted={};dealAll();pos.set(0,1.7,9);yaw=0;pitch=0;setFb('');drawStats();active=null;drawPanel();}
+$('go').onclick=startGame;$('resume').onclick=startGame;$('roam').onclick=startGame;
+$('again').onclick=function(){resetAll();startGame();};
+$('srcBtn1').onclick=openSources;$('srcBtn2').onclick=openSources;
+$('srcClose').onclick=function(){show('sources',false);if(srcFrom==='start')show('start',true);else startGame();};
+(function(){var h='';CAP.forEach(function(c){h+='<tr><td>'+c.n+'</td><td>$'+(c.v>=1?c.v+' trillion':Math.round(c.v*1e6)+' million')+'</td><td>'+c.asof+'</td><td><a href="'+c.url+'" target="_blank" rel="noopener">'+c.src+'</a></td></tr>';});
+ h+='<tr><td>Bitcoin, Ethereum market value</td><td>$914 billion, $170 billion</td><td>'+AS_OF+'</td><td><a href="https://www.forbes.com/advisor/investing/cryptocurrency/top-10-cryptocurrencies/" target="_blank" rel="noopener">Forbes Advisor</a></td></tr>';
+ h+='<tr><td>Polymarket monthly volume</td><td>$21.9 billion</td><td>November 2026</td><td><a href="https://predictionnews.com/story/polymarket-and-polymarket-us-set-combined-november-volume-record" target="_blank" rel="noopener">Prediction News, citing The Block</a></td></tr>';
+ $('srcRows').innerHTML=h;})();
+
+/* ---------- minimap ---------- */
+var mctx=$('map').getContext('2d');
+function drawMap(){var g=mctx,S=264,k=S/250;g.clearRect(0,0,S,S);g.fillStyle='rgba(120,150,255,.12)';g.beginPath();g.arc(S/2,S/2,13*k,0,6.3);g.fill();
+ DIST.forEach(function(d){g.fillStyle=hex(d.col);g.globalAlpha=d.cleared?0.3:0.9;g.beginPath();g.arc(S/2+d.cx*k,S/2+d.cz*k,12,0,6.3);g.fill();g.globalAlpha=1;g.fillStyle='#0b1020';g.font='700 15px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(d.cleared?'✓':String(d.sec),S/2+d.cx*k,S/2+d.cz*k+1);});
+ var px=S/2+pos.x*k,pz=S/2+pos.z*k;g.save();g.translate(px,pz);g.rotate(-yaw);g.fillStyle='#fff';g.beginPath();g.moveTo(0,-10);g.lineTo(7,8);g.lineTo(0,4);g.lineTo(-7,8);g.closePath();g.fill();g.restore();}
+
+/* ---------- loop ---------- */
+var last=performance.now(),time=0,frame=0,infoShown='';
+function tick(now){requestAnimationFrame(tick);var dt=Math.min(0.05,(now-last)/1000);last=now;time+=dt;frame++;
+ if(playing){var f=0,s=0;if(keys.KeyW||keys.ArrowUp)f+=1;if(keys.KeyS||keys.ArrowDown)f-=1;if(keys.KeyD||keys.ArrowRight)s+=1;if(keys.KeyA||keys.ArrowLeft)s-=1;f-=stickV.y;s+=stickV.x;
+  var len=Math.hypot(f,s);if(len>1){f/=len;s/=len;}var sp=(keys.ShiftLeft||keys.ShiftRight)?17:10;
+  var sn=Math.sin(yaw),cs=Math.cos(yaw);var vx=(-sn*f+cs*s)*sp*dt,vz=(-cs*f-sn*s)*sp*dt;
+  if(!blocked(pos.x+vx,pos.z))pos.x+=vx;if(!blocked(pos.x,pos.z+vz))pos.z+=vz;
+  // district
+  var best=null,bd=1e9;DIST.forEach(function(d){var dd=Math.hypot(pos.x-d.cx,pos.z-d.cz);if(dd<36&&dd<bd){bd=dd;best=d;}});
+  if(best!==active){active=best;shown=null;drawPanel();}else if(active&&shown!==active.cur&&!active.cleared)drawPanel();
+  if(fbTimer>0){fbTimer-=dt;if(fbTimer<=0)setFb('');}
+  if(crossT>0){crossT-=dt;if(crossT<=0)$('cross').className='';}
+  if(frame%10===0){var ih='',bp=-1,bs=1e9;for(var i=0;i<infoPts.length;i++){var p=infoPts[i];if(Math.abs(pos.x-p.x)<p.r&&Math.abs(pos.z-p.z)<p.r){if(p.side<bs){bs=p.side;ih=p.html;}}}
+   if(ih!==infoShown){infoShown=ih;$('info').innerHTML=ih;$('info').style.display=ih?'block':'none';}}
+  if(frame%3===0)drawMap();}
+ cam.position.copy(pos);cam.rotation.y=yaw;cam.rotation.x=pitch;
+ for(var j=0;j<DIST.length;j++){var dr=DIST[j].drones;for(var k=0;k<4;k++){var o=dr[k];if(!o.body.visible)continue;var y=o.base+Math.sin(time*1.6+k+j)*0.35;o.body.position.y=y;o.body.rotation.y+=dt*(o.alive?1.2:0.2);o.sp.position.y=y+2.7;}}
+ if(ticker)ticker.offset.x=(ticker.offset.x+dt*0.03)%1;
+ flow(dt,time);
+ renderer.render(scene,cam);}
+drawStats();drawPanel();drawMap();requestAnimationFrame(tick);
+/* ---------- bank, progress, shifts ---------- */
+function DAY(){return SIE.dayNumber(Date.now(),new Date().getTimezoneOffset());}
+function saveP(){try{SAVED=SIE.save(window.localStorage,P);}catch(e){SAVED=false;}}
+function legacyBank(){var out=[];DIST.forEach(function(d){QS[d.id].forEach(function(q,k){out.push({id:'builtin-'+d.id+'-'+k,title:q.q,exam_section:d.sec,plain:'',changed:'',
+  items:[{variants:[{stem:q.q,correct:q.o[0],wrong:q.o.slice(1).map(function(t){return {text:t,why:''};}),explain:q.e}]}]});});});return {concepts:out,builtin:true};}
+function dealAll(){DIST.forEach(function(d){d.queue=SIE.queue(P,BANK,DAY(),{section:d.sec,limit:SHIFT,rng:RNG});d.total=d.queue.length;d.done=0;d.cleared=false;loadQ(d);});active=null;shown=null;drawPanel();}
+function boot(bank,note){BANK=bank;try{P=SIE.load(window.localStorage);}catch(e){P=SIE.blank();SAVED=false;}
+ dealAll();var n=0;DIST.forEach(function(d){n+=d.total;});
+ $('status').textContent=bank.concepts.length+' concepts in the bank. This shift: '+n+' questions'+(note?'. '+note:'.');
+ $('go').disabled=false;$('go').textContent='Start';}
+function openHall(){playing=false;if(document.exitPointerLock&&locked){try{document.exitPointerLock();}catch(e){}}
+ ['start','pause','done','sources'].forEach(function(id){show(id,false);});$('hud').style.display='none';
+ SIEHALL.open({bank:BANK,P:P,save:saveP,day:DAY,rng:RNG,get saved(){return SAVED;}},function(){counted={};score={1:[0,0],2:[0,0],3:[0,0],4:[0,0]};streak=0;finishedShown=false;dealAll();drawStats();show('start',true);
+  var n=0;DIST.forEach(function(d){n+=d.total;});$('status').textContent=BANK.concepts.length+' concepts in the bank. This shift: '+n+' questions.';});}
+['hallBtn1','hallBtn2','hallBtn3'].forEach(function(id){$(id).onclick=function(){if(BANK)openHall();};});
+try{fetch('bank.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(b){if(!b.concepts||!b.concepts.length)throw new Error('empty');boot(b);})
+ .catch(function(){boot(legacyBank(),'The concept bank did not load, so this run uses the 42 built-in questions');});}
+catch(e){boot(legacyBank(),'The concept bank did not load, so this run uses the 42 built-in questions');}
+
+window.__setYaw=function(y){yaw=y;pitch=0;};window.__sie={DIST:DIST,answer:answer,get score(){return score;},pos:pos,start:startGame,get P(){return P;},get bank(){return BANK;},state:function(){return {playing:playing,active:active&&active.id};}};
+})();
+</script>
+</body>
+</html>

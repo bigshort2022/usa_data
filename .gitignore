@@ -6,4 +6,5 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
-bank.json
+/bank.json
+dist/

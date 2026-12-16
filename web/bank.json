@@ -1,0 +1,4956 @@
+{
+ "generated": "2026-12-16",
+ "count": 69,
+ "concepts": [
+  {
+   "id": "sec-registers-never-approves",
+   "title": "The SEC registers offerings; it never approves them",
+   "exam_section": 1,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "Registration makes an issuer disclose the facts. The SEC does not judge whether the investment is good, and saying that it approved an offering is itself illegal.",
+   "misconception": "A registered security has been checked and endorsed by the government.",
+   "mechanic": "Stamp desk in the Issuance Yard. The only stamp available reads \"effective\", never \"approved\".",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t15/s77w",
+     "label": "Securities Act of 1933, section 23",
+     "expect": "passed upon"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A representative tells a customer that a new stock issue \"has been approved by the SEC\". This statement is",
+       "correct": "Prohibited, because the SEC never approves securities",
+       "wrong": [
+        {
+         "text": "Accurate once the registration is effective",
+         "why": "Effective means the disclosure cleared review. It is not approval."
+        },
+        {
+         "text": "Allowed if the prospectus is delivered",
+         "why": "Delivering a prospectus does not make a false statement true."
+        },
+        {
+         "text": "Required disclosure for every new issue",
+         "why": "The required legend says the opposite: the SEC has not approved the securities."
+        }
+       ],
+       "explain": "The Securities Act makes it unlawful to represent that the SEC has passed on the merits of a security."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "registration-before-sale",
+   "title": "No registration, no sale",
+   "exam_section": 1,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "A security cannot be sold to the public until a registration statement is effective, unless an exemption applies. Filing starts a waiting period of at least 20 days in which offers may be made by preliminary prospectus but nothing can be sold.",
+   "misconception": "Orders can be accepted once the registration statement is filed.",
+   "mechanic": "A three-gate dock. Crates may be shown at gate two and sold only past gate three.",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t15/s77e",
+     "label": "Securities Act of 1933, section 5",
+     "expect": "registration statement"
+    },
+    {
+     "cite": "/us/usc/t15/s77h",
+     "label": "Securities Act of 1933, section 8",
+     "expect": "twentieth day"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "During the cooling-off period, an underwriter may",
+       "correct": "Send a preliminary prospectus",
+       "wrong": [
+        {
+         "text": "Accept payment for shares",
+         "why": "No money may change hands before the effective date."
+        },
+        {
+         "text": "Confirm sales to customers",
+         "why": "A confirmation is evidence of a sale, and sales are not yet allowed."
+        },
+        {
+         "text": "Take binding orders",
+         "why": "Only non-binding indications of interest are allowed."
+        }
+       ],
+       "explain": "Between filing and the effective date, offers by preliminary prospectus are allowed and sales are not."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "The minimum cooling-off period after a registration statement is filed is",
+       "correct": "20 days",
+       "wrong": [
+        {
+         "text": "10 days",
+         "why": "Too short. The statute sets twenty days."
+        },
+        {
+         "text": "30 days",
+         "why": "Thirty days is the deadline for several FINRA filings, not this one."
+        },
+        {
+         "text": "90 days",
+         "why": "Ninety days is the freeze on a freeriding account."
+        }
+       ],
+       "explain": "A registration statement becomes effective on the twentieth day after filing unless the SEC acts."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exempt-security-vs-exempt-transaction",
+   "title": "Exempt securities and exempt transactions both skip registration, never the fraud rules",
+   "exam_section": 1,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "Some securities are exempt because of who issues them, such as governments and banks. Some sales are exempt because of how they are made, such as private placements. Antifraud rules apply to all.",
+   "misconception": "An exempt security is exempt from every securities law.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t15/s77c",
+     "label": "Securities Act of 1933, section 3 (exempted securities)",
+     "expect": "exempted securities"
+    },
+    {
+     "cite": "/us/usc/t15/s77d",
+     "label": "Securities Act of 1933, section 4 (exempted transactions)",
+     "expect": "exempted transactions"
+    },
+    {
+     "cite": "/us/cfr/t17/s240.10b-5",
+     "label": "SEC Rule 10b-5",
+     "expect": "manipulative"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which of these is an exempt security under the Securities Act of 1933?",
+       "correct": "A municipal bond",
+       "wrong": [
+        {
+         "text": "A corporate debenture",
+         "why": "Corporate debt must be registered unless a transaction exemption applies."
+        },
+        {
+         "text": "A closed-end fund share",
+         "why": "Investment company shares are registered."
+        },
+        {
+         "text": "Common stock sold in an IPO",
+         "why": "An IPO is the standard case of a registered offering."
+        }
+       ],
+       "explain": "Government and municipal securities are exempt by issuer."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "accredited-investor",
+   "title": "Who counts as an accredited investor",
+   "exam_section": 1,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "An individual is accredited with income above $200,000 ($300,000 with a spouse) in each of the last two years, or net worth above $1 million not counting the primary home.",
+   "misconception": "The home counts toward the $1 million net worth test.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/cfr/t17/s230.501",
+     "label": "Regulation D, Rule 501",
+     "expect": "accredited investor"
+    },
+    {
+     "cite": "/us/cfr/t17/s230.506",
+     "label": "Regulation D, Rule 506",
+     "expect": "exemption"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which individual is an accredited investor under Regulation D?",
+       "correct": "Income above $200,000 in each of the last two years",
+       "wrong": [
+        {
+         "text": "Net worth of $1 million including a primary residence",
+         "why": "The primary residence is excluded from the test."
+        },
+        {
+         "text": "At least $100,000 invested in securities",
+         "why": "There is no portfolio-size test for individuals at this level."
+        },
+        {
+         "text": "Ten years of investing experience",
+         "why": "Experience alone does not qualify."
+        }
+       ],
+       "explain": "The income test is $200,000 alone or $300,000 jointly; the net worth test excludes the home."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fed-open-market-operations",
+   "title": "The Fed buys, money grows, rates fall",
+   "exam_section": 1,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "When the Federal Reserve buys securities it pays with new money, so the money supply grows and interest rates tend to fall. Selling does the reverse.",
+   "misconception": "The Fed buying securities takes money out of the economy.",
+   "mechanic": "Two valves in Federal Square. Buying fills the fountain and lowers the rate tower.",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t12/s263",
+     "label": "Federal Reserve Act, Federal Open Market Committee",
+     "expect": "federal open market committee"
+    },
+    {
+     "cite": "/us/usc/t12/s225a",
+     "label": "Federal Reserve Act, monetary policy objectives",
+     "expect": "maximum employment"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "The Federal Reserve wants to slow inflation. It is most likely to",
+       "correct": "Sell Treasury securities in the open market",
+       "wrong": [
+        {
+         "text": "Buy Treasury securities in the open market",
+         "why": "Buying adds money, which pushes the other way."
+        },
+        {
+         "text": "Lower the discount rate",
+         "why": "A lower rate makes borrowing cheaper and expands credit."
+        },
+        {
+         "text": "Lower reserve requirements",
+         "why": "Lower reserves let banks lend more."
+        }
+       ],
+       "explain": "Selling securities pulls money out of the banking system and pushes rates up."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "Which of these is fiscal policy rather than monetary policy?",
+       "correct": "Cutting federal income tax rates",
+       "wrong": [
+        {
+         "text": "Open market operations",
+         "why": "This is the Fed's most-used monetary tool."
+        },
+        {
+         "text": "Changing the discount rate",
+         "why": "The Fed sets the discount rate."
+        },
+        {
+         "text": "Changing reserve requirements",
+         "why": "Reserve requirements are a Fed tool."
+        }
+       ],
+       "explain": "Taxes and spending belong to Congress and the President."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "primary-versus-secondary-market",
+   "title": "In the primary market the issuer gets the money",
+   "exam_section": 1,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "A primary market sale is a new issue, and the proceeds go to the issuer. Every later trade is in the secondary market, between investors, and the issuer receives nothing.",
+   "misconception": "A company earns money every time its stock trades.",
+   "mechanic": "Follow-the-crate job in the Issuance Yard. Cash returns to the issuer only on the first sale.",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 1"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A corporation sells newly issued shares to the public for the first time. The proceeds go to",
+       "correct": "The issuer",
+       "wrong": [
+        {
+         "text": "The selling shareholders",
+         "why": "That describes a secondary offering by existing holders, not a new issue."
+        },
+        {
+         "text": "The exchange where the shares will list",
+         "why": "An exchange collects listing fees, not offering proceeds."
+        },
+        {
+         "text": "The transfer agent",
+         "why": "The transfer agent keeps ownership records and is paid a fee."
+        }
+       ],
+       "explain": "An IPO is a primary market sale, so the issuer raises the capital."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "firm-commitment-versus-best-efforts",
+   "title": "Who is stuck with the unsold shares",
+   "exam_section": 1,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "In a firm commitment the underwriter buys the whole issue and carries the risk of unsold shares. In a best-efforts deal the underwriter only acts as agent, and unsold shares go back to the issuer.",
+   "misconception": "Underwriters always guarantee the issuer its money.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 1"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "In a best-efforts underwriting, the underwriter acts as",
+       "correct": "Agent for the issuer",
+       "wrong": [
+        {
+         "text": "Principal",
+         "why": "Acting as principal and buying the issue describes a firm commitment."
+        },
+        {
+         "text": "Market maker",
+         "why": "Market making happens in the secondary market after the offering."
+        },
+        {
+         "text": "Trustee",
+         "why": "A trustee protects bondholders under an indenture."
+        }
+       ],
+       "explain": "Best efforts is an agency arrangement, so the issuer keeps the risk."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "In a firm-commitment underwriting, the risk of unsold shares falls on",
+       "correct": "The underwriters",
+       "wrong": [
+        {
+         "text": "The issuer",
+         "why": "The issuer has already been paid by the syndicate."
+        },
+        {
+         "text": "The selling group",
+         "why": "Selling group members help distribute and take no liability."
+        },
+        {
+         "text": "The SEC",
+         "why": "The SEC reviews disclosure and takes no financial part."
+        }
+       ],
+       "explain": "The syndicate buys the issue as principal and owns whatever it cannot resell."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "third-and-fourth-markets",
+   "title": "Listed stock traded off the exchange is the third market",
+   "exam_section": 1,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Exchange-listed securities traded over-the-counter through dealers make up the third market. Institutions trading directly with each other through electronic networks make up the fourth.",
+   "misconception": "Listed stocks can trade only on the exchange that lists them.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 1"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A trade in an NYSE-listed stock executed over-the-counter through a dealer takes place in the",
+       "correct": "Third market",
+       "wrong": [
+        {
+         "text": "Primary market",
+         "why": "The primary market is for new issues."
+        },
+        {
+         "text": "Second market",
+         "why": "The second market is OTC trading of unlisted securities."
+        },
+        {
+         "text": "Fourth market",
+         "why": "The fourth market is institutions trading directly, with no dealer."
+        }
+       ],
+       "explain": "Listed securities traded OTC define the third market."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leading-indicators",
+   "title": "Leading indicators move before the economy does",
+   "exam_section": 1,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Leading indicators such as building permits, stock prices and new orders turn before the economy. Coincident indicators move with it, and lagging indicators confirm it afterward.",
+   "misconception": "Unemployment figures predict where the economy is going.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 1"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which of these is a leading economic indicator?",
+       "correct": "Building permits",
+       "wrong": [
+        {
+         "text": "Average duration of unemployment",
+         "why": "It changes after the economy has turned, so it lags."
+        },
+        {
+         "text": "Industrial production",
+         "why": "It moves with the economy, so it is coincident."
+        },
+        {
+         "text": "The prime rate",
+         "why": "Banks adjust prime after conditions change, so it lags."
+        }
+       ],
+       "explain": "Permits signal construction that has not happened yet."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "A recession is commonly defined as GDP falling for",
+       "correct": "Two consecutive quarters",
+       "wrong": [
+        {
+         "text": "One quarter",
+         "why": "A single weak quarter is not enough."
+        },
+        {
+         "text": "Six consecutive quarters",
+         "why": "Six quarters is the usual definition of a depression."
+        },
+        {
+         "text": "One full year",
+         "why": "The standard measure is two quarters, which is six months."
+        }
+       ],
+       "explain": "Two straight quarters of decline is the standard exam definition."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fed-rates-who-sets-what",
+   "title": "The Fed sets the discount rate and only targets fed funds",
+   "exam_section": 1,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "The discount rate is what the Fed charges banks, and the Fed sets it directly. The fed funds rate is what banks charge each other overnight; the Fed sets a target for it. Banks set the prime rate themselves.",
+   "misconception": "The Fed sets every interest rate.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 1"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which rate does the Federal Reserve set directly?",
+       "correct": "Discount rate",
+       "wrong": [
+        {
+         "text": "Prime rate",
+         "why": "Commercial banks set prime for their best corporate borrowers."
+        },
+        {
+         "text": "Fed funds market rate",
+         "why": "Banks negotiate it with each other; the Fed only sets a target."
+        },
+        {
+         "text": "Broker call loan rate",
+         "why": "Banks set it for loans to broker-dealers."
+        }
+       ],
+       "explain": "The discount rate is the Fed's own lending rate."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rates-up-bond-prices-down",
+   "title": "When rates rise, existing bonds get cheaper",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "A bond's coupon is fixed. When new bonds pay more, an old bond must drop in price to compete. The swing is largest for long maturities and low coupons, and largest of all for zero-coupon bonds.",
+   "misconception": "Higher interest rates are good news for someone already holding bonds.",
+   "mechanic": "Seesaw piers in Bond Harbor. Long, low-coupon piers swing furthest.",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Interest rates rise. Prices of existing fixed-rate bonds",
+       "correct": "Fall",
+       "wrong": [
+        {
+         "text": "Rise",
+         "why": "Prices and rates move in opposite directions."
+        },
+        {
+         "text": "Stay the same",
+         "why": "Only the coupon stays the same; the market price adjusts."
+        },
+        {
+         "text": "Reset to par",
+         "why": "Bonds return to par at maturity, not when rates move."
+        }
+       ],
+       "explain": "Old bonds with lower coupons must get cheaper to match new yields."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "If interest rates rise, the price of which bond falls the most?",
+       "correct": "20-year zero-coupon",
+       "wrong": [
+        {
+         "text": "2-year, 6% coupon",
+         "why": "Short maturities move least."
+        },
+        {
+         "text": "10-year, 6% coupon",
+         "why": "It moves more than the 2-year but less than a 20-year zero."
+        },
+        {
+         "text": "20-year, 6% coupon",
+         "why": "Same maturity, but coupon payments cushion the move."
+        }
+       ],
+       "explain": "Longest maturity and lowest coupon give the most price sensitivity."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yield-ladder",
+   "title": "The yield order flips between discount and premium bonds",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "For a bond bought below par, yields rank from low to high as nominal, current, yield to maturity, yield to call. For a bond bought above par the order reverses. At par all four are equal.",
+   "misconception": "Yield to maturity is always the highest yield.",
+   "mechanic": "A four-rung ladder in Bond Harbor whose rungs reorder when the price crosses par.",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "For a callable bond trading at a discount, the lowest of these yields is the",
+       "correct": "Nominal yield",
+       "wrong": [
+        {
+         "text": "Current yield",
+         "why": "Current yield is above nominal because the price is below par."
+        },
+        {
+         "text": "Yield to maturity",
+         "why": "It adds the gain back to par, so it is higher still."
+        },
+        {
+         "text": "Yield to call",
+         "why": "It earns that gain sooner, so it is the highest."
+        }
+       ],
+       "explain": "Discount ladder, low to high: nominal, current, yield to maturity, yield to call."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "For a callable bond trading at a premium, the lowest of these yields is the",
+       "correct": "Yield to call",
+       "wrong": [
+        {
+         "text": "Nominal yield",
+         "why": "On a premium bond the coupon rate is the highest of the four."
+        },
+        {
+         "text": "Current yield",
+         "why": "It is below nominal but above the two yields that count the loss to par."
+        },
+        {
+         "text": "Yield to maturity",
+         "why": "It spreads the loss over more years than yield to call does."
+        }
+       ],
+       "explain": "Premium ladder, high to low: nominal, current, yield to maturity, yield to call."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "liquidation-priority",
+   "title": "Creditors are paid before owners",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "When a company is liquidated, secured creditors are paid first, then unsecured creditors such as debenture holders, then subordinated debt, then preferred stock, and common stock last.",
+   "misconception": "Preferred stockholders rank with bondholders.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t11/s726",
+     "label": "Bankruptcy Code, distribution of property of the estate",
+     "expect": "distribution"
+    },
+    {
+     "cite": "/us/usc/t11/s507",
+     "label": "Bankruptcy Code, priorities",
+     "expect": "priorit"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "In a corporate liquidation, which of these is paid last?",
+       "correct": "Common stockholders",
+       "wrong": [
+        {
+         "text": "Preferred stockholders",
+         "why": "Preferred ranks ahead of common."
+        },
+        {
+         "text": "Subordinated debenture holders",
+         "why": "They are creditors and rank ahead of all stock."
+        },
+        {
+         "text": "Secured bondholders",
+         "why": "They are paid first from the pledged assets."
+        }
+       ],
+       "explain": "Every creditor is paid before any owner, and common owners come last."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cumulative-preferred",
+   "title": "Cumulative preferred is owed every skipped dividend",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "If a company skips dividends on cumulative preferred stock, the missed amounts pile up. All of them, plus the current year's dividend, must be paid before common stockholders get anything.",
+   "misconception": "A skipped preferred dividend is simply lost.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A 5%, $100 par cumulative preferred paid nothing for the last 2 years. Before common holders can be paid this year, each preferred share must receive",
+       "correct": "$15",
+       "wrong": [
+        {
+         "text": "$10",
+         "why": "That covers the missed years and forgets this year's dividend."
+        },
+        {
+         "text": "$5",
+         "why": "That is one year's dividend; the missed years are still owed."
+        },
+        {
+         "text": "$20",
+         "why": "That counts one year too many."
+        }
+       ],
+       "explain": "2 missed years plus the current year, at $5 a year."
+      },
+      {
+       "stem": "A 5%, $100 par cumulative preferred paid nothing for the last 3 years. Before common holders can be paid this year, each preferred share must receive",
+       "correct": "$20",
+       "wrong": [
+        {
+         "text": "$15",
+         "why": "That covers the missed years and forgets this year's dividend."
+        },
+        {
+         "text": "$5",
+         "why": "That is one year's dividend; the missed years are still owed."
+        },
+        {
+         "text": "$25",
+         "why": "That counts one year too many."
+        }
+       ],
+       "explain": "3 missed years plus the current year, at $5 a year."
+      },
+      {
+       "stem": "A 6%, $100 par cumulative preferred paid nothing for the last 2 years. Before common holders can be paid this year, each preferred share must receive",
+       "correct": "$18",
+       "wrong": [
+        {
+         "text": "$12",
+         "why": "That covers the missed years and forgets this year's dividend."
+        },
+        {
+         "text": "$6",
+         "why": "That is one year's dividend; the missed years are still owed."
+        },
+        {
+         "text": "$24",
+         "why": "That counts one year too many."
+        }
+       ],
+       "explain": "2 missed years plus the current year, at $6 a year."
+      },
+      {
+       "stem": "A 6%, $100 par cumulative preferred paid nothing for the last 3 years. Before common holders can be paid this year, each preferred share must receive",
+       "correct": "$24",
+       "wrong": [
+        {
+         "text": "$18",
+         "why": "That covers the missed years and forgets this year's dividend."
+        },
+        {
+         "text": "$6",
+         "why": "That is one year's dividend; the missed years are still owed."
+        },
+        {
+         "text": "$30",
+         "why": "That counts one year too many."
+        }
+       ],
+       "explain": "3 missed years plus the current year, at $6 a year."
+      },
+      {
+       "stem": "A 8%, $100 par cumulative preferred paid nothing for the last 2 years. Before common holders can be paid this year, each preferred share must receive",
+       "correct": "$24",
+       "wrong": [
+        {
+         "text": "$16",
+         "why": "That covers the missed years and forgets this year's dividend."
+        },
+        {
+         "text": "$8",
+         "why": "That is one year's dividend; the missed years are still owed."
+        },
+        {
+         "text": "$32",
+         "why": "That counts one year too many."
+        }
+       ],
+       "explain": "2 missed years plus the current year, at $8 a year."
+      },
+      {
+       "stem": "A 8%, $100 par cumulative preferred paid nothing for the last 3 years. Before common holders can be paid this year, each preferred share must receive",
+       "correct": "$32",
+       "wrong": [
+        {
+         "text": "$24",
+         "why": "That covers the missed years and forgets this year's dividend."
+        },
+        {
+         "text": "$8",
+         "why": "That is one year's dividend; the missed years are still owed."
+        },
+        {
+         "text": "$40",
+         "why": "That counts one year too many."
+        }
+       ],
+       "explain": "3 missed years plus the current year, at $8 a year."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex-dividend-date",
+   "title": "Buy before the ex-date to get the dividend",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Only owners on the record date receive a dividend. Because a regular-way trade settles the next business day, a buyer must purchase before the ex-dividend date, which is now the record date.",
+   "misconception": "Buying on the record date earns the dividend.",
+   "mechanic": "The dividend train in Equity Heights leaves on the ex-date.",
+   "changed": "With one-day settlement since May 28, 2024, the ex-dividend date is the record date itself. Older materials say one business day before.",
+   "sources": [
+    {
+     "cite": "/us/cfr/t17/s240.15c6-1",
+     "label": "SEC Rule 15c6-1, settlement cycle",
+     "expect": "settlement cycle"
+    },
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A stock's record date is Thursday. To receive the dividend, the latest day to buy in a regular-way trade is",
+       "correct": "Wednesday",
+       "wrong": [
+        {
+         "text": "Tuesday",
+         "why": "That was correct under two-day settlement."
+        },
+        {
+         "text": "Thursday",
+         "why": "A Thursday trade settles Friday, after the record date."
+        },
+        {
+         "text": "Friday",
+         "why": "That is after the record date altogether."
+        }
+       ],
+       "explain": "The trade must settle by Thursday, so it must be made by Wednesday."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "Which dividend date is NOT set by the company's board of directors?",
+       "correct": "Ex-dividend date",
+       "wrong": [
+        {
+         "text": "Declaration date",
+         "why": "The board announces the dividend on this date."
+        },
+        {
+         "text": "Record date",
+         "why": "The board chooses the record date."
+        },
+        {
+         "text": "Payable date",
+         "why": "The board chooses when the dividend is paid."
+        }
+       ],
+       "explain": "FINRA or the exchange sets the ex-date from the record date and the settlement cycle."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rights-versus-warrants",
+   "title": "Rights are short and cheap; warrants are long and start out of the money",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Rights go to existing shareholders, last about a month and let them buy below the market price. Warrants are attached to new issues as a sweetener, last for years and start with an exercise price above the market.",
+   "misconception": "Rights and warrants are two names for the same thing.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Compared with rights, warrants generally have",
+       "correct": "Longer lives and an exercise price above market when issued",
+       "wrong": [
+        {
+         "text": "Shorter lives",
+         "why": "Rights are the short-lived ones, about 30 to 45 days."
+        },
+        {
+         "text": "An exercise price below market when issued",
+         "why": "That describes rights."
+        },
+        {
+         "text": "Voting rights",
+         "why": "Neither carries a vote until exercised into stock."
+        }
+       ],
+       "explain": "Warrants are long-term and start out of the money."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "treasury-securities",
+   "title": "Bills, notes, bonds and TIPS",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Treasury bills mature within a year and are sold at a discount with no coupon. Notes run 2 to 10 years and bonds 20 to 30, both paying interest twice a year. TIPS adjust their principal for inflation.",
+   "misconception": "Treasury bills pay a coupon.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which Treasury security adjusts its principal for inflation?",
+       "correct": "TIPS",
+       "wrong": [
+        {
+         "text": "Treasury bill",
+         "why": "Bills are short-term discount securities with no adjustment."
+        },
+        {
+         "text": "Treasury STRIPS",
+         "why": "STRIPS are zero-coupon pieces of notes and bonds."
+        },
+        {
+         "text": "Treasury note",
+         "why": "A note pays a fixed coupon on fixed principal."
+        }
+       ],
+       "explain": "TIPS principal moves with the Consumer Price Index."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "Interest on a Treasury note is",
+       "correct": "Taxed by the federal government and exempt from state and local tax",
+       "wrong": [
+        {
+         "text": "Exempt from federal tax and taxed by states",
+         "why": "That is the reverse; it resembles municipal bonds."
+        },
+        {
+         "text": "Exempt at every level",
+         "why": "Federal tax applies."
+        },
+        {
+         "text": "Taxed at every level",
+         "why": "States cannot tax interest on federal debt."
+        }
+       ],
+       "explain": "Federal debt is taxed federally and exempt at state and local levels."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ginnie-mae-backing",
+   "title": "Only Ginnie Mae carries the government's direct backing",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "GNMA securities are backed by the full faith and credit of the US government. FNMA and FHLMC are government-sponsored enterprises backed by themselves. All three still carry prepayment risk.",
+   "misconception": "Every agency security is government-guaranteed and risk-free.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which agency security is backed by the full faith and credit of the US government?",
+       "correct": "GNMA",
+       "wrong": [
+        {
+         "text": "FNMA",
+         "why": "Fannie Mae is a government-sponsored enterprise, not the government."
+        },
+        {
+         "text": "FHLMC",
+         "why": "Freddie Mac is also a government-sponsored enterprise."
+        },
+        {
+         "text": "None of them",
+         "why": "Ginnie Mae is the exception."
+        }
+       ],
+       "explain": "Ginnie Mae is the only one with a direct government guarantee."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "Rates drop and homeowners refinance. A mortgage-backed security holder faces",
+       "correct": "Prepayment risk",
+       "wrong": [
+        {
+         "text": "Extension risk",
+         "why": "Extension is the opposite: repayment slows when rates rise."
+        },
+        {
+         "text": "Credit risk",
+         "why": "Being repaid early is not a default."
+        },
+        {
+         "text": "Currency risk",
+         "why": "These are dollar securities."
+        }
+       ],
+       "explain": "Principal comes back early and must be reinvested at lower rates."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "general-obligation-versus-revenue",
+   "title": "GO bonds are paid from taxes; revenue bonds from the project",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "A general obligation bond is backed by the issuer's taxing power and usually needs voter approval. A revenue bond is paid only from the fees a project earns, so it is riskier and yields more.",
+   "misconception": "Every municipal bond is backed by taxes.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A municipal revenue bond is backed by",
+       "correct": "Fees paid by users of the project",
+       "wrong": [
+        {
+         "text": "Property taxes",
+         "why": "Property taxes back general obligation bonds."
+        },
+        {
+         "text": "The full faith and credit of the issuer",
+         "why": "That is the general obligation pledge."
+        },
+        {
+         "text": "State sales taxes",
+         "why": "Revenue bonds rely on the project, not general taxes."
+        }
+       ],
+       "explain": "Tolls, water bills and airport charges repay revenue bonds."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "Which municipal bond usually needs voter approval before it is issued?",
+       "correct": "General obligation bond",
+       "wrong": [
+        {
+         "text": "Revenue bond",
+         "why": "No taxes are pledged, so no vote is needed."
+        },
+        {
+         "text": "Industrial development bond",
+         "why": "It is a kind of revenue bond backed by a company's payments."
+        },
+        {
+         "text": "Revenue anticipation note",
+         "why": "It is short-term borrowing against expected revenue."
+        }
+       ],
+       "explain": "Voters approve because their taxes repay it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "commercial-paper",
+   "title": "Commercial paper stays exempt by maturing within 270 days",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Commercial paper is short-term unsecured corporate debt sold at a discount. It avoids registration because it matures in nine months or less, which the exam states as 270 days.",
+   "misconception": "All corporate debt must be registered.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t15/s77c",
+     "label": "Securities Act of 1933, section 3(a)(3)",
+     "expect": "nine months"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "To be exempt from registration, commercial paper must mature within",
+       "correct": "270 days",
+       "wrong": [
+        {
+         "text": "90 days",
+         "why": "Too short; the limit is nine months."
+        },
+        {
+         "text": "180 days",
+         "why": "Too short; the limit is nine months."
+        },
+        {
+         "text": "1 year",
+         "why": "One year is the general boundary for money market instruments, not this exemption."
+        }
+       ],
+       "explain": "The exemption covers notes maturing in nine months or less."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fund-share-classes-and-breakpoints",
+   "title": "Class A shares get breakpoints",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Class A shares charge a front-end load that shrinks at set purchase sizes called breakpoints. Selling a customer just under a breakpoint to earn a bigger commission is prohibited.",
+   "misconception": "Every share class offers the same discounts for large purchases.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2341",
+     "label": "FINRA Rule 2341 (text not copied)"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Breakpoints reduce the sales charge on which mutual fund share class?",
+       "correct": "Class A",
+       "wrong": [
+        {
+         "text": "Class B",
+         "why": "Class B has a back-end charge that declines with time, not with size."
+        },
+        {
+         "text": "Class C",
+         "why": "Class C charges a level annual fee."
+        },
+        {
+         "text": "All classes equally",
+         "why": "Breakpoints apply to front-end loads."
+        }
+       ],
+       "explain": "Breakpoints are volume discounts on front-end loads."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "A letter of intent lets an investor reach a breakpoint by investing over a period of up to",
+       "correct": "13 months",
+       "wrong": [
+        {
+         "text": "90 days",
+         "why": "Ninety days is how far back the letter may be dated."
+        },
+        {
+         "text": "6 months",
+         "why": "The period is longer."
+        },
+        {
+         "text": "24 months",
+         "why": "The period is shorter."
+        }
+       ],
+       "explain": "A letter of intent covers 13 months and may be backdated 90 days."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sales-charge-percent",
+   "title": "The sales charge is a percent of the offering price",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "A fund's public offering price is its net asset value plus the sales charge. The sales charge percent is the charge divided by the offering price, not by the net asset value.",
+   "misconception": "Divide the sales charge by the net asset value.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2341",
+     "label": "FINRA Rule 2341 (text not copied)"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A mutual fund has a NAV of $19.20 and a public offering price of $20.00. The sales charge is",
+       "correct": "4%",
+       "wrong": [
+        {
+         "text": "4.17%",
+         "why": "That divides the charge by NAV instead of the offering price."
+        },
+        {
+         "text": "8.5%",
+         "why": "That is the maximum allowed, not this fund's charge."
+        },
+        {
+         "text": "0.80%",
+         "why": "That is the charge in dollars, not as a percent."
+        }
+       ],
+       "explain": "The charge is $0.80. Divide it by the $20.00 offering price."
+      },
+      {
+       "stem": "A mutual fund has a NAV of $19.00 and a public offering price of $20.00. The sales charge is",
+       "correct": "5%",
+       "wrong": [
+        {
+         "text": "5.26%",
+         "why": "That divides the charge by NAV instead of the offering price."
+        },
+        {
+         "text": "8.5%",
+         "why": "That is the maximum allowed, not this fund's charge."
+        },
+        {
+         "text": "1.00%",
+         "why": "That is the charge in dollars, not as a percent."
+        }
+       ],
+       "explain": "The charge is $1.00. Divide it by the $20.00 offering price."
+      },
+      {
+       "stem": "A mutual fund has a NAV of $18.40 and a public offering price of $20.00. The sales charge is",
+       "correct": "8%",
+       "wrong": [
+        {
+         "text": "8.70%",
+         "why": "That divides the charge by NAV instead of the offering price."
+        },
+        {
+         "text": "8.5%",
+         "why": "That is the maximum allowed, not this fund's charge."
+        },
+        {
+         "text": "1.60%",
+         "why": "That is the charge in dollars, not as a percent."
+        }
+       ],
+       "explain": "The charge is $1.60. Divide it by the $20.00 offering price."
+      },
+      {
+       "stem": "A mutual fund has a NAV of $24.00 and a public offering price of $25.00. The sales charge is",
+       "correct": "4%",
+       "wrong": [
+        {
+         "text": "4.17%",
+         "why": "That divides the charge by NAV instead of the offering price."
+        },
+        {
+         "text": "8.5%",
+         "why": "That is the maximum allowed, not this fund's charge."
+        },
+        {
+         "text": "1.00%",
+         "why": "That is the charge in dollars, not as a percent."
+        }
+       ],
+       "explain": "The charge is $1.00. Divide it by the $25.00 offering price."
+      },
+      {
+       "stem": "A mutual fund has a NAV of $23.75 and a public offering price of $25.00. The sales charge is",
+       "correct": "5%",
+       "wrong": [
+        {
+         "text": "5.26%",
+         "why": "That divides the charge by NAV instead of the offering price."
+        },
+        {
+         "text": "8.5%",
+         "why": "That is the maximum allowed, not this fund's charge."
+        },
+        {
+         "text": "1.25%",
+         "why": "That is the charge in dollars, not as a percent."
+        }
+       ],
+       "explain": "The charge is $1.25. Divide it by the $25.00 offering price."
+      },
+      {
+       "stem": "A mutual fund has a NAV of $23.00 and a public offering price of $25.00. The sales charge is",
+       "correct": "8%",
+       "wrong": [
+        {
+         "text": "8.70%",
+         "why": "That divides the charge by NAV instead of the offering price."
+        },
+        {
+         "text": "8.5%",
+         "why": "That is the maximum allowed, not this fund's charge."
+        },
+        {
+         "text": "2.00%",
+         "why": "That is the charge in dollars, not as a percent."
+        }
+       ],
+       "explain": "The charge is $2.00. Divide it by the $25.00 offering price."
+      },
+      {
+       "stem": "A mutual fund has a NAV of $38.40 and a public offering price of $40.00. The sales charge is",
+       "correct": "4%",
+       "wrong": [
+        {
+         "text": "4.17%",
+         "why": "That divides the charge by NAV instead of the offering price."
+        },
+        {
+         "text": "8.5%",
+         "why": "That is the maximum allowed, not this fund's charge."
+        },
+        {
+         "text": "1.60%",
+         "why": "That is the charge in dollars, not as a percent."
+        }
+       ],
+       "explain": "The charge is $1.60. Divide it by the $40.00 offering price."
+      },
+      {
+       "stem": "A mutual fund has a NAV of $38.00 and a public offering price of $40.00. The sales charge is",
+       "correct": "5%",
+       "wrong": [
+        {
+         "text": "5.26%",
+         "why": "That divides the charge by NAV instead of the offering price."
+        },
+        {
+         "text": "8.5%",
+         "why": "That is the maximum allowed, not this fund's charge."
+        },
+        {
+         "text": "2.00%",
+         "why": "That is the charge in dollars, not as a percent."
+        }
+       ],
+       "explain": "The charge is $2.00. Divide it by the $40.00 offering price."
+      },
+      {
+       "stem": "A mutual fund has a NAV of $36.80 and a public offering price of $40.00. The sales charge is",
+       "correct": "8%",
+       "wrong": [
+        {
+         "text": "8.70%",
+         "why": "That divides the charge by NAV instead of the offering price."
+        },
+        {
+         "text": "8.5%",
+         "why": "That is the maximum allowed, not this fund's charge."
+        },
+        {
+         "text": "3.20%",
+         "why": "That is the charge in dollars, not as a percent."
+        }
+       ],
+       "explain": "The charge is $3.20. Divide it by the $40.00 offering price."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "etf-versus-mutual-fund",
+   "title": "ETFs trade all day; mutual funds price once",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "An exchange-traded fund trades on an exchange at market prices all day and can be bought on margin or sold short. A mutual fund is bought from and redeemed with the fund at the day's closing NAV.",
+   "misconception": "ETFs and mutual funds are priced the same way.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Unlike a mutual fund, an exchange-traded fund",
+       "correct": "Trades all day at market prices",
+       "wrong": [
+        {
+         "text": "Is priced once a day at NAV",
+         "why": "That describes a mutual fund."
+        },
+        {
+         "text": "Cannot be sold short",
+         "why": "ETFs can be sold short; mutual funds cannot."
+        },
+        {
+         "text": "Is redeemed by the investor directly with the fund",
+         "why": "Retail investors sell ETF shares on the exchange."
+        }
+       ],
+       "explain": "ETFs trade like stock."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reit-pass-through",
+   "title": "REITs pass through income, not losses",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "A real estate investment trust avoids tax at the trust level by paying out at least 90% of its taxable income. It passes income to investors but cannot pass through losses, unlike a limited partnership.",
+   "misconception": "REIT investors can deduct the trust's losses.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t26/s857",
+     "label": "Internal Revenue Code, section 857",
+     "expect": "real estate investment trust"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "To avoid tax at the entity level, a REIT must distribute at least what share of its taxable income?",
+       "correct": "90%",
+       "wrong": [
+        {
+         "text": "75%",
+         "why": "75% is the share of assets and income that must come from real estate."
+        },
+        {
+         "text": "50%",
+         "why": "Too low."
+        },
+        {
+         "text": "100%",
+         "why": "The requirement is 90%, not all of it."
+        }
+       ],
+       "explain": "Paying out 90% lets the trust act as a conduit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "limited-partner-liability",
+   "title": "A limited partner who manages loses limited liability",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "In a direct participation program the general partner manages and has unlimited liability. Limited partners risk only what they invested, as long as they stay out of management.",
+   "misconception": "Limited partners can help run the partnership without consequence.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A limited partner who takes part in managing the partnership risks",
+       "correct": "Losing limited liability",
+       "wrong": [
+        {
+         "text": "Losing the pass-through of losses",
+         "why": "Tax treatment does not depend on who manages."
+        },
+        {
+         "text": "Double taxation",
+         "why": "Partnerships are not taxed at the entity level."
+        },
+        {
+         "text": "Nothing; it is allowed",
+         "why": "Taking part in management can make a limited partner liable like a general partner."
+        }
+       ],
+       "explain": "Limited partners must stay passive to keep their protection."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "variable-annuity-risk",
+   "title": "In a variable annuity the customer carries the investment risk",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "A fixed annuity pays a guaranteed rate, so the insurer bears the risk and it is not a security. A variable annuity's value follows its subaccounts, so the customer bears the risk and it is a security.",
+   "misconception": "All annuities are insurance products with guaranteed returns.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "In a variable annuity, investment risk is carried by the",
+       "correct": "Annuitant",
+       "wrong": [
+        {
+         "text": "Insurance company",
+         "why": "The insurer carries the risk in a fixed annuity."
+        },
+        {
+         "text": "State guaranty fund",
+         "why": "Guaranty funds respond to insurer failure, not market losses."
+        },
+        {
+         "text": "Separate account custodian",
+         "why": "The custodian holds assets and takes no market risk."
+        }
+       ],
+       "explain": "The customer chooses the subaccounts and bears their results."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-529-plan",
+   "title": "529 plans grow tax-free for education",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Contributions to a 529 plan are made with after-tax money, and withdrawals are tax-free when used for qualified education costs. The account owner, not the student, keeps control.",
+   "misconception": "529 contributions are deductible on a federal return.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t26/s529",
+     "label": "Internal Revenue Code, section 529",
+     "expect": "qualified tuition"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which statement about a 529 plan is true?",
+       "correct": "Qualified withdrawals are free of federal tax",
+       "wrong": [
+        {
+         "text": "Contributions are deductible on a federal return",
+         "why": "Contributions are after-tax at the federal level."
+        },
+        {
+         "text": "The beneficiary controls the account",
+         "why": "The account owner keeps control."
+        },
+        {
+         "text": "Contributions are capped at $2,000 a year",
+         "why": "That limit belongs to the Coverdell account."
+        }
+       ],
+       "explain": "Growth and qualified withdrawals are tax-free."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "option-breakeven-put",
+   "title": "A put breaks even at strike minus premium",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "A put buyer profits only after the stock falls below the strike by more than the premium paid. The most a put can gain is the strike minus the premium, because a stock cannot fall below zero.",
+   "misconception": "A long put has unlimited profit like a long call.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "An investor buys 1 ABC 30 put at 2. The breakeven price is",
+       "correct": "28",
+       "wrong": [
+        {
+         "text": "32",
+         "why": "Strike plus premium is the breakeven for a call."
+        },
+        {
+         "text": "30",
+         "why": "At the strike the put has no intrinsic value and the premium is lost."
+        },
+        {
+         "text": "26",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 30 minus premium of 2."
+      },
+      {
+       "stem": "An investor buys 1 ABC 30 put at 4. The breakeven price is",
+       "correct": "26",
+       "wrong": [
+        {
+         "text": "34",
+         "why": "Strike plus premium is the breakeven for a call."
+        },
+        {
+         "text": "30",
+         "why": "At the strike the put has no intrinsic value and the premium is lost."
+        },
+        {
+         "text": "22",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 30 minus premium of 4."
+      },
+      {
+       "stem": "An investor buys 1 ABC 45 put at 2. The breakeven price is",
+       "correct": "43",
+       "wrong": [
+        {
+         "text": "47",
+         "why": "Strike plus premium is the breakeven for a call."
+        },
+        {
+         "text": "45",
+         "why": "At the strike the put has no intrinsic value and the premium is lost."
+        },
+        {
+         "text": "41",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 45 minus premium of 2."
+      },
+      {
+       "stem": "An investor buys 1 ABC 45 put at 4. The breakeven price is",
+       "correct": "41",
+       "wrong": [
+        {
+         "text": "49",
+         "why": "Strike plus premium is the breakeven for a call."
+        },
+        {
+         "text": "45",
+         "why": "At the strike the put has no intrinsic value and the premium is lost."
+        },
+        {
+         "text": "37",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 45 minus premium of 4."
+      },
+      {
+       "stem": "An investor buys 1 ABC 60 put at 2. The breakeven price is",
+       "correct": "58",
+       "wrong": [
+        {
+         "text": "62",
+         "why": "Strike plus premium is the breakeven for a call."
+        },
+        {
+         "text": "60",
+         "why": "At the strike the put has no intrinsic value and the premium is lost."
+        },
+        {
+         "text": "56",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 60 minus premium of 2."
+      },
+      {
+       "stem": "An investor buys 1 ABC 60 put at 4. The breakeven price is",
+       "correct": "56",
+       "wrong": [
+        {
+         "text": "64",
+         "why": "Strike plus premium is the breakeven for a call."
+        },
+        {
+         "text": "60",
+         "why": "At the strike the put has no intrinsic value and the premium is lost."
+        },
+        {
+         "text": "52",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 60 minus premium of 4."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "An investor buys 1 ABC 30 put at 2. The maximum gain is",
+       "correct": "$2,800",
+       "wrong": [
+        {
+         "text": "Unlimited",
+         "why": "A stock cannot fall below zero, so the gain is capped."
+        },
+        {
+         "text": "$200",
+         "why": "The premium is the maximum loss, not the gain."
+        },
+        {
+         "text": "$3,000",
+         "why": "That forgets the premium paid."
+        }
+       ],
+       "explain": "If the stock goes to zero the put is worth 30; subtract the 2 premium and multiply by 100 shares."
+      },
+      {
+       "stem": "An investor buys 1 ABC 30 put at 4. The maximum gain is",
+       "correct": "$2,600",
+       "wrong": [
+        {
+         "text": "Unlimited",
+         "why": "A stock cannot fall below zero, so the gain is capped."
+        },
+        {
+         "text": "$400",
+         "why": "The premium is the maximum loss, not the gain."
+        },
+        {
+         "text": "$3,000",
+         "why": "That forgets the premium paid."
+        }
+       ],
+       "explain": "If the stock goes to zero the put is worth 30; subtract the 4 premium and multiply by 100 shares."
+      },
+      {
+       "stem": "An investor buys 1 ABC 45 put at 2. The maximum gain is",
+       "correct": "$4,300",
+       "wrong": [
+        {
+         "text": "Unlimited",
+         "why": "A stock cannot fall below zero, so the gain is capped."
+        },
+        {
+         "text": "$200",
+         "why": "The premium is the maximum loss, not the gain."
+        },
+        {
+         "text": "$4,500",
+         "why": "That forgets the premium paid."
+        }
+       ],
+       "explain": "If the stock goes to zero the put is worth 45; subtract the 2 premium and multiply by 100 shares."
+      },
+      {
+       "stem": "An investor buys 1 ABC 45 put at 4. The maximum gain is",
+       "correct": "$4,100",
+       "wrong": [
+        {
+         "text": "Unlimited",
+         "why": "A stock cannot fall below zero, so the gain is capped."
+        },
+        {
+         "text": "$400",
+         "why": "The premium is the maximum loss, not the gain."
+        },
+        {
+         "text": "$4,500",
+         "why": "That forgets the premium paid."
+        }
+       ],
+       "explain": "If the stock goes to zero the put is worth 45; subtract the 4 premium and multiply by 100 shares."
+      },
+      {
+       "stem": "An investor buys 1 ABC 60 put at 2. The maximum gain is",
+       "correct": "$5,800",
+       "wrong": [
+        {
+         "text": "Unlimited",
+         "why": "A stock cannot fall below zero, so the gain is capped."
+        },
+        {
+         "text": "$200",
+         "why": "The premium is the maximum loss, not the gain."
+        },
+        {
+         "text": "$6,000",
+         "why": "That forgets the premium paid."
+        }
+       ],
+       "explain": "If the stock goes to zero the put is worth 60; subtract the 2 premium and multiply by 100 shares."
+      },
+      {
+       "stem": "An investor buys 1 ABC 60 put at 4. The maximum gain is",
+       "correct": "$5,600",
+       "wrong": [
+        {
+         "text": "Unlimited",
+         "why": "A stock cannot fall below zero, so the gain is capped."
+        },
+        {
+         "text": "$400",
+         "why": "The premium is the maximum loss, not the gain."
+        },
+        {
+         "text": "$6,000",
+         "why": "That forgets the premium paid."
+        }
+       ],
+       "explain": "If the stock goes to zero the put is worth 60; subtract the 4 premium and multiply by 100 shares."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "option-rights-and-obligations",
+   "title": "Buyers have rights; writers have obligations",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "An option buyer pays a premium for a right and can lose only that premium. A writer collects the premium and takes on an obligation, and an uncovered call writer's loss has no limit.",
+   "misconception": "Selling options is a safe way to collect income.",
+   "mechanic": "Options as gadgets. Writing grants charge now and attaches a tether that can drag the player.",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "The maximum loss for the writer of an uncovered call is",
+       "correct": "Unlimited",
+       "wrong": [
+        {
+         "text": "The premium received",
+         "why": "The premium is the writer's maximum gain."
+        },
+        {
+         "text": "Strike minus premium",
+         "why": "That is the maximum loss for a put writer."
+        },
+        {
+         "text": "Strike plus premium",
+         "why": "That is the breakeven, not the loss."
+        }
+       ],
+       "explain": "The stock can rise without limit and the writer must deliver it at the strike."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "The writer of a put, if assigned, must",
+       "correct": "Buy the stock at the strike price",
+       "wrong": [
+        {
+         "text": "Sell the stock at the strike price",
+         "why": "That is the call writer's obligation."
+        },
+        {
+         "text": "Pay the premium",
+         "why": "The buyer pays the premium; the writer receives it."
+        },
+        {
+         "text": "Deliver cash equal to the premium",
+         "why": "Equity options settle in stock, not the premium."
+        }
+       ],
+       "explain": "A put gives its buyer the right to sell, so the writer must buy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intrinsic-and-time-value",
+   "title": "Premium is intrinsic value plus time value",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Intrinsic value is how far an option is in the money and is never negative. Whatever remains of the premium is time value, which shrinks to zero at expiration.",
+   "misconception": "The whole premium is what the option is worth if exercised today.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "With the stock at 43, a 40 call trades at 5. Its time value is",
+       "correct": "2",
+       "wrong": [
+        {
+         "text": "3",
+         "why": "That is the intrinsic value: stock price minus strike."
+        },
+        {
+         "text": "5",
+         "why": "That is the whole premium."
+        },
+        {
+         "text": "0",
+         "why": "Time value is zero only at expiration."
+        }
+       ],
+       "explain": "Intrinsic value is 3. The other 2 of the premium is time value."
+      },
+      {
+       "stem": "With the stock at 43, a 40 call trades at 7. Its time value is",
+       "correct": "4",
+       "wrong": [
+        {
+         "text": "3",
+         "why": "That is the intrinsic value: stock price minus strike."
+        },
+        {
+         "text": "7",
+         "why": "That is the whole premium."
+        },
+        {
+         "text": "0",
+         "why": "Time value is zero only at expiration."
+        }
+       ],
+       "explain": "Intrinsic value is 3. The other 4 of the premium is time value."
+      },
+      {
+       "stem": "With the stock at 46, a 40 call trades at 8. Its time value is",
+       "correct": "2",
+       "wrong": [
+        {
+         "text": "6",
+         "why": "That is the intrinsic value: stock price minus strike."
+        },
+        {
+         "text": "8",
+         "why": "That is the whole premium."
+        },
+        {
+         "text": "0",
+         "why": "Time value is zero only at expiration."
+        }
+       ],
+       "explain": "Intrinsic value is 6. The other 2 of the premium is time value."
+      },
+      {
+       "stem": "With the stock at 46, a 40 call trades at 10. Its time value is",
+       "correct": "4",
+       "wrong": [
+        {
+         "text": "6",
+         "why": "That is the intrinsic value: stock price minus strike."
+        },
+        {
+         "text": "10",
+         "why": "That is the whole premium."
+        },
+        {
+         "text": "0",
+         "why": "Time value is zero only at expiration."
+        }
+       ],
+       "explain": "Intrinsic value is 6. The other 4 of the premium is time value."
+      },
+      {
+       "stem": "With the stock at 53, a 50 call trades at 5. Its time value is",
+       "correct": "2",
+       "wrong": [
+        {
+         "text": "3",
+         "why": "That is the intrinsic value: stock price minus strike."
+        },
+        {
+         "text": "5",
+         "why": "That is the whole premium."
+        },
+        {
+         "text": "0",
+         "why": "Time value is zero only at expiration."
+        }
+       ],
+       "explain": "Intrinsic value is 3. The other 2 of the premium is time value."
+      },
+      {
+       "stem": "With the stock at 53, a 50 call trades at 7. Its time value is",
+       "correct": "4",
+       "wrong": [
+        {
+         "text": "3",
+         "why": "That is the intrinsic value: stock price minus strike."
+        },
+        {
+         "text": "7",
+         "why": "That is the whole premium."
+        },
+        {
+         "text": "0",
+         "why": "Time value is zero only at expiration."
+        }
+       ],
+       "explain": "Intrinsic value is 3. The other 4 of the premium is time value."
+      },
+      {
+       "stem": "With the stock at 56, a 50 call trades at 8. Its time value is",
+       "correct": "2",
+       "wrong": [
+        {
+         "text": "6",
+         "why": "That is the intrinsic value: stock price minus strike."
+        },
+        {
+         "text": "8",
+         "why": "That is the whole premium."
+        },
+        {
+         "text": "0",
+         "why": "Time value is zero only at expiration."
+        }
+       ],
+       "explain": "Intrinsic value is 6. The other 2 of the premium is time value."
+      },
+      {
+       "stem": "With the stock at 56, a 50 call trades at 10. Its time value is",
+       "correct": "4",
+       "wrong": [
+        {
+         "text": "6",
+         "why": "That is the intrinsic value: stock price minus strike."
+        },
+        {
+         "text": "10",
+         "why": "That is the whole premium."
+        },
+        {
+         "text": "0",
+         "why": "Time value is zero only at expiration."
+        }
+       ],
+       "explain": "Intrinsic value is 6. The other 4 of the premium is time value."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "protective-put-and-covered-call",
+   "title": "A put insures stock; a covered call rents it out",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Buying a put on stock you own sets a floor under the sale price and keeps all the upside. Writing a call on stock you own adds income and gives up gains above the strike, with no protection below.",
+   "misconception": "A covered call protects against a fall in the stock.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A customer owns 100 shares and wants protection against a drop while keeping all the upside. The customer should",
+       "correct": "Buy a put",
+       "wrong": [
+        {
+         "text": "Write a call",
+         "why": "That caps the upside and protects only by the premium."
+        },
+        {
+         "text": "Buy a call",
+         "why": "A call profits from a rise; it does not protect stock already owned."
+        },
+        {
+         "text": "Write a put",
+         "why": "That adds downside exposure."
+        }
+       ],
+       "explain": "A protective put sets a floor and leaves gains uncapped."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "systematic-versus-unsystematic-risk",
+   "title": "Diversification cannot remove market risk",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Systematic risk, such as market, interest rate and inflation risk, hits everything at once. Unsystematic risk belongs to one company or sector, so owning many different securities reduces it.",
+   "misconception": "A well-diversified portfolio is safe from a market decline.",
+   "mechanic": "City weather. A rate storm or inflation heatwave hits every block; a fire hits one building.",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A portfolio of 100 different stocks across many industries is still exposed to",
+       "correct": "Market risk",
+       "wrong": [
+        {
+         "text": "Business risk",
+         "why": "Spreading across companies reduces it."
+        },
+        {
+         "text": "Credit risk",
+         "why": "Credit risk concerns debt issuers and is reduced by diversifying."
+        },
+        {
+         "text": "Liquidity risk",
+         "why": "It belongs to particular thinly traded securities."
+        }
+       ],
+       "explain": "Market risk is systematic."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "A retiree living on interest from long-term fixed-rate bonds is hurt most by a steady rise in consumer prices. This is",
+       "correct": "Purchasing power risk",
+       "wrong": [
+        {
+         "text": "Call risk",
+         "why": "Call risk is early redemption when rates fall."
+        },
+        {
+         "text": "Currency risk",
+         "why": "No foreign currency is involved."
+        },
+        {
+         "text": "Business risk",
+         "why": "The issuer is not the problem; inflation is."
+        }
+       ],
+       "explain": "Fixed payments buy less as prices rise."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bond-current-yield",
+   "title": "Current yield divides by price, not par",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "Current yield is a bond's annual interest divided by what it costs today. The coupon never changes, so the yield moves only because the price does.",
+   "misconception": "Current yield is the same as the coupon rate.",
+   "mechanic": "Seesaw pier in Bond Harbor. The coupon is bolted down; the price end moves.",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A 4% bond trades at $800. Its current yield is closest to",
+       "correct": "5.00%",
+       "wrong": [
+        {
+         "text": "4.00%",
+         "why": "That is the nominal yield, which divides by the $1,000 par value."
+        },
+        {
+         "text": "3.20%",
+         "why": "That multiplies by the price ratio instead of dividing by price."
+        },
+        {
+         "text": "20.00%",
+         "why": "That is the discount or premium as a percent of par, not a yield."
+        }
+       ],
+       "explain": "Annual interest is $40. Divide it by the $800 price."
+      },
+      {
+       "stem": "A 4% bond trades at $900. Its current yield is closest to",
+       "correct": "4.44%",
+       "wrong": [
+        {
+         "text": "4.00%",
+         "why": "That is the nominal yield, which divides by the $1,000 par value."
+        },
+        {
+         "text": "3.60%",
+         "why": "That multiplies by the price ratio instead of dividing by price."
+        },
+        {
+         "text": "10.00%",
+         "why": "That is the discount or premium as a percent of par, not a yield."
+        }
+       ],
+       "explain": "Annual interest is $40. Divide it by the $900 price."
+      },
+      {
+       "stem": "A 4% bond trades at $1,100. Its current yield is closest to",
+       "correct": "3.64%",
+       "wrong": [
+        {
+         "text": "4.00%",
+         "why": "That is the nominal yield, which divides by the $1,000 par value."
+        },
+        {
+         "text": "4.40%",
+         "why": "That multiplies by the price ratio instead of dividing by price."
+        },
+        {
+         "text": "10.00%",
+         "why": "That is the discount or premium as a percent of par, not a yield."
+        }
+       ],
+       "explain": "Annual interest is $40. Divide it by the $1,100 price."
+      },
+      {
+       "stem": "A 4% bond trades at $1,250. Its current yield is closest to",
+       "correct": "3.20%",
+       "wrong": [
+        {
+         "text": "4.00%",
+         "why": "That is the nominal yield, which divides by the $1,000 par value."
+        },
+        {
+         "text": "5.00%",
+         "why": "That multiplies by the price ratio instead of dividing by price."
+        },
+        {
+         "text": "25.00%",
+         "why": "That is the discount or premium as a percent of par, not a yield."
+        }
+       ],
+       "explain": "Annual interest is $40. Divide it by the $1,250 price."
+      },
+      {
+       "stem": "A 5% bond trades at $800. Its current yield is closest to",
+       "correct": "6.25%",
+       "wrong": [
+        {
+         "text": "5.00%",
+         "why": "That is the nominal yield, which divides by the $1,000 par value."
+        },
+        {
+         "text": "4.00%",
+         "why": "That multiplies by the price ratio instead of dividing by price."
+        },
+        {
+         "text": "20.00%",
+         "why": "That is the discount or premium as a percent of par, not a yield."
+        }
+       ],
+       "explain": "Annual interest is $50. Divide it by the $800 price."
+      },
+      {
+       "stem": "A 5% bond trades at $900. Its current yield is closest to",
+       "correct": "5.56%",
+       "wrong": [
+        {
+         "text": "5.00%",
+         "why": "That is the nominal yield, which divides by the $1,000 par value."
+        },
+        {
+         "text": "4.50%",
+         "why": "That multiplies by the price ratio instead of dividing by price."
+        },
+        {
+         "text": "10.00%",
+         "why": "That is the discount or premium as a percent of par, not a yield."
+        }
+       ],
+       "explain": "Annual interest is $50. Divide it by the $900 price."
+      },
+      {
+       "stem": "A 5% bond trades at $1,100. Its current yield is closest to",
+       "correct": "4.55%",
+       "wrong": [
+        {
+         "text": "5.00%",
+         "why": "That is the nominal yield, which divides by the $1,000 par value."
+        },
+        {
+         "text": "5.50%",
+         "why": "That multiplies by the price ratio instead of dividing by price."
+        },
+        {
+         "text": "10.00%",
+         "why": "That is the discount or premium as a percent of par, not a yield."
+        }
+       ],
+       "explain": "Annual interest is $50. Divide it by the $1,100 price."
+      },
+      {
+       "stem": "A 5% bond trades at $1,250. Its current yield is closest to",
+       "correct": "4.00%",
+       "wrong": [
+        {
+         "text": "5.00%",
+         "why": "That is the nominal yield, which divides by the $1,000 par value."
+        },
+        {
+         "text": "6.25%",
+         "why": "That multiplies by the price ratio instead of dividing by price."
+        },
+        {
+         "text": "25.00%",
+         "why": "That is the discount or premium as a percent of par, not a yield."
+        }
+       ],
+       "explain": "Annual interest is $50. Divide it by the $1,250 price."
+      },
+      {
+       "stem": "A 6% bond trades at $800. Its current yield is closest to",
+       "correct": "7.50%",
+       "wrong": [
+        {
+         "text": "6.00%",
+         "why": "That is the nominal yield, which divides by the $1,000 par value."
+        },
+        {
+         "text": "4.80%",
+         "why": "That multiplies by the price ratio instead of dividing by price."
+        },
+        {
+         "text": "20.00%",
+         "why": "That is the discount or premium as a percent of par, not a yield."
+        }
+       ],
+       "explain": "Annual interest is $60. Divide it by the $800 price."
+      },
+      {
+       "stem": "A 6% bond trades at $900. Its current yield is closest to",
+       "correct": "6.67%",
+       "wrong": [
+        {
+         "text": "6.00%",
+         "why": "That is the nominal yield, which divides by the $1,000 par value."
+        },
+        {
+         "text": "5.40%",
+         "why": "That multiplies by the price ratio instead of dividing by price."
+        },
+        {
+         "text": "10.00%",
+         "why": "That is the discount or premium as a percent of par, not a yield."
+        }
+       ],
+       "explain": "Annual interest is $60. Divide it by the $900 price."
+      },
+      {
+       "stem": "A 6% bond trades at $1,100. Its current yield is closest to",
+       "correct": "5.45%",
+       "wrong": [
+        {
+         "text": "6.00%",
+         "why": "That is the nominal yield, which divides by the $1,000 par value."
+        },
+        {
+         "text": "6.60%",
+         "why": "That multiplies by the price ratio instead of dividing by price."
+        },
+        {
+         "text": "10.00%",
+         "why": "That is the discount or premium as a percent of par, not a yield."
+        }
+       ],
+       "explain": "Annual interest is $60. Divide it by the $1,100 price."
+      },
+      {
+       "stem": "A 6% bond trades at $1,250. Its current yield is closest to",
+       "correct": "4.80%",
+       "wrong": [
+        {
+         "text": "6.00%",
+         "why": "That is the nominal yield, which divides by the $1,000 par value."
+        },
+        {
+         "text": "7.50%",
+         "why": "That multiplies by the price ratio instead of dividing by price."
+        },
+        {
+         "text": "25.00%",
+         "why": "That is the discount or premium as a percent of par, not a yield."
+        }
+       ],
+       "explain": "Annual interest is $60. Divide it by the $1,250 price."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "muni-taxable-equivalent-yield",
+   "title": "Compare a muni by dividing by what you keep",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "Municipal bond interest is generally free of federal income tax. To compare it with a taxable bond, divide the muni yield by one minus the investor's tax bracket.",
+   "misconception": "Multiply the muni yield by the tax bracket.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t26/s103",
+     "label": "Internal Revenue Code, section 103",
+     "expect": "state or local bond"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A municipal bond yields 3%. For an investor in a 24% tax bracket, the taxable equivalent yield is closest to",
+       "correct": "3.95%",
+       "wrong": [
+        {
+         "text": "2.28%",
+         "why": "That is the after-tax yield of a taxable bond paying 3%, the reverse calculation."
+        },
+        {
+         "text": "3.72%",
+         "why": "Adding the bracket understates the benefit. Divide by what you keep."
+        },
+        {
+         "text": "12.50%",
+         "why": "That divides by the tax rate, not by the share you keep."
+        }
+       ],
+       "explain": "Divide 3% by 0.76."
+      },
+      {
+       "stem": "A municipal bond yields 3%. For an investor in a 30% tax bracket, the taxable equivalent yield is closest to",
+       "correct": "4.29%",
+       "wrong": [
+        {
+         "text": "2.10%",
+         "why": "That is the after-tax yield of a taxable bond paying 3%, the reverse calculation."
+        },
+        {
+         "text": "3.90%",
+         "why": "Adding the bracket understates the benefit. Divide by what you keep."
+        },
+        {
+         "text": "10.00%",
+         "why": "That divides by the tax rate, not by the share you keep."
+        }
+       ],
+       "explain": "Divide 3% by 0.70."
+      },
+      {
+       "stem": "A municipal bond yields 3%. For an investor in a 35% tax bracket, the taxable equivalent yield is closest to",
+       "correct": "4.62%",
+       "wrong": [
+        {
+         "text": "1.95%",
+         "why": "That is the after-tax yield of a taxable bond paying 3%, the reverse calculation."
+        },
+        {
+         "text": "4.05%",
+         "why": "Adding the bracket understates the benefit. Divide by what you keep."
+        },
+        {
+         "text": "8.57%",
+         "why": "That divides by the tax rate, not by the share you keep."
+        }
+       ],
+       "explain": "Divide 3% by 0.65."
+      },
+      {
+       "stem": "A municipal bond yields 3.5%. For an investor in a 24% tax bracket, the taxable equivalent yield is closest to",
+       "correct": "4.61%",
+       "wrong": [
+        {
+         "text": "2.66%",
+         "why": "That is the after-tax yield of a taxable bond paying 3.5%, the reverse calculation."
+        },
+        {
+         "text": "4.34%",
+         "why": "Adding the bracket understates the benefit. Divide by what you keep."
+        },
+        {
+         "text": "14.58%",
+         "why": "That divides by the tax rate, not by the share you keep."
+        }
+       ],
+       "explain": "Divide 3.5% by 0.76."
+      },
+      {
+       "stem": "A municipal bond yields 3.5%. For an investor in a 30% tax bracket, the taxable equivalent yield is closest to",
+       "correct": "5.00%",
+       "wrong": [
+        {
+         "text": "2.45%",
+         "why": "That is the after-tax yield of a taxable bond paying 3.5%, the reverse calculation."
+        },
+        {
+         "text": "4.55%",
+         "why": "Adding the bracket understates the benefit. Divide by what you keep."
+        },
+        {
+         "text": "11.67%",
+         "why": "That divides by the tax rate, not by the share you keep."
+        }
+       ],
+       "explain": "Divide 3.5% by 0.70."
+      },
+      {
+       "stem": "A municipal bond yields 3.5%. For an investor in a 35% tax bracket, the taxable equivalent yield is closest to",
+       "correct": "5.38%",
+       "wrong": [
+        {
+         "text": "2.27%",
+         "why": "That is the after-tax yield of a taxable bond paying 3.5%, the reverse calculation."
+        },
+        {
+         "text": "4.73%",
+         "why": "Adding the bracket understates the benefit. Divide by what you keep."
+        },
+        {
+         "text": "10.00%",
+         "why": "That divides by the tax rate, not by the share you keep."
+        }
+       ],
+       "explain": "Divide 3.5% by 0.65."
+      },
+      {
+       "stem": "A municipal bond yields 4.2%. For an investor in a 24% tax bracket, the taxable equivalent yield is closest to",
+       "correct": "5.53%",
+       "wrong": [
+        {
+         "text": "3.19%",
+         "why": "That is the after-tax yield of a taxable bond paying 4.2%, the reverse calculation."
+        },
+        {
+         "text": "5.21%",
+         "why": "Adding the bracket understates the benefit. Divide by what you keep."
+        },
+        {
+         "text": "17.50%",
+         "why": "That divides by the tax rate, not by the share you keep."
+        }
+       ],
+       "explain": "Divide 4.2% by 0.76."
+      },
+      {
+       "stem": "A municipal bond yields 4.2%. For an investor in a 30% tax bracket, the taxable equivalent yield is closest to",
+       "correct": "6.00%",
+       "wrong": [
+        {
+         "text": "2.94%",
+         "why": "That is the after-tax yield of a taxable bond paying 4.2%, the reverse calculation."
+        },
+        {
+         "text": "5.46%",
+         "why": "Adding the bracket understates the benefit. Divide by what you keep."
+        },
+        {
+         "text": "14.00%",
+         "why": "That divides by the tax rate, not by the share you keep."
+        }
+       ],
+       "explain": "Divide 4.2% by 0.70."
+      },
+      {
+       "stem": "A municipal bond yields 4.2%. For an investor in a 35% tax bracket, the taxable equivalent yield is closest to",
+       "correct": "6.46%",
+       "wrong": [
+        {
+         "text": "2.73%",
+         "why": "That is the after-tax yield of a taxable bond paying 4.2%, the reverse calculation."
+        },
+        {
+         "text": "5.67%",
+         "why": "Adding the bracket understates the benefit. Divide by what you keep."
+        },
+        {
+         "text": "12.00%",
+         "why": "That divides by the tax rate, not by the share you keep."
+        }
+       ],
+       "explain": "Divide 4.2% by 0.65."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mutual-fund-forward-pricing",
+   "title": "Fund orders fill at the next price, not the last one",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "A mutual fund order is filled at the next net asset value calculated after the order arrives, normally at the market close. The fund must pay a redemption within seven days.",
+   "misconception": "A fund order placed during the day gets the price shown at that moment.",
+   "mechanic": "A blank price tag in Fund Row that fills in only when the closing bell rings.",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/cfr/t17/s270.22c-1",
+     "label": "Investment Company Act Rule 22c-1",
+     "expect": "net asset value"
+    },
+    {
+     "cite": "/us/usc/t15/s80a-22",
+     "label": "Investment Company Act of 1940, section 22",
+     "expect": "seven days"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A customer enters an order to redeem mutual fund shares at 2:00 p.m. Eastern. The customer receives",
+       "correct": "The NAV computed at that day's close",
+       "wrong": [
+        {
+         "text": "The previous day's NAV",
+         "why": "Backward pricing is not allowed."
+        },
+        {
+         "text": "The NAV at 2:00 p.m.",
+         "why": "Funds are priced once a day, not continuously."
+        },
+        {
+         "text": "The current bid on the exchange",
+         "why": "Open-end fund shares do not trade on an exchange."
+        }
+       ],
+       "explain": "Forward pricing uses the next NAV calculated after the order is received."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "investment-company-types",
+   "title": "Three kinds of investment company, two kinds of management company",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "The Investment Company Act names face-amount certificate companies, unit investment trusts and management companies. Management companies are open-end (mutual funds) or closed-end.",
+   "misconception": "Every fund is a mutual fund.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t15/s80a-4",
+     "label": "Investment Company Act of 1940, section 4",
+     "expect": "face-amount certificate"
+    },
+    {
+     "cite": "/us/usc/t15/s80a-5",
+     "label": "Investment Company Act of 1940, section 5",
+     "expect": "open-end"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which investment has a fixed number of shares and trades on an exchange at a premium or discount to NAV?",
+       "correct": "Closed-end fund",
+       "wrong": [
+        {
+         "text": "Open-end fund",
+         "why": "Open-end funds issue and redeem shares continuously at NAV."
+        },
+        {
+         "text": "Unit investment trust",
+         "why": "Units are redeemable with the trust."
+        },
+        {
+         "text": "Face-amount certificate",
+         "why": "This pays a fixed sum at a set date and does not trade at NAV."
+        }
+       ],
+       "explain": "Fixed capitalization and exchange trading define a closed-end fund."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "option-breakeven-call",
+   "title": "A call breaks even at strike plus premium",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "A call buyer profits only after the stock rises past the strike by more than the premium paid. The buyer and the writer share the same breakeven.",
+   "misconception": "A call is profitable as soon as the stock passes the strike.",
+   "mechanic": "A painted line on the Options Range. Shots score only past strike plus premium.",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/cfr/t17/s240.9b-1",
+     "label": "SEC Rule 9b-1, options disclosure document",
+     "expect": "options disclosure document"
+    },
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 2"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "An investor buys 1 XYZ 40 call at 2. The breakeven price is",
+       "correct": "42",
+       "wrong": [
+        {
+         "text": "38",
+         "why": "Strike minus premium is the breakeven for a put."
+        },
+        {
+         "text": "40",
+         "why": "At the strike the option has no intrinsic value and the premium is still lost."
+        },
+        {
+         "text": "44",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 40 plus premium of 2."
+      },
+      {
+       "stem": "An investor buys 1 XYZ 40 call at 3. The breakeven price is",
+       "correct": "43",
+       "wrong": [
+        {
+         "text": "37",
+         "why": "Strike minus premium is the breakeven for a put."
+        },
+        {
+         "text": "40",
+         "why": "At the strike the option has no intrinsic value and the premium is still lost."
+        },
+        {
+         "text": "46",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 40 plus premium of 3."
+      },
+      {
+       "stem": "An investor buys 1 XYZ 40 call at 5. The breakeven price is",
+       "correct": "45",
+       "wrong": [
+        {
+         "text": "35",
+         "why": "Strike minus premium is the breakeven for a put."
+        },
+        {
+         "text": "40",
+         "why": "At the strike the option has no intrinsic value and the premium is still lost."
+        },
+        {
+         "text": "50",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 40 plus premium of 5."
+      },
+      {
+       "stem": "An investor buys 1 XYZ 50 call at 2. The breakeven price is",
+       "correct": "52",
+       "wrong": [
+        {
+         "text": "48",
+         "why": "Strike minus premium is the breakeven for a put."
+        },
+        {
+         "text": "50",
+         "why": "At the strike the option has no intrinsic value and the premium is still lost."
+        },
+        {
+         "text": "54",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 50 plus premium of 2."
+      },
+      {
+       "stem": "An investor buys 1 XYZ 50 call at 3. The breakeven price is",
+       "correct": "53",
+       "wrong": [
+        {
+         "text": "47",
+         "why": "Strike minus premium is the breakeven for a put."
+        },
+        {
+         "text": "50",
+         "why": "At the strike the option has no intrinsic value and the premium is still lost."
+        },
+        {
+         "text": "56",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 50 plus premium of 3."
+      },
+      {
+       "stem": "An investor buys 1 XYZ 50 call at 5. The breakeven price is",
+       "correct": "55",
+       "wrong": [
+        {
+         "text": "45",
+         "why": "Strike minus premium is the breakeven for a put."
+        },
+        {
+         "text": "50",
+         "why": "At the strike the option has no intrinsic value and the premium is still lost."
+        },
+        {
+         "text": "60",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 50 plus premium of 5."
+      },
+      {
+       "stem": "An investor buys 1 XYZ 60 call at 2. The breakeven price is",
+       "correct": "62",
+       "wrong": [
+        {
+         "text": "58",
+         "why": "Strike minus premium is the breakeven for a put."
+        },
+        {
+         "text": "60",
+         "why": "At the strike the option has no intrinsic value and the premium is still lost."
+        },
+        {
+         "text": "64",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 60 plus premium of 2."
+      },
+      {
+       "stem": "An investor buys 1 XYZ 60 call at 3. The breakeven price is",
+       "correct": "63",
+       "wrong": [
+        {
+         "text": "57",
+         "why": "Strike minus premium is the breakeven for a put."
+        },
+        {
+         "text": "60",
+         "why": "At the strike the option has no intrinsic value and the premium is still lost."
+        },
+        {
+         "text": "66",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 60 plus premium of 3."
+      },
+      {
+       "stem": "An investor buys 1 XYZ 60 call at 5. The breakeven price is",
+       "correct": "65",
+       "wrong": [
+        {
+         "text": "55",
+         "why": "Strike minus premium is the breakeven for a put."
+        },
+        {
+         "text": "60",
+         "why": "At the strike the option has no intrinsic value and the premium is still lost."
+        },
+        {
+         "text": "70",
+         "why": "The premium is counted once, not twice."
+        }
+       ],
+       "explain": "Strike of 60 plus premium of 5."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "roth-versus-traditional-ira",
+   "title": "Traditional IRA taxes the way out; Roth taxes the way in",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "Traditional IRA contributions may be deductible and withdrawals are taxed. Roth contributions are after-tax and qualified withdrawals are tax-free. Early withdrawals generally carry a 10% penalty.",
+   "misconception": "Roth contributions are deductible.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t26/s408",
+     "label": "Internal Revenue Code, section 408",
+     "expect": "individual retirement account"
+    },
+    {
+     "cite": "/us/usc/t26/s408A",
+     "label": "Internal Revenue Code, section 408A",
+     "expect": "roth"
+    },
+    {
+     "cite": "/us/usc/t26/s72",
+     "label": "Internal Revenue Code, section 72",
+     "expect": "annuit"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which statement about a Roth IRA is true?",
+       "correct": "Qualified withdrawals are tax-free",
+       "wrong": [
+        {
+         "text": "Contributions are tax-deductible",
+         "why": "That describes a traditional IRA."
+        },
+        {
+         "text": "The owner must begin distributions at 73",
+         "why": "The original owner of a Roth has no required distributions."
+        },
+        {
+         "text": "Anyone may contribute regardless of income",
+         "why": "Roth contributions phase out at higher incomes."
+        }
+       ],
+       "explain": "Roth money is taxed before it goes in, so qualified withdrawals come out untaxed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wash-sale",
+   "title": "Sell at a loss and rebuy within 30 days, and the loss is disallowed",
+   "exam_section": 2,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "If you sell a security at a loss and buy the same or a substantially identical one within 30 days before or after, the tax loss is disallowed for now and added to the cost of the new shares.",
+   "misconception": "The window is only the 30 days after the sale.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t26/s1091",
+     "label": "Internal Revenue Code, section 1091",
+     "expect": "wash sale"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "An investor sells stock at a loss on June 10 and buys the same stock on June 25. The loss is",
+       "correct": "Disallowed under the wash sale rule",
+       "wrong": [
+        {
+         "text": "Deductible in full this year",
+         "why": "The repurchase fell inside the 30-day window."
+        },
+        {
+         "text": "Deductible only as a long-term loss",
+         "why": "Holding period does not rescue a wash sale."
+        },
+        {
+         "text": "Lost permanently",
+         "why": "It is deferred: the disallowed loss is added to the new shares' cost basis."
+        }
+       ],
+       "explain": "A repurchase within 30 days before or after the sale triggers the rule."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "market-manipulation-patterns",
+   "title": "Name the manipulation by what the order was meant to do",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Manipulation creates a false picture of price or volume. Spoofing uses orders that are never meant to fill, front-running trades ahead of a customer's order, and marking the close pushes the final price of the day.",
+   "misconception": "An order that is cancelled before it trades cannot be a violation.",
+   "mechanic": "Holographic order book in the Compliance Precinct. The player tags each pattern by name.",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t15/s78i",
+     "label": "Securities Exchange Act of 1934, section 9",
+     "expect": "manipulation"
+    },
+    {
+     "cite": "/us/cfr/t17/s240.10b-5",
+     "label": "SEC Rule 10b-5",
+     "expect": "manipulative"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A trader enters large buy orders with no intent to execute them, then cancels after the price rises. This is",
+       "correct": "Spoofing",
+       "wrong": [
+        {
+         "text": "Front-running",
+         "why": "Front-running trades ahead of a customer's order."
+        },
+        {
+         "text": "Churning",
+         "why": "Churning is excessive trading in a customer's account."
+        },
+        {
+         "text": "Backing away",
+         "why": "Backing away is a market maker refusing its own quote."
+        }
+       ],
+       "explain": "Orders never meant to fill, placed to move the price, are spoofing."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "A representative receives a large customer buy order and first buys the same stock personally. This is",
+       "correct": "Front-running",
+       "wrong": [
+        {
+         "text": "Marking the close",
+         "why": "That is trading at the end of the day to set the closing price."
+        },
+        {
+         "text": "A wash trade",
+         "why": "A wash trade has no real change of ownership."
+        },
+        {
+         "text": "Freeriding",
+         "why": "Freeriding is buying and selling without paying."
+        }
+       ],
+       "explain": "The representative profits from the price move the customer's order will cause."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "A trader buys heavily in the last minute of trading to push up a stock's closing price. This is",
+       "correct": "Marking the close",
+       "wrong": [
+        {
+         "text": "Front-running",
+         "why": "No customer order is being traded ahead of."
+        },
+        {
+         "text": "Churning",
+         "why": "Churning is about a customer's account and commissions."
+        },
+        {
+         "text": "Selling away",
+         "why": "Selling away is doing securities business outside the firm."
+        }
+       ],
+       "explain": "The aim is the closing price, not the shares."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "churning",
+   "title": "Excessive trading for commissions is churning",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Churning is trading a customer's account more than the customer's goals justify, in order to earn commissions. It is judged by how often and how much is traded against what the customer wanted.",
+   "misconception": "Trading is fine as long as each individual trade is suitable.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2111",
+     "label": "FINRA Rule 2111 (text not copied)"
+    },
+    {
+     "cite": "/us/cfr/t17/s240.15l-1",
+     "label": "Regulation Best Interest",
+     "expect": "best interest"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Excessive trading in a customer's account, mainly to generate commissions, is",
+       "correct": "Churning",
+       "wrong": [
+        {
+         "text": "Selling away",
+         "why": "That is selling securities outside the firm."
+        },
+        {
+         "text": "Interpositioning",
+         "why": "That is inserting an unnecessary third party into a trade."
+        },
+        {
+         "text": "Painting the tape",
+         "why": "That is coordinated trading to fake activity."
+        }
+       ],
+       "explain": "A series of trades can be excessive even when each one looks reasonable."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outside-activities-and-selling-away",
+   "title": "Tell the firm first, in writing",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "A representative must give the firm written notice before taking any outside paid work. Selling a security outside the firm also needs written notice, and if the representative is paid, the firm's written approval.",
+   "misconception": "Outside work that has nothing to do with securities need not be reported.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3270",
+     "label": "FINRA Rule 3270 (text not copied)"
+    },
+    {
+     "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3280",
+     "label": "FINRA Rule 3280 (text not copied)"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A representative wants a paid weekend job keeping the books for a restaurant. The representative must",
+       "correct": "Give the firm prior written notice",
+       "wrong": [
+        {
+         "text": "Do nothing, since no securities are involved",
+         "why": "The notice rule covers any outside business activity."
+        },
+        {
+         "text": "Get FINRA's approval",
+         "why": "Notice goes to the firm, not FINRA."
+        },
+        {
+         "text": "Register the restaurant as a customer",
+         "why": "No such requirement exists."
+        }
+       ],
+       "explain": "Outside business activities need prior written notice to the firm."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "A representative will be paid a commission to sell interests in a private partnership the firm does not offer. The representative must",
+       "correct": "Give written notice and receive the firm's written approval",
+       "wrong": [
+        {
+         "text": "Give the firm written notice only",
+         "why": "Notice alone is enough only when no pay is involved."
+        },
+        {
+         "text": "Tell the firm after the first sale",
+         "why": "Notice must come first."
+        },
+        {
+         "text": "Do nothing, since the firm does not sell the product",
+         "why": "That is exactly the case the rule covers."
+        }
+       ],
+       "explain": "A paid private securities transaction needs approval, and the firm must supervise it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "communications-by-audience",
+   "title": "Count the audience to classify a communication",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "A message sent to more than 25 retail investors within 30 days is a retail communication and needs a principal's approval before use. Sent to 25 or fewer, it is correspondence and can be reviewed afterward.",
+   "misconception": "Any email to customers counts as correspondence.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210",
+     "label": "FINRA Rule 2210 (text not copied)"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A representative sends the same email about a mutual fund to 30 retail customers in one week. This is",
+       "correct": "A retail communication",
+       "wrong": [
+        {
+         "text": "Correspondence",
+         "why": "Correspondence is 25 or fewer retail investors within 30 days."
+        },
+        {
+         "text": "An institutional communication",
+         "why": "The recipients are retail customers."
+        },
+        {
+         "text": "A research report",
+         "why": "A research report analyzes a security in depth; this is a sales email."
+        }
+       ],
+       "explain": "More than 25 retail investors within 30 days."
+      },
+      {
+       "stem": "A representative sends the same email about a mutual fund to 40 retail customers in one week. This is",
+       "correct": "A retail communication",
+       "wrong": [
+        {
+         "text": "Correspondence",
+         "why": "Correspondence is 25 or fewer retail investors within 30 days."
+        },
+        {
+         "text": "An institutional communication",
+         "why": "The recipients are retail customers."
+        },
+        {
+         "text": "A research report",
+         "why": "A research report analyzes a security in depth; this is a sales email."
+        }
+       ],
+       "explain": "More than 25 retail investors within 30 days."
+      },
+      {
+       "stem": "A representative sends the same email about a mutual fund to 100 retail customers in one week. This is",
+       "correct": "A retail communication",
+       "wrong": [
+        {
+         "text": "Correspondence",
+         "why": "Correspondence is 25 or fewer retail investors within 30 days."
+        },
+        {
+         "text": "An institutional communication",
+         "why": "The recipients are retail customers."
+        },
+        {
+         "text": "A research report",
+         "why": "A research report analyzes a security in depth; this is a sales email."
+        }
+       ],
+       "explain": "More than 25 retail investors within 30 days."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "A representative mails the same letter to 5 retail customers during one month. This is",
+       "correct": "Correspondence",
+       "wrong": [
+        {
+         "text": "A retail communication",
+         "why": "That starts at more than 25 retail investors."
+        },
+        {
+         "text": "An institutional communication",
+         "why": "The recipients are retail customers."
+        },
+        {
+         "text": "Advertising that must be filed with FINRA",
+         "why": "Correspondence is not filed."
+        }
+       ],
+       "explain": "25 or fewer retail investors within 30 days."
+      },
+      {
+       "stem": "A representative mails the same letter to 10 retail customers during one month. This is",
+       "correct": "Correspondence",
+       "wrong": [
+        {
+         "text": "A retail communication",
+         "why": "That starts at more than 25 retail investors."
+        },
+        {
+         "text": "An institutional communication",
+         "why": "The recipients are retail customers."
+        },
+        {
+         "text": "Advertising that must be filed with FINRA",
+         "why": "Correspondence is not filed."
+        }
+       ],
+       "explain": "25 or fewer retail investors within 30 days."
+      },
+      {
+       "stem": "A representative mails the same letter to 25 retail customers during one month. This is",
+       "correct": "Correspondence",
+       "wrong": [
+        {
+         "text": "A retail communication",
+         "why": "That starts at more than 25 retail investors."
+        },
+        {
+         "text": "An institutional communication",
+         "why": "The recipients are retail customers."
+        },
+        {
+         "text": "Advertising that must be filed with FINRA",
+         "why": "Correspondence is not filed."
+        }
+       ],
+       "explain": "25 or fewer retail investors within 30 days."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "customer-identification",
+   "title": "Verify who the customer is before opening the account",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Under the USA PATRIOT Act a firm must collect and verify each new customer's name, date of birth, address and identification number, and check the customer against the government's sanctions list.",
+   "misconception": "Identity checks are a firm's choice, not a legal requirement.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/cfr/t31/s1023.220",
+     "label": "Customer identification programs for broker-dealers",
+     "expect": "identification"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which item is NOT required by a broker-dealer's customer identification program?",
+       "correct": "Annual income",
+       "wrong": [
+        {
+         "text": "Date of birth",
+         "why": "It is one of the four required items for an individual."
+        },
+        {
+         "text": "Address",
+         "why": "It is one of the four required items."
+        },
+        {
+         "text": "Identification number",
+         "why": "A taxpayer or similar number is required."
+        }
+       ],
+       "explain": "The four items are name, date of birth, address and identification number."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "senior-investor-holds",
+   "title": "A firm may pause a payout it suspects is exploitation",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "If a firm reasonably believes a customer aged 65 or older, or an adult with an impairment, is being financially exploited, it may place a temporary hold of up to 15 business days and contact the trusted contact.",
+   "misconception": "A firm must always follow a customer's withdrawal instruction at once.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2165",
+     "label": "FINRA Rule 2165 (text not copied)"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A firm suspects a 78-year-old customer is being pressured into wiring money to a stranger. The firm may",
+       "correct": "Place a temporary hold on the disbursement",
+       "wrong": [
+        {
+         "text": "Close the account immediately",
+         "why": "Closing the account does not protect the customer."
+        },
+        {
+         "text": "Do nothing unless the customer complains",
+         "why": "The rule lets the firm act on reasonable belief."
+        },
+        {
+         "text": "Move the money to a firm account",
+         "why": "The firm may hold the payout, not take the assets."
+        }
+       ],
+       "explain": "The initial hold lasts up to 15 business days and can be extended."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "options-account-approval",
+   "title": "Disclosure first, signed agreement within 15 days",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Before an options account is approved the customer must receive the options disclosure document. The signed options agreement must come back within 15 days of approval, or only closing trades are allowed.",
+   "misconception": "The 15 days run from the first trade.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360",
+     "label": "FINRA Rule 2360 (text not copied)"
+    },
+    {
+     "cite": "/us/cfr/t17/s240.9b-1",
+     "label": "SEC Rule 9b-1, options disclosure document",
+     "expect": "options disclosure document"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A new options customer must return the signed options agreement within",
+       "correct": "15 days of account approval",
+       "wrong": [
+        {
+         "text": "5 days of the first trade",
+         "why": "The clock runs from approval and is 15 days."
+        },
+        {
+         "text": "30 days of account approval",
+         "why": "The limit is 15 days."
+        },
+        {
+         "text": "15 days of the first trade",
+         "why": "The clock starts at approval, not the first trade."
+        }
+       ],
+       "explain": "After 15 days without the agreement, only closing trades are allowed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bid-and-ask",
+   "title": "Customers buy at the ask and sell at the bid",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "The bid is the highest price a dealer will pay and the ask is the lowest price a dealer will accept. A customer always trades on the worse side, and the dealer keeps the difference, called the spread.",
+   "misconception": "A customer buys at the bid.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 3"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A stock is quoted 20.00 bid, 20.10 ask. A customer's market order to buy fills at",
+       "correct": "20.10",
+       "wrong": [
+        {
+         "text": "20.00",
+         "why": "The bid is where a customer sells."
+        },
+        {
+         "text": "20.050",
+         "why": "Customers do not trade at the midpoint."
+        },
+        {
+         "text": "20.20",
+         "why": "Nothing in the quote is above the ask."
+        }
+       ],
+       "explain": "Customers buy at the ask."
+      },
+      {
+       "stem": "A stock is quoted 20.00 bid, 20.25 ask. A customer's market order to buy fills at",
+       "correct": "20.25",
+       "wrong": [
+        {
+         "text": "20.00",
+         "why": "The bid is where a customer sells."
+        },
+        {
+         "text": "20.125",
+         "why": "Customers do not trade at the midpoint."
+        },
+        {
+         "text": "20.50",
+         "why": "Nothing in the quote is above the ask."
+        }
+       ],
+       "explain": "Customers buy at the ask."
+      },
+      {
+       "stem": "A stock is quoted 35.50 bid, 35.60 ask. A customer's market order to buy fills at",
+       "correct": "35.60",
+       "wrong": [
+        {
+         "text": "35.50",
+         "why": "The bid is where a customer sells."
+        },
+        {
+         "text": "35.550",
+         "why": "Customers do not trade at the midpoint."
+        },
+        {
+         "text": "35.70",
+         "why": "Nothing in the quote is above the ask."
+        }
+       ],
+       "explain": "Customers buy at the ask."
+      },
+      {
+       "stem": "A stock is quoted 35.50 bid, 35.75 ask. A customer's market order to buy fills at",
+       "correct": "35.75",
+       "wrong": [
+        {
+         "text": "35.50",
+         "why": "The bid is where a customer sells."
+        },
+        {
+         "text": "35.625",
+         "why": "Customers do not trade at the midpoint."
+        },
+        {
+         "text": "36.00",
+         "why": "Nothing in the quote is above the ask."
+        }
+       ],
+       "explain": "Customers buy at the ask."
+      },
+      {
+       "stem": "A stock is quoted 48.00 bid, 48.10 ask. A customer's market order to buy fills at",
+       "correct": "48.10",
+       "wrong": [
+        {
+         "text": "48.00",
+         "why": "The bid is where a customer sells."
+        },
+        {
+         "text": "48.050",
+         "why": "Customers do not trade at the midpoint."
+        },
+        {
+         "text": "48.20",
+         "why": "Nothing in the quote is above the ask."
+        }
+       ],
+       "explain": "Customers buy at the ask."
+      },
+      {
+       "stem": "A stock is quoted 48.00 bid, 48.25 ask. A customer's market order to buy fills at",
+       "correct": "48.25",
+       "wrong": [
+        {
+         "text": "48.00",
+         "why": "The bid is where a customer sells."
+        },
+        {
+         "text": "48.125",
+         "why": "Customers do not trade at the midpoint."
+        },
+        {
+         "text": "48.50",
+         "why": "Nothing in the quote is above the ask."
+        }
+       ],
+       "explain": "Customers buy at the ask."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "order-qualifiers",
+   "title": "Fill-or-kill, immediate-or-cancel, all-or-none",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Fill-or-kill must be filled completely at once or cancelled. Immediate-or-cancel fills what it can at once and cancels the rest. All-or-none must be filled completely but can wait.",
+   "misconception": "All-or-none and fill-or-kill mean the same thing.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 3"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which order must be filled in full immediately or be cancelled?",
+       "correct": "Fill-or-kill",
+       "wrong": [
+        {
+         "text": "All-or-none",
+         "why": "It must fill completely but need not be immediate."
+        },
+        {
+         "text": "Immediate-or-cancel",
+         "why": "It accepts a partial fill."
+        },
+        {
+         "text": "Good-til-cancelled",
+         "why": "It stays open until filled or cancelled."
+        }
+       ],
+       "explain": "Fill-or-kill is both complete and immediate."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regulation-t-payment-and-freeriding",
+   "title": "Pay within two business days of settlement, or the account is frozen",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Regulation T gives a customer two business days after settlement to pay for a purchase. Buying and selling without ever paying is freeriding, and the account is frozen for 90 days.",
+   "misconception": "Payment is due on the settlement date itself.",
+   "mechanic": "",
+   "changed": "With one-day settlement, the payment deadline is trade date plus 3 business days. Older materials say plus 4.",
+   "sources": [
+    {
+     "cite": "/us/cfr/t12/s220.8",
+     "label": "Regulation T, cash account",
+     "expect": "cash account"
+    },
+    {
+     "cite": "/us/cfr/t12/s220.2",
+     "label": "Regulation T, definitions",
+     "expect": "payment period"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A customer buys stock on Monday. With no holidays, Regulation T payment is due no later than",
+       "correct": "Thursday",
+       "wrong": [
+        {
+         "text": "Tuesday",
+         "why": "Tuesday is settlement."
+        },
+        {
+         "text": "Wednesday",
+         "why": "One day short: the deadline is two business days after settlement."
+        },
+        {
+         "text": "Friday",
+         "why": "That was the deadline under two-day settlement."
+        }
+       ],
+       "explain": "Settlement is Tuesday, and payment is due two business days later."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "A customer buys stock and sells it without ever paying for the purchase. The account is frozen for",
+       "correct": "90 days",
+       "wrong": [
+        {
+         "text": "30 days",
+         "why": "Thirty days is a filing deadline, not the freeze."
+        },
+        {
+         "text": "60 days",
+         "why": "Sixty days is the IRA rollover window."
+        },
+        {
+         "text": "1 year",
+         "why": "The freeze is 90 days."
+        }
+       ],
+       "explain": "During the freeze the customer must pay in full before any purchase."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "joint-account-types",
+   "title": "Survivorship passes to the survivor; tenants in common pass to the estate",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "In joint tenancy with right of survivorship, a dead owner's share goes to the surviving owner. In tenancy in common, it goes to the dead owner's estate, and the shares can be unequal.",
+   "misconception": "All joint accounts pass to the surviving owner.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 3"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Two friends hold an account as tenants in common. One dies. That owner's share passes to",
+       "correct": "The deceased owner's estate",
+       "wrong": [
+        {
+         "text": "The surviving friend",
+         "why": "That happens only with right of survivorship."
+        },
+        {
+         "text": "The broker-dealer until claimed",
+         "why": "The firm holds no ownership interest."
+        },
+        {
+         "text": "The state",
+         "why": "Property goes to the state only when there are no heirs."
+        }
+       ],
+       "explain": "Tenants in common have no right of survivorship."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "Two sisters hold an account as joint tenants with right of survivorship. One dies. Her interest passes to",
+       "correct": "Her sister",
+       "wrong": [
+        {
+         "text": "Her estate",
+         "why": "That is the result for tenants in common."
+        },
+        {
+         "text": "Her spouse",
+         "why": "Survivorship overrides the will and family claims on this account."
+        },
+        {
+         "text": "The probate court",
+         "why": "Survivorship property passes outside probate."
+        }
+       ],
+       "explain": "Right of survivorship sends the whole account to the surviving tenant."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custodial-accounts",
+   "title": "One custodian, one minor, and gifts cannot be taken back",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "An UTMA account holds assets for one minor, managed by one custodian, under the minor's tax number. A gift to it is permanent, and it cannot be a margin account.",
+   "misconception": "A parent can take money back out of a child's custodial account.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 3"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which statement about an UTMA account is true?",
+       "correct": "A gift to the account cannot be taken back",
+       "wrong": [
+        {
+         "text": "It may have two custodians",
+         "why": "Only one custodian is allowed per account."
+        },
+        {
+         "text": "It is registered under the custodian's Social Security number",
+         "why": "It uses the minor's number."
+        },
+        {
+         "text": "It may be a margin account",
+         "why": "Custodial accounts cannot use margin."
+        }
+       ],
+       "explain": "Gifts to a minor are irrevocable."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "discretionary-authority",
+   "title": "Choosing the security needs written authority; time and price do not",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "A representative needs the customer's written authorization, accepted by the firm, to decide which security to trade, how much, or whether to buy or sell. Deciding only the time or price of an order is not discretion.",
+   "misconception": "Any judgment a representative uses on an order counts as discretion.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3260",
+     "label": "FINRA Rule 3260 (text not copied)"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A representative needs written discretionary authority to choose",
+       "correct": "Which security to buy or sell",
+       "wrong": [
+        {
+         "text": "The time of execution",
+         "why": "Time alone is not discretion."
+        },
+        {
+         "text": "The price of execution",
+         "why": "Price alone is not discretion."
+        },
+        {
+         "text": "None of these",
+         "why": "Choosing the security does require written authority."
+        }
+       ],
+       "explain": "Asset, action and amount need authority; time and price do not."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "margin-account-documents",
+   "title": "The loan consent is the one margin form a customer may skip",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "A margin customer signs a credit agreement and a hypothecation agreement that pledges the securities. The loan consent, which lets the firm lend the shares to short sellers, is optional.",
+   "misconception": "All margin paperwork is mandatory.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 3"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which margin account document is optional for the customer?",
+       "correct": "Loan consent agreement",
+       "wrong": [
+        {
+         "text": "Credit agreement",
+         "why": "It sets the terms of the loan and is required."
+        },
+        {
+         "text": "Hypothecation agreement",
+         "why": "It pledges the securities as collateral and is required."
+        },
+        {
+         "text": "Margin risk disclosure",
+         "why": "The firm must provide it."
+        }
+       ],
+       "explain": "Signing the loan consent is the customer's choice."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "short-sale-locate",
+   "title": "A short sale needs borrowed shares and a margin account",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "A short seller sells borrowed shares hoping to buy them back cheaper. The firm must first have reasonable grounds to believe the shares can be borrowed, and the loss has no limit because the price can keep rising.",
+   "misconception": "Short selling has the same limited risk as buying.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/cfr/t17/s242.203",
+     "label": "Regulation SHO, Rule 203",
+     "expect": "borrow"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Before executing a short sale, a broker-dealer must",
+       "correct": "Have reasonable grounds to believe the shares can be borrowed",
+       "wrong": [
+        {
+         "text": "Receive the shares from the customer",
+         "why": "A short seller does not own the shares."
+        },
+        {
+         "text": "Get FINRA's approval of the trade",
+         "why": "Regulators do not approve individual trades."
+        },
+        {
+         "text": "Wait for the price to rise",
+         "why": "No such rule applies."
+        }
+       ],
+       "explain": "This is the locate requirement of Regulation SHO."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "The maximum loss on a short sale of stock is",
+       "correct": "Unlimited",
+       "wrong": [
+        {
+         "text": "The sale proceeds",
+         "why": "The proceeds are the maximum gain, if the stock goes to zero."
+        },
+        {
+         "text": "The margin deposited",
+         "why": "Losses can exceed the deposit."
+        },
+        {
+         "text": "50% of the sale price",
+         "why": "50% is the Regulation T requirement, not a cap on loss."
+        }
+       ],
+       "explain": "A stock's price can rise without limit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "settlement-t-plus-1",
+   "title": "Most trades settle one business day after the trade",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "A regular-way trade in stocks, bonds, municipal securities or ETFs settles on the next business day. Settlement is when the buyer must pay and the seller must deliver.",
+   "misconception": "Stocks still settle in two days.",
+   "mechanic": "Courier job on a visible clock in The Floor.",
+   "changed": "Settlement moved from two business days to one on May 28, 2024. Older materials say T+2.",
+   "sources": [
+    {
+     "cite": "/us/cfr/t17/s240.15c6-1",
+     "label": "SEC Rule 15c6-1, settlement cycle",
+     "expect": "settlement cycle"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A customer buys listed stock on Monday in a regular-way trade. With no holidays, the trade settles on",
+       "correct": "Tuesday",
+       "wrong": [
+        {
+         "text": "Monday",
+         "why": "Same-day is cash settlement, which must be arranged specially."
+        },
+        {
+         "text": "Wednesday",
+         "why": "That was the rule before May 28, 2024."
+        },
+        {
+         "text": "Thursday",
+         "why": "That is the Regulation T payment deadline, not settlement."
+        }
+       ],
+       "explain": "Trade date plus one business day."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regulation-t-initial-margin",
+   "title": "Regulation T asks for half up front",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "Under the Federal Reserve's Regulation T, a customer buying stock on margin must deposit 50% of the purchase. FINRA and the exchanges, not the Fed, set the lower maintenance level that applies afterward.",
+   "misconception": "FINRA or the SEC sets the initial margin percentage.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/cfr/t12/s220.12",
+     "label": "Regulation T, supplement: margin requirements",
+     "expect": "margin"
+    },
+    {
+     "cite": "/us/usc/t15/s78g",
+     "label": "Securities Exchange Act of 1934, section 7",
+     "expect": "margin"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A customer opens a margin account and buys $12,000 of listed stock. The Regulation T deposit is",
+       "correct": "$6,000",
+       "wrong": [
+        {
+         "text": "$3,000",
+         "why": "25% is FINRA's minimum maintenance level, not the initial requirement."
+        },
+        {
+         "text": "$12,000",
+         "why": "Paying in full describes a cash account."
+        },
+        {
+         "text": "$2,000",
+         "why": "That is the minimum equity needed to borrow at all, not the deposit on this purchase."
+        }
+       ],
+       "explain": "50% of $12,000."
+      },
+      {
+       "stem": "A customer opens a margin account and buys $20,000 of listed stock. The Regulation T deposit is",
+       "correct": "$10,000",
+       "wrong": [
+        {
+         "text": "$5,000",
+         "why": "25% is FINRA's minimum maintenance level, not the initial requirement."
+        },
+        {
+         "text": "$20,000",
+         "why": "Paying in full describes a cash account."
+        },
+        {
+         "text": "$2,000",
+         "why": "That is the minimum equity needed to borrow at all, not the deposit on this purchase."
+        }
+       ],
+       "explain": "50% of $20,000."
+      },
+      {
+       "stem": "A customer opens a margin account and buys $30,000 of listed stock. The Regulation T deposit is",
+       "correct": "$15,000",
+       "wrong": [
+        {
+         "text": "$7,500",
+         "why": "25% is FINRA's minimum maintenance level, not the initial requirement."
+        },
+        {
+         "text": "$30,000",
+         "why": "Paying in full describes a cash account."
+        },
+        {
+         "text": "$2,000",
+         "why": "That is the minimum equity needed to borrow at all, not the deposit on this purchase."
+        }
+       ],
+       "explain": "50% of $30,000."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "limit-versus-stop",
+   "title": "A limit guards price; a stop is only a trigger",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "A limit order fills only at the stated price or better, so it may never fill. A stop order becomes a market order once the stop price trades, so it will fill but the price is not guaranteed.",
+   "misconception": "A stop order guarantees the stop price.",
+   "mechanic": "Gates above and below the price elevator on The Floor.",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 3"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A customer bought stock at 50 and it now trades at 60. To protect the gain, the customer should enter a",
+       "correct": "Sell stop at 58",
+       "wrong": [
+        {
+         "text": "Sell limit at 58",
+         "why": "A sell limit below the market would fill immediately at about 60."
+        },
+        {
+         "text": "Buy stop at 62",
+         "why": "Buy stops protect short positions."
+        },
+        {
+         "text": "Buy limit at 58",
+         "why": "That would buy more shares if the price fell."
+        }
+       ],
+       "explain": "A sell stop sits below the market and triggers a sale if the price drops to it."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "A sell stop at 30 is triggered and the next trade is at 29.40. The order",
+       "correct": "Fills near 29.40, because it became a market order",
+       "wrong": [
+        {
+         "text": "Fills at exactly 30",
+         "why": "The stop price is a trigger, not a guaranteed price."
+        },
+        {
+         "text": "Is cancelled",
+         "why": "Only a stop-limit could go unfilled; a plain stop becomes a market order."
+        },
+        {
+         "text": "Waits until the price returns to 30",
+         "why": "That is how a limit order behaves."
+        }
+       ],
+       "explain": "Once triggered, a stop order is a market order and takes the next available price."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "insider-trading-liability",
+   "title": "The tipper and the trader are both liable",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "Trading on material information that is not public is illegal, and so is passing it on. The civil penalty can reach three times the profit made or loss avoided.",
+   "misconception": "Only the person who trades is liable.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t15/s78u-1",
+     "label": "Securities Exchange Act of 1934, section 21A",
+     "expect": "three times"
+    },
+    {
+     "cite": "/us/usc/t15/s78ff",
+     "label": "Securities Exchange Act of 1934, section 32",
+     "expect": "penalt"
+    },
+    {
+     "cite": "/us/cfr/t17/s240.10b-5",
+     "label": "SEC Rule 10b-5",
+     "expect": "manipulative"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "The maximum civil penalty for insider trading is",
+       "correct": "Three times the profit made or loss avoided",
+       "wrong": [
+        {
+         "text": "The profit made",
+         "why": "Giving back the profit is disgorgement; the penalty comes on top."
+        },
+        {
+         "text": "$100,000",
+         "why": "The civil penalty scales with the gain; it is not a flat amount."
+        },
+        {
+         "text": "Twice the amount invested",
+         "why": "The measure is profit or loss avoided, not the amount invested."
+        }
+       ],
+       "explain": "The Exchange Act allows a civil penalty of up to three times the profit gained or loss avoided."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "currency-report-versus-suspicious-report",
+   "title": "One report is about cash size, the other about suspicion",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "A Currency Transaction Report is filed for cash of more than $10,000 in one day, whatever the reason. A Suspicious Activity Report is filed for suspicious activity of $5,000 or more, within 30 days, and the customer is never told.",
+   "misconception": "Cash deposits under $10,000 never need reporting.",
+   "mechanic": "Two forms on the desk in the Compliance Precinct; a phone call that tests the no-tip-off rule.",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/cfr/t31/s1010.311",
+     "label": "Bank Secrecy Act rules, reports of transactions in currency",
+     "expect": "currency"
+    },
+    {
+     "cite": "/us/cfr/t31/s1023.320",
+     "label": "Bank Secrecy Act rules, broker-dealer suspicious activity reports",
+     "expect": "suspicious"
+    },
+    {
+     "cite": "/us/usc/t31/s5324",
+     "label": "Bank Secrecy Act, structuring",
+     "expect": "structur"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A customer deposits $9,500 in cash on each of three days in a row. The firm should",
+       "correct": "File a Suspicious Activity Report",
+       "wrong": [
+        {
+         "text": "File a Currency Transaction Report",
+         "why": "No single day exceeds $10,000, so the currency report is not triggered."
+        },
+        {
+         "text": "Do nothing",
+         "why": "Deposits kept just under the threshold are the classic sign of structuring."
+        },
+        {
+         "text": "Warn the customer about the reporting rules",
+         "why": "Tipping off the customer is prohibited."
+        }
+       ],
+       "explain": "Splitting deposits to dodge the currency report is structuring, which is itself illegal."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "A customer deposits $12,000 in cash in one day. The firm must file a",
+       "correct": "Currency Transaction Report",
+       "wrong": [
+        {
+         "text": "Suspicious Activity Report",
+         "why": "Size alone triggers the currency report; suspicion is a separate question."
+        },
+        {
+         "text": "Form U4 amendment",
+         "why": "Form U4 registers people, not transactions."
+        },
+        {
+         "text": "Form CRS",
+         "why": "Form CRS is a relationship summary for retail customers."
+        }
+       ],
+       "explain": "Cash above $10,000 in one day triggers a Currency Transaction Report."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regulation-best-interest",
+   "title": "A recommendation to a retail customer must put the customer first",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "When a broker-dealer recommends a security or strategy to a retail customer, it must act in that customer's best interest. The rule has four parts: disclosure, care, conflict of interest and compliance.",
+   "misconception": "Suitability is the standard for retail recommendations.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/cfr/t17/s240.15l-1",
+     "label": "Regulation Best Interest",
+     "expect": "best interest"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which is NOT one of the four obligations under Regulation Best Interest?",
+       "correct": "Guarantee",
+       "wrong": [
+        {
+         "text": "Disclosure",
+         "why": "Disclosure is one of the four."
+        },
+        {
+         "text": "Care",
+         "why": "Care is one of the four."
+        },
+        {
+         "text": "Conflict of interest",
+         "why": "Conflict of interest is one of the four."
+        }
+       ],
+       "explain": "The four are disclosure, care, conflict of interest and compliance. Guarantees are prohibited."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gift-limit",
+   "title": "Gifts to another firm's people are capped at $300 a year",
+   "exam_section": 3,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "A firm or its staff may not give more than $300 a year to an employee of another firm in connection with that firm's business. Reasonable business entertainment that the giver attends is not a gift.",
+   "misconception": "The limit is still $100.",
+   "mechanic": "",
+   "changed": "FINRA raised the limit from $100 to $300 on March 30, 2026. Questions written earlier may use $100.",
+   "sources": [
+    {
+     "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3220",
+     "label": "FINRA Rule 3220 (text not copied)"
+    },
+    {
+     "url": "https://www.finra.org/rules-guidance/notices/26-05",
+     "label": "FINRA Regulatory Notice 26-05"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Under the FINRA rule in effect since March 30, 2026, the most a representative may give an employee of another firm in one year is",
+       "correct": "$300",
+       "wrong": [
+        {
+         "text": "$100",
+         "why": "That was the limit from 1992 until March 30, 2026."
+        },
+        {
+         "text": "$250",
+         "why": "FINRA first proposed $250 and then adopted $300."
+        },
+        {
+         "text": "$500",
+         "why": "No FINRA gift limit is set at $500."
+        }
+       ],
+       "explain": "Rule 3220 now caps gifts at $300 per person per year."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forms-u4-and-u5",
+   "title": "U4 in, U5 out, 30 days for each",
+   "exam_section": 4,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "A firm files Form U4 to register a person and must amend it within 30 days of a change. When the person leaves, the firm files Form U5 within 30 days and gives the person a copy.",
+   "misconception": "The representative files the U5 on resigning.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 4"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A representative resigns. The firm must file Form U5 within",
+       "correct": "30 days",
+       "wrong": [
+        {
+         "text": "10 days",
+         "why": "The deadline is longer."
+        },
+        {
+         "text": "15 days",
+         "why": "Fifteen days is the options agreement window."
+        },
+        {
+         "text": "60 days",
+         "why": "Sixty days is the IRA rollover window."
+        }
+       ],
+       "explain": "30 days, with a copy to the former representative."
+      }
+     ]
+    },
+    {
+     "variants": [
+      {
+       "stem": "A representative leaves the industry and takes part in no continuing education program. The registration lapses after",
+       "correct": "2 years",
+       "wrong": [
+        {
+         "text": "1 year",
+         "why": "The period is longer."
+        },
+        {
+         "text": "4 years",
+         "why": "Four years is how long an SIE result stays valid."
+        },
+        {
+         "text": "5 years",
+         "why": "Five years applies only inside FINRA's qualification maintenance program."
+        }
+       ],
+       "explain": "Representative registrations lapse after two years; the SIE lasts four."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "continuing-education",
+   "title": "Regulatory Element every year, Firm Element every year",
+   "exam_section": 4,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "FINRA's Regulatory Element must be completed every year by December 31. The Firm Element is training each firm plans for its own registered staff every year.",
+   "misconception": "The Regulatory Element is due every three years.",
+   "mechanic": "",
+   "changed": "The Regulatory Element became annual in 2023. Older materials say every three years.",
+   "sources": [
+    {
+     "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1240",
+     "label": "FINRA Rule 1240 (text not copied)"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "The Regulatory Element of continuing education must be completed",
+       "correct": "Every year",
+       "wrong": [
+        {
+         "text": "Every 2 years",
+         "why": "Two years is when a registration lapses."
+        },
+        {
+         "text": "Every 3 years",
+         "why": "That was the rule before 2023."
+        },
+        {
+         "text": "Once, within 120 days of registration",
+         "why": "That was the old first-cycle timing and no longer applies."
+        }
+       ],
+       "explain": "It has been annual since 2023."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arbitration-is-final",
+   "title": "FINRA arbitration awards are binding",
+   "exam_section": 4,
+   "status": "seed",
+   "checked": "2026-12-16",
+   "plain": "Disputes between member firms and their staff must go to FINRA arbitration, and the award is binding with no appeal on the merits. A customer is bound only by signing an arbitration agreement. Mediation is voluntary.",
+   "misconception": "A party that loses in arbitration can appeal to the SEC.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "url": "https://www.finra.org/sites/default/files/SIE_Content_Outline.pdf",
+     "label": "FINRA SIE content outline, section 4"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "An award in FINRA arbitration is",
+       "correct": "Binding and final",
+       "wrong": [
+        {
+         "text": "Advisory only",
+         "why": "That describes nothing in FINRA's process; mediation is the non-binding route."
+        },
+        {
+         "text": "Appealable to the SEC",
+         "why": "Disciplinary decisions can be appealed, not arbitration awards."
+        },
+        {
+         "text": "Binding on the firm but not the customer",
+         "why": "It binds both sides."
+        }
+       ],
+       "explain": "Arbitration awards cannot be appealed on the merits."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exchange-act-created-the-sec",
+   "title": "The 1933 Act covers new issues; the 1934 Act created the SEC",
+   "exam_section": 4,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "The Securities Act of 1933 governs the sale of new securities. The Securities Exchange Act of 1934 governs trading afterward and set up the Securities and Exchange Commission.",
+   "misconception": "The Securities Act of 1933 created the SEC.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t15/s78d",
+     "label": "Securities Exchange Act of 1934, section 4",
+     "expect": "securities and exchange commission"
+    },
+    {
+     "cite": "/us/usc/t15/s77e",
+     "label": "Securities Act of 1933, section 5",
+     "expect": "registration statement"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which act created the SEC?",
+       "correct": "Securities Exchange Act of 1934",
+       "wrong": [
+        {
+         "text": "Securities Act of 1933",
+         "why": "The 1933 Act is about registering new issues."
+        },
+        {
+         "text": "Investment Company Act of 1940",
+         "why": "That act regulates funds."
+        },
+        {
+         "text": "Securities Investor Protection Act of 1970",
+         "why": "That act created SIPC."
+        }
+       ],
+       "explain": "Section 4 of the Exchange Act established the Commission."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "msrb-writes-does-not-enforce",
+   "title": "The MSRB writes municipal rules and enforces none",
+   "exam_section": 4,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "The Municipal Securities Rulemaking Board makes rules for firms that deal in municipal securities. FINRA, the SEC and bank regulators enforce them, and the MSRB has no authority over issuers.",
+   "misconception": "The MSRB polices municipal dealers itself.",
+   "mechanic": "Dispatch desk on Regulator Row. A case sent to the MSRB for enforcement bounces back.",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t15/s78o-4",
+     "label": "Securities Exchange Act of 1934, section 15B",
+     "expect": "municipal securities"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "MSRB rules are enforced against broker-dealers by",
+       "correct": "FINRA",
+       "wrong": [
+        {
+         "text": "The MSRB",
+         "why": "The MSRB has no enforcement staff."
+        },
+        {
+         "text": "The Federal Reserve",
+         "why": "The Fed may enforce against bank dealers, not broker-dealers."
+        },
+        {
+         "text": "State treasurers",
+         "why": "Treasurers are issuers' officials, not securities regulators."
+        }
+       ],
+       "explain": "The MSRB is a rule-writer only."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sipc-coverage",
+   "title": "SIPC covers a failed firm, up to $500,000 with a $250,000 cash limit",
+   "exam_section": 4,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "If a broker-dealer fails, SIPC protects each customer up to $500,000, of which no more than $250,000 can be cash. It does not cover a fall in the value of investments.",
+   "misconception": "SIPC insures against investment losses, like deposit insurance for stocks.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t15/s78fff-3",
+     "label": "Securities Investor Protection Act, SIPC advances",
+     "expect": "advances"
+    },
+    {
+     "cite": "/us/usc/t12/s1821",
+     "label": "Federal Deposit Insurance Act, deposit insurance",
+     "expect": "insurance"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "A customer has $100,000 of securities and $300,000 of cash at a broker-dealer that fails. SIPC covers",
+       "correct": "$350,000",
+       "wrong": [
+        {
+         "text": "$400,000",
+         "why": "Cash is covered only up to $250,000."
+        },
+        {
+         "text": "$250,000",
+         "why": "That is the cash limit, not the total."
+        },
+        {
+         "text": "$100,000",
+         "why": "Cash is covered too, up to its limit."
+        }
+       ],
+       "explain": "All $100,000 of securities plus $250,000 of the cash."
+      },
+      {
+       "stem": "A customer has $100,000 of securities and $400,000 of cash at a broker-dealer that fails. SIPC covers",
+       "correct": "$350,000",
+       "wrong": [
+        {
+         "text": "$500,000",
+         "why": "Cash is covered only up to $250,000."
+        },
+        {
+         "text": "$250,000",
+         "why": "That is the cash limit, not the total."
+        },
+        {
+         "text": "$100,000",
+         "why": "Cash is covered too, up to its limit."
+        }
+       ],
+       "explain": "All $100,000 of securities plus $250,000 of the cash."
+      },
+      {
+       "stem": "A customer has $200,000 of securities and $300,000 of cash at a broker-dealer that fails. SIPC covers",
+       "correct": "$450,000",
+       "wrong": [
+        {
+         "text": "$500,000",
+         "why": "Cash is covered only up to $250,000."
+        },
+        {
+         "text": "$250,000",
+         "why": "That is the cash limit, not the total."
+        },
+        {
+         "text": "$200,000",
+         "why": "Cash is covered too, up to its limit."
+        }
+       ],
+       "explain": "All $200,000 of securities plus $250,000 of the cash."
+      },
+      {
+       "stem": "A customer has $200,000 of securities and $400,000 of cash at a broker-dealer that fails. SIPC covers",
+       "correct": "$450,000",
+       "wrong": [
+        {
+         "text": "$600,000",
+         "why": "Cash is covered only up to $250,000."
+        },
+        {
+         "text": "$250,000",
+         "why": "That is the cash limit, not the total."
+        },
+        {
+         "text": "$200,000",
+         "why": "Cash is covered too, up to its limit."
+        }
+       ],
+       "explain": "All $200,000 of securities plus $250,000 of the cash."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "statutory-disqualification",
+   "title": "A felony in the last ten years bars registration",
+   "exam_section": 4,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "A person convicted within the last ten years of any felony, or of a misdemeanor involving securities or money, is statutorily disqualified from associating with a member firm without special approval.",
+   "misconception": "Any misdemeanor disqualifies, or only securities felonies do.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/usc/t15/s78c",
+     "label": "Securities Exchange Act of 1934, section 3(a)(39)",
+     "expect": "statutory disqualification"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Which person is subject to statutory disqualification?",
+       "correct": "Convicted of a felony 6 years ago",
+       "wrong": [
+        {
+         "text": "Convicted of misdemeanor theft 12 years ago",
+         "why": "It involves money, but it is older than ten years."
+        },
+        {
+         "text": "Filed for personal bankruptcy 3 years ago",
+         "why": "Bankruptcy is disclosed on Form U4 and is not a disqualification."
+        },
+        {
+         "text": "Settled a customer complaint last year",
+         "why": "A settlement is a disclosure item, not a disqualification."
+        }
+       ],
+       "explain": "Any felony within ten years disqualifies."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "broker-dealer-record-retention",
+   "title": "Six years for the firm's core books, three for the paperwork",
+   "exam_section": 4,
+   "status": "seed",
+   "checked": "2026-12-15",
+   "plain": "Broker-dealers keep blotters, ledgers and customer account records for six years, and most other records, such as confirmations and communications, for three. The first two years must be easy to reach.",
+   "misconception": "Every record is kept for the same period.",
+   "mechanic": "",
+   "changed": "",
+   "sources": [
+    {
+     "cite": "/us/cfr/t17/s240.17a-4",
+     "label": "SEC Rule 17a-4, records to be preserved",
+     "expect": "preserved"
+    }
+   ],
+   "items": [
+    {
+     "variants": [
+      {
+       "stem": "Customer account records must be kept for",
+       "correct": "6 years",
+       "wrong": [
+        {
+         "text": "2 years",
+         "why": "Two years is how long records must be easily accessible."
+        },
+        {
+         "text": "3 years",
+         "why": "Three years applies to confirmations and communications."
+        },
+        {
+         "text": "4 years",
+         "why": "Four years applies to written customer complaints."
+        }
+       ],
+       "explain": "Customer account records are six-year records."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

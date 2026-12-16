@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIE Exam Hall</title>
+<style>html,body{margin:0;background:#070b16;color:#eef2ff;font:16px/1.5 system-ui,sans-serif}p{padding:24px}</style>
+</head>
+<body>
+<p id="msg">Loading the concept bank.</p>
+<script src="engine.js"></script>
+<script src="hall.js"></script>
+<script>
+(function () {
+  var P, saved = true, rng = SIE.rng((Date.now() ^ 0x9e3779b9) >>> 0);
+  try { P = SIE.load(window.localStorage); } catch (e) { P = SIE.blank(); saved = false; }
+  function save() { try { saved = SIE.save(window.localStorage, P); } catch (e) { saved = false; } }
+  function day() { return SIE.dayNumber(Date.now(), new Date().getTimezoneOffset()); }
+  fetch('bank.json').then(function (r) { return r.json(); }).then(function (bank) {
+    document.getElementById('msg').textContent = '';
+    var app = { bank: bank, P: P, save: save, day: day, rng: rng, get saved() { return saved; } };
+    (function reopen() { SIEHALL.open(app, reopen); })();
+  }).catch(function () {
+    document.getElementById('msg').textContent = 'Could not load bank.json. Serve this folder over HTTP, for example: python3 -m http.server';
+  });
+})();
+</script>
+</body>
+</html>
