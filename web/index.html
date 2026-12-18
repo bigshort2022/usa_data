@@ -56,7 +56,7 @@ a{color:#9cc4ff}
   <canvas id="map" width="264" height="264"></canvas>
   <div id="top"><div id="where">Hub</div><div id="q">Walk to a district to start its questions.</div><div id="opts"></div><div id="fb"></div></div>
   <div id="info"></div>
-  <div id="keys">WASD move · Shift sprint · Mouse look · Click shoot · 1-4 answer · I sources · Esc pause</div>
+  <div id="keys">WASD move · Shift sprint · Mouse look · Click shoot · 1-4 answer · I sources · Ctrl+A reset · Esc pause</div>
 </div>
 
 <style>
@@ -88,7 +88,7 @@ table.src td,table.src th{text-align:left;padding:5px 6px;border-bottom:1px soli
     <li><b>Exchange Floor</b> (east): orders, settlement, accounts and prohibited acts, Section 3.</li>
     <li><b>Crypto and Prediction Markets</b> (west): regulation, Section 4, beside pillars sized to crypto market value.</li>
   </ul>
-  <p>Controls: WASD or arrow keys to move, Shift to sprint, mouse to look, click to shoot, keys 1 to 4 to answer without aiming. On a phone, use the stick and the FIRE button and drag to look.</p>
+  <p>Controls: WASD or arrow keys to move, Shift to sprint, mouse to look, click to shoot, keys 1 to 4 to answer without aiming. If anything gets stuck, Control+A resets the world and keeps your saved progress. On a phone, use the stick and the FIRE button and drag to look.</p>
   <div class="row"><button id="go" disabled>Loading questions</button><button class="ghost" id="hallBtn1">Exam Hall</button><button class="ghost" id="srcBtn1">Data sources</button></div>
   <p class="note" id="status" style="border:0;padding:0;margin-top:10px"></p>
   <div class="note">Market figures in the world are a snapshot taken on December 15, 2026, not a live feed: this page cannot load outside data. Crypto and prediction markets are not SIE topics; they are here for scale. The questions are original practice questions, not FINRA's.</div>
@@ -368,13 +368,24 @@ var actx=null;function beep(f,t){try{if(!actx)return;var o=actx.createOscillator
 var pos=new THREE.Vector3(0,1.7,9),yaw=0,pitch=0,keys={},locked=false,dragLook=false,dragging=false,dragMoved=0,lastX=0,lastY=0;
 var stickV={x:0,y:0},isTouch=false;try{if(('ontouchstart' in window)&&window.matchMedia('(pointer:coarse)').matches){isTouch=true;document.getElementById('touch').style.display='block';}}catch(e){}
 function look(dx,dy){yaw-=dx*0.0023;pitch-=dy*0.0023;if(pitch>1.45)pitch=1.45;if(pitch<-1.45)pitch=-1.45;}
-document.addEventListener('keydown',function(e){keys[e.code]=true;if(!playing)return;
+/* A held key can lose its key-up: the window loses focus, the mouse is released, or (on a Mac) a
+   Command shortcut swallows it. Then the player runs forever. So every such moment clears all input. */
+function clearInput(){for(var k in keys)keys[k]=false;stickV.x=stickV.y=0;dragging=false;lookId=null;}
+function softReset(){if(!BANK)return;saveP();clearInput();pos.set(0,1.7,9);yaw=0;pitch=0;crossT=0;$('cross').className='';
+ finishedShown=false;infoShown='';$('info').style.display='none';dealAll();drawStats();resize();last=performance.now();
+ setFb('World reset. Saved progress and this shift\u2019s score are kept.','good');fbTimer=6;}
+window.addEventListener('blur',clearInput);
+document.addEventListener('visibilitychange',function(){if(document.hidden)clearInput();});
+document.addEventListener('keydown',function(e){
+ if(e.ctrlKey&&!e.metaKey&&!e.altKey&&e.code==='KeyA'&&!document.querySelector('.hall')){e.preventDefault();softReset();return;}
+ if(e.ctrlKey||e.metaKey||e.altKey){clearInput();return;}
+ keys[e.code]=true;if(!playing)return;
  if(e.code==='Digit1'||e.code==='Digit2'||e.code==='Digit3'||e.code==='Digit4'){answer(active,Number(e.code.slice(5))-1);}
  if(e.code==='KeyI'){openSources();}
  if(e.code==='Escape'&&!locked){pauseGame();}
  if(e.code==='Space'||e.code.indexOf('Arrow')===0)e.preventDefault();});
-document.addEventListener('keyup',function(e){keys[e.code]=false;});
-document.addEventListener('pointerlockchange',function(){locked=document.pointerLockElement===canvas;if(!locked&&playing&&!dragLook&&!isTouch)pauseGame();});
+document.addEventListener('keyup',function(e){keys[e.code]=false;if(e.key==='Meta'||e.key==='Control'||e.key==='Alt')clearInput();});
+document.addEventListener('pointerlockchange',function(){locked=document.pointerLockElement===canvas;if(!locked)clearInput();if(!locked&&playing&&!dragLook&&!isTouch)pauseGame();});
 document.addEventListener('pointerlockerror',function(){dragLook=true;});
 document.addEventListener('mousemove',function(e){if(!playing)return;if(locked)look(e.movementX||0,e.movementY||0);else if(dragging){var dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;dragMoved+=Math.abs(dx)+Math.abs(dy);look(-dx*1.4,-dy*1.4);}});
 canvas.addEventListener('mousedown',function(e){if(!playing)return;if(locked){shoot();return;}
@@ -385,11 +396,12 @@ function lockPointer(){try{var p=canvas.requestPointerLock();if(p&&p.catch)p.cat
 var lookId=null;
 canvas.addEventListener('touchstart',function(e){isTouch=true;$('touch').style.display='block';if(!playing)return;var t=e.changedTouches[0];lookId=t.identifier;lastX=t.clientX;lastY=t.clientY;e.preventDefault();},{passive:false});
 canvas.addEventListener('touchmove',function(e){for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];if(t.identifier===lookId){look(-(t.clientX-lastX)*2.2,-(t.clientY-lastY)*2.2);lastX=t.clientX;lastY=t.clientY;}}e.preventDefault();},{passive:false});
-canvas.addEventListener('touchend',function(){lookId=null;});
+canvas.addEventListener('touchend',function(){lookId=null;});canvas.addEventListener('touchcancel',function(){lookId=null;});
 (function(){var s=$('stick'),id=null,cx=0,cy=0;
  s.addEventListener('touchstart',function(e){var t=e.changedTouches[0];id=t.identifier;var r=s.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;e.preventDefault();},{passive:false});
  s.addEventListener('touchmove',function(e){for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];if(t.identifier===id){stickV.x=Math.max(-1,Math.min(1,(t.clientX-cx)/45));stickV.y=Math.max(-1,Math.min(1,(t.clientY-cy)/45));}}e.preventDefault();},{passive:false});
  s.addEventListener('touchend',function(){id=null;stickV.x=stickV.y=0;});
+ s.addEventListener('touchcancel',function(){id=null;stickV.x=stickV.y=0;});
  $('fire').addEventListener('touchstart',function(e){if(playing)shoot();e.preventDefault();},{passive:false});})();
 
 var ray=new THREE.Raycaster(),center=new THREE.Vector2(0,0);ray.far=140;
@@ -400,9 +412,9 @@ function blocked(x,z){if(x<-118||x>118||z<-118||z>118)return true;for(var i=0;i<
 
 /* ---------- overlays ---------- */
 function show(id,on){$(id).style.display=on?'flex':'none';}
-function startGame(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+function startGame(){clearInput();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
  show('start',false);show('pause',false);show('sources',false);show('done',false);$('hud').style.display='block';playing=true;if(!isTouch&&!dragLook)lockPointer();}
-function pauseGame(){if(!playing)return;playing=false;show('pause',true);}
+function pauseGame(){if(!playing)return;playing=false;clearInput();show('pause',true);}
 var srcFrom='start';
 function openSources(){srcFrom=playing?'game':($('pause').style.display==='flex'?'pause':'start');playing=false;if(document.exitPointerLock&&locked){try{document.exitPointerLock();}catch(e){}}show('pause',false);show('start',false);show('sources',true);}
 function showDone(){playing=false;if(document.exitPointerLock&&locked){try{document.exitPointerLock();}catch(e){}}show('pause',false);
@@ -465,7 +477,7 @@ try{fetch('bank.json').then(function(r){if(!r.ok)throw new Error(r.status);retur
  .catch(function(){boot(legacyBank(),'The concept bank did not load, so this run uses the 42 built-in questions');});}
 catch(e){boot(legacyBank(),'The concept bank did not load, so this run uses the 42 built-in questions');}
 
-window.__setYaw=function(y){yaw=y;pitch=0;};window.__sie={DIST:DIST,answer:answer,get score(){return score;},pos:pos,start:startGame,get P(){return P;},get bank(){return BANK;},state:function(){return {playing:playing,active:active&&active.id};}};
+window.__setYaw=function(y){yaw=y;pitch=0;};window.__sie={get keys(){return keys;},DIST:DIST,answer:answer,get score(){return score;},pos:pos,start:startGame,get P(){return P;},get bank(){return BANK;},state:function(){return {playing:playing,active:active&&active.id};}};
 })();
 </script>
 </body>
